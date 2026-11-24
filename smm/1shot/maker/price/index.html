@@ -87,10 +87,11 @@ const DUR={8:'8 сек',16:'16 сек',24:'24 сек'};
 const ICONS={pc:'Монитор',vip:'Алмаз',pad:'Геймпад',tv:'Телевизор',can:'Банка',star:'Звезда',clock:'Часы'};
 
 // ---------- the price as it hangs at the reception (v4) ----------
+const STANDARD_HARDWARE='RTX 4060 · i5-13400F';
 const DEFAULT={anim:'rise',dur:16,blocks:[
  {t:'logo',on:true,sub:'КОМПЬЮТЕРНЫЙ КЛУБ'},
  {t:'stats',on:true,items:[{ic:'pc',v:'20',s:'ПК в зале'},{ic:'vip',v:'10',s:'ПК в VIP',hl:true},{ic:'pad',v:'PS5',s:'TV-зона'}]},
- {t:'table',on:true,k:'ТАРИФ',c1:'STANDART',s1:'RTX 4060',c2:'VIP',s2:'RTX 4070 · I7-13700F',rows:[
+ {t:'table',on:true,k:'ТАРИФ',c1:'STANDART',s1:STANDARD_HARDWARE,c2:'VIP',s2:'RTX 4070 · I7-13700F',rows:[
   {k:'h',n:'1 час',a:'189',b:'229'},{k:'h',n:'3 часа',a:'499',b:'599'},{k:'h',n:'5 часов',a:'699',b:'799'},{k:'h',n:'12 часов',a:'1399',b:'1599'},
   {k:'m',n:'Утро',s:'8:00-13:00',a:'399',b:'499'},{k:'n',n:'Ночь',s:'22:00-8:00',a:'899',b:'999'}]},
  {t:'plate',on:true,ic:'tv',title:'TV-ЗОНА PS5',sub:'Samsung 65″ 4K · диван на двоих',price:'299',unit:'/h'},
@@ -106,6 +107,11 @@ const ADDN={promo:'Акция',plate:'Плашка с ценой',band:'Поло
 const NAMES={logo:'Логотип',stats:'Карточки',table:'Таблица тарифов',plate:'Плашка с ценой',promo:'Акция',band:'Полоса',qr:'QR-коды'};
 let cfg;try{cfg=JSON.parse(localStorage.getItem('price_cfg')||'null')}catch{}
 if(!cfg?.blocks)cfg=JSON.parse(JSON.stringify(DEFAULT));
+if(!SCREEN){
+ for(const b of cfg.blocks){
+  if(b.t==='table'&&b.c1==='STANDART'&&b.s1==='RTX 4060')b.s1=STANDARD_HARDWARE;
+ }
+}
 // November swap: the Gorilla promo became the top-up promo with the 3D clock
 for(const b of cfg.blocks)if(b.t==='promo'&&/Gorilla/i.test(b.title||'')){b.img='clock';b.title='+1 час / в любом зале';b.text='с каждой *1000₽* пополнения / и так до бесконечности'}
 const save=()=>{try{localStorage.setItem('price_cfg',JSON.stringify(cfg))}catch{}};
@@ -263,7 +269,7 @@ function editor(bb,b){
  if(b.t==='stats'){b.items.forEach((it,j)=>{bb.appendChild(sub('Карточка '+(j+1)));bb.appendChild(row(inp(it.v,'20',v=>it.v=v,'w1'),inp(it.s,'ПК в зале',v=>it.s=v,'w2')));
    bb.appendChild(chipRow(ICONS,it.ic,k=>it.ic=k));const hl=document.createElement('button');hl.className='chip'+(it.hl?' on':'');hl.textContent='Розовая рамка';hl.style.marginTop='8px';hl.onclick=()=>{it.hl=!it.hl;changed();render()};bb.appendChild(hl)});
   bb.appendChild(row(...[['+ Карточка',()=>{if(b.items.length<4)b.items.push({ic:'star',v:'24/7',s:'Без выходных'})}],['− Карточка',()=>{if(b.items.length>1)b.items.pop()}]].map(([t,f])=>{const x=document.createElement('button');x.className='add';x.style.marginTop=0;x.textContent=t;x.onclick=()=>{f();changed();render()};return x})))}
- if(b.t==='table'){bb.appendChild(sub('Колонки'));bb.appendChild(row(inp(b.c1,'STANDART',v=>b.c1=v),inp(b.c2,'VIP',v=>b.c2=v)));bb.appendChild(row(inp(b.s1,'RTX 4060',v=>b.s1=v),inp(b.s2,'RTX 4070',v=>b.s2=v)));
+ if(b.t==='table'){bb.appendChild(sub('Колонки'));bb.appendChild(row(inp(b.c1,'STANDART',v=>b.c1=v),inp(b.c2,'VIP',v=>b.c2=v)));bb.appendChild(row(inp(b.s1,STANDARD_HARDWARE,v=>b.s1=v),inp(b.s2,'RTX 4070',v=>b.s2=v)));
   b.rows.forEach((r,j)=>{bb.appendChild(sub(r.k==='h'?'Строка':r.k==='m'?'Утро (фиолетовая)':'Ночь (тёмная)'));const x=document.createElement('button');x.className='ib';x.textContent='✕';x.onclick=()=>{b.rows.splice(j,1);changed();render()};
    bb.appendChild(row(inp(r.n,'1 час',v=>r.n=v,'w2'),inp(r.a,'189',v=>r.a=v,'w1'),inp(r.b,'229',v=>r.b=v,'w1'),x));
    if(r.k!=='h')bb.appendChild(row(inp(r.s,'8:00-13:00',v=>r.s=v)))});
