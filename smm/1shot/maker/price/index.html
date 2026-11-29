@@ -185,7 +185,7 @@ const B={
    const g=c.createRadialGradient(X0+CW*.15,h/2,0,X0+CW*.15,h/2,CW*.6*.7);g.addColorStop(0,`rgba(${rgb},.22)`);g.addColorStop(1,`rgba(${rgb},0)`);c.save();c.translate(0,0);c.fillStyle=g;c.fillRect(X0,0,CW,h);c.restore();
    c.lineWidth=3;c.strokeStyle=col;c.strokeRect(X0+1.5,1.5,CW-3,h-3);
    const tx=L.img?(b.img==='gorilla'?379:X0+330):X0+40;let y=(h-L.inner)/2;
-   c.fillStyle='#fff';c.font='900 46px UB';L.tl.forEach((t,i)=>c.fillText(t,tx,y+38+i*47));y+=L.th+14;
+   c.fillStyle='#fff';c.font='900 46px UB';L.tl.forEach((t,i)=>boldText(c,t,tx,y+38+i*47));y+=L.th+14;
    L.pl.forEach((t,i)=>{let x=tx;const by=y+32+i*43;runs(t).forEach(r=>{if(r.h){const m=r.t.match(/^(.*?)(\d[\d\s]*)\s*₽(.*)$/);
       if(m){c.fillStyle=col;c.font='500 26px UB';c.fillText(m[1],x,by);x+=c.measureText(m[1]).width;x+=price(c,num(m[2].trim(),k),x,by+2,40,col,'left');c.font='500 26px UB';c.fillText(m[3],x,by);x+=c.measureText(m[3]).width}
       else{c.fillStyle=col;c.font='800 26px UB';c.fillText(r.t,x,by);x+=c.measureText(r.t).width}}
@@ -204,9 +204,9 @@ const B={
   c.fillStyle='#E2F5FF';c.font='700 27px RS';
   c.fillText(b.kicker??TELEGRAM_BONUS.kicker,left,89,qrX-left-64);
   c.fillStyle='#70DCFF';c.font='900 76px UB';
-  c.fillText(b.title??TELEGRAM_BONUS.title,left,173,qrX-left-64);
+  boldText(c,b.title??TELEGRAM_BONUS.title,left,173,qrX-left-64);
   c.fillStyle='#E2F5FF';c.font='500 29px UB';
-  c.fillText(b.subtitle??TELEGRAM_BONUS.subtitle,left,228,qrX-left-64);
+  boldText(c,b.subtitle??TELEGRAM_BONUS.subtitle,left,228,qrX-left-64,1);
 
   c.fillStyle='#fff';rr(c,qrX,qrY,qrSize,qrSize,14);c.fill();
   if(IMG.q1)c.drawImage(IMG.q1,qrX+9,qrY+9,qrSize-18,qrSize-18);
@@ -214,31 +214,57 @@ const B={
   c.fillText(b.l1??TELEGRAM_BONUS.l1,qrX+qrSize/2,253,qrSize+25);
   c.textAlign='left';
  }}};
-const CLOCK_TURN_SECONDS=4;
-let clockSprite=null;
+function boldText(c,text,x,y,maxWidth,weight=2){
+ c.save();c.strokeStyle=c.fillStyle;c.lineWidth=weight;c.lineJoin='round';
+ if(maxWidth===undefined){c.strokeText(text,x,y);c.fillText(text,x,y)}
+ else{c.strokeText(text,x,y,maxWidth);c.fillText(text,x,y,maxWidth)}
+ c.restore();
+}
+const CLOCK_TURN_SECONDS=16;
+let clockLayers=null;
+function separateClock(image){
+ const body=mk(image.width,image.height),dial=mk(image.width,image.height);
+ const base=body.getContext('2d'),marks=dial.getContext('2d');
+ base.drawImage(image,0,0);
+ const shell=base.getImageData(0,0,image.width,image.height);
+ const ink=marks.createImageData(image.width,image.height);
+ // Boxes around the original ticks and hands, inside the flat green face.
+ const boxes=[[200,70,230,122],[133,101,175,148],[260,106,304,155],
+  [111,181,153,208],[287,198,334,229],[136,246,177,290],
+  [260,261,305,312],[204,283,231,331],[175,102,256,276]];
+ for(const [left,top,right,bottom] of boxes){
+  for(let y=top*2;y<bottom*2;y++){
+   for(let x=left*2;x<right*2;x++){
+    const i=(y*image.width+x)*4;
+    const coverage=Math.min(1,(240-shell.data[i+1])/220);
+    if(coverage<=0.015||shell.data[i+3]!==255)continue;
+    for(let channel=0;channel<3;channel++){
+     const face=[188,240,111][channel];
+     ink.data[i+channel]=(shell.data[i+channel]-face*(1-coverage))/coverage;
+     shell.data[i+channel]=face;
+    }
+    ink.data[i+3]=Math.round(coverage*255);
+   }
+  }
+ }
+ base.putImageData(shell,0,0);marks.putImageData(ink,0,0);
+ return {body,dial};
+}
 function drawClock(c,h,t){
  const image=IMG.clock;
  if(!image)return;
- if(!clockSprite){
-  clockSprite=mk(image.width,image.height);
-  const sprite=clockSprite.getContext('2d');
-  sprite.drawImage(image,0,0);
-  const pixels=sprite.getImageData(0,0,image.width,image.height);
-  // The source image includes a translucent ground shadow. Keep it out of the rotation.
-  for(let i=3;i<pixels.data.length;i+=4){
-   const alpha=pixels.data[i];
-   if(alpha<128)pixels.data[i]=Math.max(0,(alpha-90)*128/38);
-  }
-  sprite.putImageData(pixels,0,0);
- }
+ if(!clockLayers)clockLayers=separateClock(image);
+ const phase=Number.isFinite(t)?(t%CLOCK_TURN_SECONDS)/CLOCK_TURN_SECONDS*Math.PI*2:0;
  const height=210,width=height*image.width/image.height;
- const angle=Number.isFinite(t)?(t%CLOCK_TURN_SECONDS)/CLOCK_TURN_SECONDS*Math.PI*2:0;
  c.save();
- c.translate(X0+148,h/2);
- c.shadowColor='rgba(0,0,0,.65)';c.shadowBlur=20;c.shadowOffsetY=12;
- c.rotate(angle-4*Math.PI/180);
- // Rotate about the center of the clock body in the original sprite.
- c.drawImage(clockSprite,-width*535/922,-height*397/808,width,height);
+ c.translate(X0+148+3*Math.sin(phase*2),h/2-5*Math.sin(phase*2));
+ c.rotate((1.8*Math.sin(phase*2)-2)*Math.PI/180);
+ const left=-width*535/922,top=-height*397/808;
+ c.drawImage(clockLayers.body,left,top,width,height);
+ c.translate(left+width*421/922,top+height*398/808);
+ c.scale(.90,1);c.rotate(phase);c.scale(1/.90,1);
+ c.scale(.89,.89);
+ c.drawImage(clockLayers.dial,-width*421/922,-height*398/808,width,height);
  c.restore();
 }
 function hexRgb(h){const n=parseInt(h.slice(1),16);return `${n>>16&255},${n>>8&255},${n&255}`}
