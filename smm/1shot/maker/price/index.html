@@ -83,13 +83,13 @@ const SCREEN=new URLSearchParams(location.search).has('screen');
 const W=1080,H=1920,X0=76,CW=928,TOP=70,GAP=30;
 const COL={lime:['#A3FF10','Лайм'],orange:['#FF8A1F','Оранжевый'],pink:['#E93E97','Розовый'],blue:['#5B7BFF','Синий'],white:['#FFFFFF','Белый']};
 const ANIM={rise:'Снизу',fade:'Плавно',count:'Счётчик цен',none:'Без появления'};
-const DUR={8:'8 сек',16:'16 сек',24:'24 сек'};
+const DUR={8:'8 сек',16:'16 сек',24:'24 сек',32:'32 сек'};
 const ICONS={pc:'Монитор',vip:'Алмаз',pad:'Геймпад',tv:'Телевизор',ps5:'PlayStation',can:'Банка',star:'Звезда',clock:'Часы'};
 
 // ---------- the price as it hangs at the reception (v4) ----------
 const STANDARD_HARDWARE='RTX 4060 · i5-13400F';
-const TELEGRAM_BONUS={t:'qr',on:true,kicker:'ЗА ПОДПИСКУ НА TELEGRAM',title:'+30 минут',subtitle:'в зале STANDART',l1:'Наш канал'};
-const DEFAULT={anim:'none',dur:16,blocks:[
+const TELEGRAM_BONUS={t:'qr',on:true,kicker:'ЗА ПОДПИСКУ НА TELEGRAM',title:'+30 минут',subtitle:'в любом зале',l1:'Наш канал'};
+const DEFAULT={anim:'none',dur:32,blocks:[
  {t:'logo',on:true,sub:'КОМПЬЮТЕРНЫЙ КЛУБ'},
  {t:'stats',on:true,items:[{ic:'pc',v:'20',s:'ПК в зале'},{ic:'vip',v:'10',s:'ПК в VIP',hl:true},{ic:'pad',v:'PS5',s:'Консоль'}]},
  {t:'table',on:true,k:'ТАРИФ',c1:'STANDART',s1:STANDARD_HARDWARE,c2:'VIP',s2:'RTX 4070 · I7-13700F',rows:[
@@ -109,8 +109,9 @@ const ADDN={promo:'Акция',plate:'Плашка с ценой',band:'Поло
 const NAMES={logo:'Логотип',stats:'Карточки',table:'Таблица тарифов',plate:'Плашка с ценой',promo:'Акция',band:'Полоса',qr:'Бонус за Telegram'};
 let cfg;try{cfg=JSON.parse(localStorage.getItem('price_cfg')||'null')}catch{}
 if(!cfg?.blocks)cfg=JSON.parse(JSON.stringify(DEFAULT));
-function updatePlayStationBlocks({blocks}){
+function updateSavedPriceBlocks({blocks}){
  for(const block of blocks){
+  if(block.t==='qr'&&/^в зале standart$/i.test(block.subtitle?.trim()||''))block.subtitle=TELEGRAM_BONUS.subtitle;
   if(block.t==='plate'&&block.ic==='tv'&&block.title==='TV-ЗОНА PS5'){
    block.ic='ps5';block.title='PS5';
    if(block.unit==='/h')block.unit='';
@@ -120,7 +121,7 @@ function updatePlayStationBlocks({blocks}){
   }
  }
 }
-updatePlayStationBlocks(cfg);
+updateSavedPriceBlocks(cfg);
 if(!SCREEN){
  for(const b of cfg.blocks){
   if(b.t==='table'&&b.c1==='STANDART'&&b.s1==='RTX 4060')b.s1=STANDARD_HARDWARE;
@@ -239,7 +240,7 @@ const B={
   c.fillText(b.l1??TELEGRAM_BONUS.l1,qrX+qrSize/2,253,qrSize+25);
   c.textAlign='left';
  }}};
-const CLOCK_TURN_SECONDS=16;
+const CLOCK_LOOP_SECONDS=32;
 let clockBody=null;
 function prepareClockBody(image){
  const body=mk(image.width,image.height);
@@ -275,13 +276,13 @@ function drawHand(c,angle,length,width){
  c.lineTo(0,-length);c.lineTo(width/2,-length+5);c.lineTo(width/2,7);
  c.closePath();c.fill();c.restore();
 }
-function drawClock(c,h,t){
+function drawClock(c,h,t,loopSeconds){
  const image=IMG.clock;
  if(!image)return;
  if(!clockBody)clockBody=prepareClockBody(image);
  const time=Number.isFinite(t)?t:0;
- const angle=time/CLOCK_TURN_SECONDS*Math.PI*2;
- const drift=angle*2;
+ const angle=(time%loopSeconds)/loopSeconds*Math.PI*2;
+ const drift=angle*4;
  const height=210,width=height*image.width/image.height;
  c.save();
  c.translate(X0+148+2*Math.sin(drift),h/2-4*Math.sin(drift));
@@ -290,8 +291,8 @@ function drawClock(c,h,t){
  c.drawImage(clockBody,left,top,width,height);
  c.translate(left+width*408/922,top+height*414/808);
  c.scale(.91,1);
- drawHand(c,2.66+angle/12,33,11);
- drawHand(c,.37+angle,52,9);
+ drawHand(c,2.66+angle,33,11);
+ drawHand(c,.37+2*angle,52,9);
  const hub=c.createRadialGradient(-2,-3,1,0,0,10);
  hub.addColorStop(0,'#43463A');hub.addColorStop(1,'#0A0B08');
  c.fillStyle=hub;c.beginPath();c.arc(0,0,9,0,Math.PI*2);c.fill();
@@ -322,7 +323,7 @@ function bitmap(it,k=1){const key=JSON.stringify(it.b)+'|'+it.h;if(k>=1&&cache.h
 
 // ---------- frame: t = seconds since the animation started (Infinity = static picture) ----------
 const ease=x=>1-Math.pow(1-Math.min(1,Math.max(0,x)),3);
-function frame(t,tb=t){const L=layout();ctx.globalAlpha=1;background(ctx,isFinite(tb)?tb:0);
+function frame(t,tb=t,clockLoop=CLOCK_LOOP_SECONDS){const L=layout();ctx.globalAlpha=1;background(ctx,isFinite(tb)?tb:0);
  const a=isFinite(t)?cfg.anim:'none';
  L.items.forEach((it,i)=>{const d=.35+i*.22,e=a==='none'?1:ease((t-d)/.7);if(e<=0)return;
   const k=a==='count'?ease((t-d)/1.2):1;const bm=bitmap(it,k);
@@ -332,7 +333,7 @@ function frame(t,tb=t){const L=layout();ctx.globalAlpha=1;background(ctx,isFinit
   ctx.drawImage(bm,0,it.y-PAD+dy);
   if(it.b.t==='promo'&&it.b.img==='clock'){
    ctx.translate(0,it.y+dy);
-   drawClock(ctx,it.h,tb);
+   drawClock(ctx,it.h,tb,clockLoop);
   }
   ctx.restore()});
  return L}
@@ -344,7 +345,7 @@ let playing=0,raf=0;
 function still(){cancelAnimationFrame(raf);playing=0;const L=frame(Infinity);document.getElementById('warn').classList.toggle('on',L.over);setPlay()}
 function play(loop=false){cancelAnimationFrame(raf);const t0=performance.now();playing=1;setPlay();
  const clockVisible=cfg.blocks.some(b=>b.on&&b.t==='promo'&&b.img==='clock');
- const end=(cfg.anim==='none'?0:introLen()+.3)+(clockVisible?CLOCK_TURN_SECONDS:0);
+ const end=(cfg.anim==='none'?0:introLen()+.3)+(clockVisible?CLOCK_LOOP_SECONDS:0);
  const step=now=>{const t=(now-t0)/1000;frame(t);if(!loop&&t>Math.max(.3,end)){still();return}raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)}
 function setPlay(){const b=document.getElementById('play');if(b)b.textContent=playing?'■ Стоп':'▶ Анимировать'}
 
@@ -415,8 +416,8 @@ document.getElementById('sendPng').onclick=()=>busy('sendPng','Отправля�
 function pickMime(){if(!window.MediaRecorder)return null;for(const m of ['video/mp4;codecs=avc1.640028','video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'])if(MediaRecorder.isTypeSupported?.(m))return m;return ''}
 document.getElementById('sendVid').onclick=()=>busy('sendVid','Пишу видео…',async b=>{const mime=pickMime();if(mime===null||!cv.captureStream)throw new Error('этот телефон не умеет записывать видео, жми «На экран»');
  cancelAnimationFrame(raf);frame(0);const st=cv.captureStream(30);const rec=new MediaRecorder(st,mime?{mimeType:mime,videoBitsPerSecond:6e6}:{videoBitsPerSecond:6e6});const parts=[];rec.ondataavailable=e=>e.data.size&&parts.push(e.data);
- const done=new Promise(r=>rec.onstop=r);const D=cfg.dur||16;rec.start(500);const t0=performance.now();playing=1;
- await new Promise(res=>{const step=now=>{const t=(now-t0)/1000;frame(t);b.textContent=`Пишу видео… ${Math.max(0,Math.ceil(D-t))}`;if(t>=D){res();return}raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)});
+ const done=new Promise(r=>rec.onstop=r);const D=Number(cfg.dur)||CLOCK_LOOP_SECONDS;rec.start(500);const t0=performance.now();playing=1;
+ await new Promise(res=>{const step=now=>{const t=(now-t0)/1000;if(t>=D){res();return}frame(t,t,D);b.textContent=`Пишу видео… ${Math.ceil(D-t)}`;raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)});
  rec.stop();await done;st.getTracks().forEach(x=>x.stop());still();b.textContent='Отправляю…';
  const blob=new Blob(parts,{type:rec.mimeType||mime||'video/webm'});const fd=new FormData();fd.append('initData',tg.initData);fd.append('mode','video');fd.append('file',blob,'price');
  const r=await fetch(FN,{method:'POST',body:fd});const j=await r.json().catch(()=>({}));if(!r.ok||!j.ok)throw new Error(j.error||r.status);toast(/mp4/.test(blob.type)?'Видео в боте ✓':'Видео в боте ✓ (формат WebM)');tg.HapticFeedback?.notificationOccurred('success')});
@@ -433,7 +434,7 @@ async function assets(){const [logo,can,q1,sh,clock]=await Promise.all(['../logo
 async function access(){const t=document.getElementById('lockT');if(!tg?.initData){t.textContent='Доступ только для команды 1SHOT';return false}
  try{await post({mode:'check'});document.getElementById('lock').remove();return true}catch{}t.textContent='Доступ только для команды 1SHOT';return false}
 async function screen(){document.body.classList.add('screen');let last='';
- const load=async()=>{try{const j=await (await fetch(FN+'?price=reception',{cache:'no-store'})).json();if(j?.cfg?.blocks){const s=JSON.stringify(j.cfg);if(s!==last){last=s;cfg=j.cfg;updatePlayStationBlocks(cfg);cache.clear();if(IMG.logo)await prepPngs();return true}}}catch{}return false};
+ const load=async()=>{try{const j=await (await fetch(FN+'?price=reception',{cache:'no-store'})).json();if(j?.cfg?.blocks){const s=JSON.stringify(j.cfg);if(s!==last){last=s;cfg=j.cfg;updateSavedPriceBlocks(cfg);cache.clear();if(IMG.logo)await prepPngs();return true}}}catch{}return false};
  await load();await assets();let t0=performance.now(),tb0=t0;
  const step=now=>{frame((now-t0)/1000,(now-tb0)/1000);raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step);
  setInterval(async()=>{if(await load())t0=performance.now()},120000);setInterval(()=>{t0=performance.now()},300000);
