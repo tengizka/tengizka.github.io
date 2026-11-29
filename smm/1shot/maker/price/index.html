@@ -221,50 +221,61 @@ function boldText(c,text,x,y,maxWidth,weight=2){
  c.restore();
 }
 const CLOCK_TURN_SECONDS=16;
-let clockLayers=null;
-function separateClock(image){
- const body=mk(image.width,image.height),dial=mk(image.width,image.height);
- const base=body.getContext('2d'),marks=dial.getContext('2d');
- base.drawImage(image,0,0);
- const shell=base.getImageData(0,0,image.width,image.height);
- const ink=marks.createImageData(image.width,image.height);
- // Boxes around the original ticks and hands, inside the flat green face.
- const boxes=[[200,70,230,122],[133,101,175,148],[260,106,304,155],
-  [111,181,153,208],[287,198,334,229],[136,246,177,290],
-  [260,261,305,312],[204,283,231,331],[175,102,256,276]];
- for(const [left,top,right,bottom] of boxes){
-  for(let y=top*2;y<bottom*2;y++){
-   for(let x=left*2;x<right*2;x++){
-    const i=(y*image.width+x)*4;
-    const coverage=Math.min(1,(240-shell.data[i+1])/220);
-    if(coverage<=0.015||shell.data[i+3]!==255)continue;
-    for(let channel=0;channel<3;channel++){
-     const face=[188,240,111][channel];
-     ink.data[i+channel]=(shell.data[i+channel]-face*(1-coverage))/coverage;
-     shell.data[i+channel]=face;
-    }
-    ink.data[i+3]=Math.round(coverage*255);
-   }
+let clockBody=null;
+function prepareClockBody(image){
+ const body=mk(image.width,image.height);
+ const ctx=body.getContext('2d');
+ ctx.drawImage(image,0,0);
+ const pixels=ctx.getImageData(0,0,image.width,image.height);
+ const {width,height,data}=pixels;
+ // Lift the connected hands and hub from the source, leaving the hour marks in place.
+ const seen=new Uint8Array(width*height),queue=[414*width+408];
+ seen[queue[0]]=1;
+ for(let i=0;i<queue.length;i++){
+  const p=queue[i],x=p%width,y=Math.floor(p/width);
+  for(const next of [p-1,p+1,p-width,p+width]){
+   if(x<350||x>520||y<195||y>555||seen[next]||data[next*4+1]>218)continue;
+   seen[next]=1;queue.push(next);
   }
  }
- base.putImageData(shell,0,0);marks.putImageData(ink,0,0);
- return {body,dial};
+ for(const p of queue){
+  for(const offset of [-width-1,-width,-width+1,-1,0,1,width-1,width,width+1]){
+   data.set([188,240,111],(p+offset)*4);
+  }
+ }
+ ctx.putImageData(pixels,0,0);
+ return body;
+}
+function drawHand(c,angle,length,width){
+ c.save();c.rotate(angle);
+ const bevel=c.createLinearGradient(-width/2,0,width/2,0);
+ bevel.addColorStop(0,'#303329');bevel.addColorStop(.24,'#141610');bevel.addColorStop(1,'#080A06');
+ c.fillStyle=bevel;
+ c.beginPath();
+ c.moveTo(-width/2,7);c.lineTo(-width/2,-length+5);
+ c.lineTo(0,-length);c.lineTo(width/2,-length+5);c.lineTo(width/2,7);
+ c.closePath();c.fill();c.restore();
 }
 function drawClock(c,h,t){
  const image=IMG.clock;
  if(!image)return;
- if(!clockLayers)clockLayers=separateClock(image);
- const phase=Number.isFinite(t)?(t%CLOCK_TURN_SECONDS)/CLOCK_TURN_SECONDS*Math.PI*2:0;
+ if(!clockBody)clockBody=prepareClockBody(image);
+ const time=Number.isFinite(t)?t:0;
+ const angle=time/CLOCK_TURN_SECONDS*Math.PI*2;
+ const drift=angle*2;
  const height=210,width=height*image.width/image.height;
  c.save();
- c.translate(X0+148+3*Math.sin(phase*2),h/2-5*Math.sin(phase*2));
- c.rotate((1.8*Math.sin(phase*2)-2)*Math.PI/180);
+ c.translate(X0+148+2*Math.sin(drift),h/2-4*Math.sin(drift));
+ c.rotate((1.2*Math.sin(drift)-2)*Math.PI/180);
  const left=-width*535/922,top=-height*397/808;
- c.drawImage(clockLayers.body,left,top,width,height);
- c.translate(left+width*421/922,top+height*398/808);
- c.scale(.90,1);c.rotate(phase);c.scale(1/.90,1);
- c.scale(.89,.89);
- c.drawImage(clockLayers.dial,-width*421/922,-height*398/808,width,height);
+ c.drawImage(clockBody,left,top,width,height);
+ c.translate(left+width*408/922,top+height*414/808);
+ c.scale(.91,1);
+ drawHand(c,2.66+angle/12,33,11);
+ drawHand(c,.37+angle,52,9);
+ const hub=c.createRadialGradient(-2,-3,1,0,0,10);
+ hub.addColorStop(0,'#43463A');hub.addColorStop(1,'#0A0B08');
+ c.fillStyle=hub;c.beginPath();c.arc(0,0,9,0,Math.PI*2);c.fill();
  c.restore();
 }
 function hexRgb(h){const n=parseInt(h.slice(1),16);return `${n>>16&255},${n>>8&255},${n&255}`}
