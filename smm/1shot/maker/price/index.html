@@ -191,7 +191,10 @@ const B={
    if(L.img){const I=L.img,can=b.img==='gorilla';let ih=can?286:210,iw=ih*I.width/I.height;if(!can&&iw>290){iw=290;ih=iw*I.height/I.width}const cx=can?X0+3+70+iw/2:X0+24+iw/2,cy=can?h-3+12-ih/2:h/2;c.save();c.translate(cx,cy);c.rotate((can?-9:-4)*Math.PI/180);
     c.shadowColor='rgba(0,0,0,.7)';c.shadowBlur=30;c.shadowOffsetY=18;c.drawImage(I,-iw/2,-ih/2,iw,ih);c.shadowColor=`rgba(${rgb},.35)`;c.shadowOffsetY=0;c.drawImage(I,-iw/2,-ih/2,iw,ih);c.restore()}}},
  qr:{h:()=>338,draw(c,b){const x1=242,x2=622;glowRect(c,x1,0,270,270,'rgba(163,255,16,.3)',50,'#fff');if(IMG.q1)c.drawImage(IMG.q1,x1+20,20,230,230);
-  c.fillStyle='#fff';c.font='900 32px UB';c.textAlign='center';c.fillText(b.l1||'',x1+135,332);
+  c.fillStyle='#fff';c.font='900 28px UB';c.textAlign='center';c.fillText(b.l1||'',x1+135,301);
+  c.fillStyle='#A3FF10';c.font='800 27px UB';
+  c.fillText('+30 минут в STANDART за подписку на Telegram',X0+CW/2,334,CW-40);
+  c.font='900 32px UB';
   c.fillStyle='#A3FF10';c.fillText(b.l2||'',x2+108,28);c.textAlign='left';
   c.save();c.shadowColor='rgba(163,255,16,.35)';c.shadowBlur=40;rr(c,x2,54,216,216,24);c.fillStyle='#A3FF10';c.fill();c.restore();if(IMG.q2)c.drawImage(IMG.q2,x2+16,70,184,184)}}};
 function hexRgb(h){const n=parseInt(h.slice(1),16);return `${n>>16&255},${n>>8&255},${n&255}`}
