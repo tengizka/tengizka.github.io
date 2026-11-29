@@ -96,7 +96,7 @@ const DEFAULT={anim:'rise',dur:16,blocks:[
   {k:'m',n:'Утро',s:'8:00-13:00',a:'399',b:'499'},{k:'n',n:'Ночь',s:'22:00-8:00',a:'899',b:'999'}]},
  {t:'plate',on:true,ic:'tv',title:'TV-ЗОНА PS5',sub:'Samsung 65″ 4K · диван на двоих',price:'299',unit:'/h'},
  {t:'promo',on:true,img:'clock',c:'lime',title:'+1 час / в любом зале',text:'с каждой *1000₽* пополнения / и так до бесконечности'},
- {t:'qr',on:true,l1:'Наш канал',l2:'Бронь ПК'}]};
+ {t:'qr',on:true,l1:'Наш канал'}]};
 const NEW={
  promo:()=>({t:'promo',on:true,img:'none',c:'orange',title:'Новая акция',text:'Условия акции / *от 600₽*'}),
  plate:()=>({t:'plate',on:true,ic:'can',title:'НАПИТКИ',sub:'Gorilla, Coca-Cola, вода',price:'150',unit:''}),
@@ -104,7 +104,7 @@ const NEW={
  stats:()=>JSON.parse(JSON.stringify(DEFAULT.blocks[1])),
  table:()=>JSON.parse(JSON.stringify(DEFAULT.blocks[2]))};
 const ADDN={promo:'Акция',plate:'Плашка с ценой',band:'Полоса с текстом',stats:'Карточки'};
-const NAMES={logo:'Логотип',stats:'Карточки',table:'Таблица тарифов',plate:'Плашка с ценой',promo:'Акция',band:'Полоса',qr:'QR-коды'};
+const NAMES={logo:'Логотип',stats:'Карточки',table:'Таблица тарифов',plate:'Плашка с ценой',promo:'Акция',band:'Полоса',qr:'Бонус за Telegram'};
 let cfg;try{cfg=JSON.parse(localStorage.getItem('price_cfg')||'null')}catch{}
 if(!cfg?.blocks)cfg=JSON.parse(JSON.stringify(DEFAULT));
 if(!SCREEN){
@@ -190,13 +190,29 @@ const B={
      else{c.fillStyle='#fff';c.font='500 26px UB';c.fillText(r.t,x,by);x+=c.measureText(r.t).width}})});
    if(L.img){const I=L.img,can=b.img==='gorilla';let ih=can?286:210,iw=ih*I.width/I.height;if(!can&&iw>290){iw=290;ih=iw*I.height/I.width}const cx=can?X0+3+70+iw/2:X0+24+iw/2,cy=can?h-3+12-ih/2:h/2;c.save();c.translate(cx,cy);c.rotate((can?-9:-4)*Math.PI/180);
     c.shadowColor='rgba(0,0,0,.7)';c.shadowBlur=30;c.shadowOffsetY=18;c.drawImage(I,-iw/2,-ih/2,iw,ih);c.shadowColor=`rgba(${rgb},.35)`;c.shadowOffsetY=0;c.drawImage(I,-iw/2,-ih/2,iw,ih);c.restore()}}},
- qr:{h:()=>338,draw(c,b){const x1=242,x2=622;glowRect(c,x1,0,270,270,'rgba(163,255,16,.3)',50,'#fff');if(IMG.q1)c.drawImage(IMG.q1,x1+20,20,230,230);
-  c.fillStyle='#fff';c.font='900 28px UB';c.textAlign='center';c.fillText(b.l1||'',x1+135,301);
-  c.fillStyle='#A3FF10';c.font='800 27px UB';
-  c.fillText('+30 минут в STANDART за подписку на Telegram',X0+CW/2,334,CW-40);
-  c.font='900 32px UB';
-  c.fillStyle='#A3FF10';c.fillText(b.l2||'',x2+108,28);c.textAlign='left';
-  c.save();c.shadowColor='rgba(163,255,16,.35)';c.shadowBlur=40;rr(c,x2,54,216,216,24);c.fillStyle='#A3FF10';c.fill();c.restore();if(IMG.q2)c.drawImage(IMG.q2,x2+16,70,184,184)}}};
+ qr:{h:()=>304,draw(c,b){
+  const h=this.h(),qrSize=168,qrX=X0+CW-45-qrSize,qrY=49,left=X0+44;
+  const bg=c.createLinearGradient(X0,0,X0+CW,0);
+  bg.addColorStop(0,'#171F40');bg.addColorStop(1,'#101422');
+  glowRect(c,X0,0,CW,h,'rgba(91,123,255,.27)',34,'#101422');
+  c.fillStyle=bg;c.fillRect(X0,0,CW,h);
+  c.lineWidth=2;c.strokeStyle='#566CBE';c.strokeRect(X0+1,1,CW-2,h-2);
+  c.fillStyle='#9BAEFF';c.fillRect(X0,0,7,h);
+  c.fillRect(qrX-34,49,1,206);
+
+  c.fillStyle='#B9C6FF';c.font='700 22px RS';
+  spaced(c,'ЗА ПОДПИСКУ НА TELEGRAM',left,89,2);
+  c.fillStyle='#fff';c.font='900 64px UB';
+  c.fillText('+30 минут',left,173,qrX-left-64);
+  c.fillStyle='#D5DBF1';c.font='500 29px UB';
+  c.fillText('в зале STANDART',left,228);
+
+  c.fillStyle='#fff';rr(c,qrX,qrY,qrSize,qrSize,14);c.fill();
+  if(IMG.q1)c.drawImage(IMG.q1,qrX+9,qrY+9,qrSize-18,qrSize-18);
+  c.fillStyle='#D5DBF1';c.font='700 21px RS';c.textAlign='center';
+  c.fillText(b.l1||'',qrX+qrSize/2,253,qrSize+25);
+  c.textAlign='left';
+ }}};
 function hexRgb(h){const n=parseInt(h.slice(1),16);return `${n>>16&255},${n>>8&255},${n&255}`}
 
 // ---------- layout ----------
@@ -282,7 +298,7 @@ function editor(bb,b){
  if(b.t==='promo'){bb.appendChild(inp(b.title,'Заголовок: +1 час / в любом зале',v=>b.title=v));bb.appendChild(row(inp(b.text,'Условия: с каждой *1000₽* пополнения',v=>b.text=v)));
   bb.appendChild(sub('Картинка'));bb.appendChild(chipRow({clock:'Часы 3D',gorilla:'Банка Gorilla',custom:b.png?'Своя PNG':'+ Своя PNG',none:'Без картинки'},b.img,k=>{b.img=k;if(k==='custom'&&!b.png)setTimeout(()=>pickPng(b),0)}));if(b.png){const x=document.createElement('button');x.className='add';x.textContent='Заменить свою PNG';x.onclick=()=>pickPng(b);bb.appendChild(x)}bb.appendChild(sub('Цвет'));bb.appendChild(chipRow(COL,b.c,k=>b.c=k))}
  if(b.t==='band'){bb.appendChild(inp(b.text,'Текст полосы',v=>b.text=v));bb.appendChild(chipRow(COL,b.c,k=>b.c=k))}
- if(b.t==='qr'){bb.appendChild(row(inp(b.l1,'Под белым QR',v=>b.l1=v),inp(b.l2,'Над лаймовым QR',v=>b.l2=v)));const h=document.createElement('div');h.className='hint';h.textContent='Белый ведёт на канал, лаймовый в мини-апп. QR-коды всегда внизу.';bb.appendChild(h)}}
+ if(b.t==='qr'){bb.appendChild(inp(b.l1,'Подпись под QR-кодом',v=>b.l1=v))}}
 // Enter only hides the keyboard.
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();e.target.blur()}});
 
@@ -306,7 +322,7 @@ document.getElementById('play').onclick=()=>playing?still():play();
 document.getElementById('reset').onclick=()=>{cfg=JSON.parse(JSON.stringify(DEFAULT));open=new Set();changed();render();toast('Прайс как на ресепшене')};
 
 // ---------- start ----------
-async function assets(){const [logo,can,q1,q2,sh,clock]=await Promise.all(['../logo.svg','img/gorilla.png','img/qr_channel_logo.svg','img/qr_miniapp.svg','img/shape.svg','img/clock3d.png'].map(loadImg));IMG={logo,can,q1,q2,clock};await prepPngs();
+async function assets(){const [logo,can,q1,sh,clock]=await Promise.all(['../logo.svg','img/gorilla.png','img/qr_channel_logo.svg','img/shape.svg','img/clock3d.png'].map(loadImg));IMG={logo,can,q1,clock};await prepPngs();
  if(sh){shapeC=mk(760,760);shapeC.getContext('2d').drawImage(sh,0,0,760,760)}
  await Promise.all(['900 40px UB','800 40px UB','500 40px UB','400 40px UB','500 27px RS','700 30px RS','700 40px RSN','700 20px JB'].map(f=>document.fonts.load(f,'АБВ abc 123 ₽')))}
 async function access(){const t=document.getElementById('lockT');if(!tg?.initData){t.textContent='Доступ только для команды 1SHOT';return false}
