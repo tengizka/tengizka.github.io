@@ -88,6 +88,7 @@ const ICONS={pc:'Монитор',vip:'Алмаз',pad:'Геймпад',tv:'Те�
 
 // ---------- the price as it hangs at the reception (v4) ----------
 const STANDARD_HARDWARE='RTX 4060 · i5-13400F';
+const TELEGRAM_BONUS={t:'qr',on:true,kicker:'ЗА ПОДПИСКУ НА TELEGRAM',title:'+30 минут',subtitle:'в зале STANDART',l1:'Наш канал'};
 const DEFAULT={anim:'rise',dur:16,blocks:[
  {t:'logo',on:true,sub:'КОМПЬЮТЕРНЫЙ КЛУБ'},
  {t:'stats',on:true,items:[{ic:'pc',v:'20',s:'ПК в зале'},{ic:'vip',v:'10',s:'ПК в VIP',hl:true},{ic:'pad',v:'PS5',s:'TV-зона'}]},
@@ -96,14 +97,15 @@ const DEFAULT={anim:'rise',dur:16,blocks:[
   {k:'m',n:'Утро',s:'8:00-13:00',a:'399',b:'499'},{k:'n',n:'Ночь',s:'22:00-8:00',a:'899',b:'999'}]},
  {t:'plate',on:true,ic:'tv',title:'TV-ЗОНА PS5',sub:'Samsung 65″ 4K · диван на двоих',price:'299',unit:'/h'},
  {t:'promo',on:true,img:'clock',c:'lime',title:'+1 час / в любом зале',text:'с каждой *1000₽* пополнения / и так до бесконечности'},
- {t:'qr',on:true,l1:'Наш канал'}]};
+ {...TELEGRAM_BONUS}]};
 const NEW={
+ qr:()=>({...TELEGRAM_BONUS}),
  promo:()=>({t:'promo',on:true,img:'none',c:'orange',title:'Новая акция',text:'Условия акции / *от 600₽*'}),
  plate:()=>({t:'plate',on:true,ic:'can',title:'НАПИТКИ',sub:'Gorilla, Coca-Cola, вода',price:'150',unit:''}),
  band:()=>({t:'band',on:true,c:'lime',text:'Работаем 24/7 · Мира, 37'}),
  stats:()=>JSON.parse(JSON.stringify(DEFAULT.blocks[1])),
  table:()=>JSON.parse(JSON.stringify(DEFAULT.blocks[2]))};
-const ADDN={promo:'Акция',plate:'Плашка с ценой',band:'Полоса с текстом',stats:'Карточки'};
+const ADDN={promo:'Акция',plate:'Плашка с ценой',band:'Полоса с текстом',stats:'Карточки',qr:'Бонус за Telegram'};
 const NAMES={logo:'Логотип',stats:'Карточки',table:'Таблица тарифов',plate:'Плашка с ценой',promo:'Акция',band:'Полоса',qr:'Бонус за Telegram'};
 let cfg;try{cfg=JSON.parse(localStorage.getItem('price_cfg')||'null')}catch{}
 if(!cfg?.blocks)cfg=JSON.parse(JSON.stringify(DEFAULT));
@@ -201,16 +203,16 @@ const B={
   c.fillRect(qrX-34,49,1,206);
 
   c.fillStyle='#B9C6FF';c.font='700 22px RS';
-  spaced(c,'ЗА ПОДПИСКУ НА TELEGRAM',left,89,2);
+  c.fillText(b.kicker??TELEGRAM_BONUS.kicker,left,89,qrX-left-64);
   c.fillStyle='#fff';c.font='900 64px UB';
-  c.fillText('+30 минут',left,173,qrX-left-64);
+  c.fillText(b.title??TELEGRAM_BONUS.title,left,173,qrX-left-64);
   c.fillStyle='#D5DBF1';c.font='500 29px UB';
-  c.fillText('в зале STANDART',left,228);
+  c.fillText(b.subtitle??TELEGRAM_BONUS.subtitle,left,228,qrX-left-64);
 
   c.fillStyle='#fff';rr(c,qrX,qrY,qrSize,qrSize,14);c.fill();
   if(IMG.q1)c.drawImage(IMG.q1,qrX+9,qrY+9,qrSize-18,qrSize-18);
   c.fillStyle='#D5DBF1';c.font='700 21px RS';c.textAlign='center';
-  c.fillText(b.l1||'',qrX+qrSize/2,253,qrSize+25);
+  c.fillText(b.l1??TELEGRAM_BONUS.l1,qrX+qrSize/2,253,qrSize+25);
   c.textAlign='left';
  }}};
 function hexRgb(h){const n=parseInt(h.slice(1),16);return `${n>>16&255},${n>>8&255},${n&255}`}
@@ -279,7 +281,14 @@ function render(){const box=document.getElementById('blocks');box.innerHTML='';
   if(!['logo','qr'].includes(b.t))btn('✕',()=>{if(confirmDel(b)){cfg.blocks.splice(i,1);open=new Set();changed();render()}});
   el.appendChild(h);const bb=document.createElement('div');bb.className='bb';editor(bb,b);el.appendChild(bb);box.appendChild(el)});
  const add=document.getElementById('addb');add.innerHTML='';for(const k in ADDN){const x=document.createElement('button');x.className='chip';x.textContent='+ '+ADDN[k];
-  x.onclick=()=>{const qi=cfg.blocks.findIndex(b=>b.t==='qr');const at=qi<0?cfg.blocks.length:qi;cfg.blocks.splice(at,0,NEW[k]());open=new Set([at]);changed();render();toast('Блок добавлен, он над QR-кодами')};add.appendChild(x)}
+  const qi=cfg.blocks.findIndex(b=>b.t==='qr');
+  if(k==='qr'&&cfg.blocks[qi]?.on)continue;
+  x.onclick=()=>{
+   const at=qi<0?cfg.blocks.length:qi;
+   if(k==='qr'&&qi>=0)cfg.blocks[qi].on=true;
+   else cfg.blocks.splice(at,0,NEW[k]());
+   open=new Set([at]);changed();render();toast(k==='qr'?'Карточка Telegram включена':'Блок добавлен');
+  };add.appendChild(x)}
  const an=document.getElementById('anim');an.replaceChildren(chipRow(ANIM,cfg.anim,k=>{cfg.anim=k;if(k!=='none')setTimeout(()=>play(),80)}));
  document.getElementById('dur').replaceChildren(chipRow(DUR,String(cfg.dur),k=>cfg.dur=+k))}
 let delArm=null;function confirmDel(b){if(delArm===b)return true;delArm=b;toast('Нажми ✕ ещё раз, чтобы удалить');setTimeout(()=>{if(delArm===b)delArm=null},3000);return false}
@@ -298,7 +307,14 @@ function editor(bb,b){
  if(b.t==='promo'){bb.appendChild(inp(b.title,'Заголовок: +1 час / в любом зале',v=>b.title=v));bb.appendChild(row(inp(b.text,'Условия: с каждой *1000₽* пополнения',v=>b.text=v)));
   bb.appendChild(sub('Картинка'));bb.appendChild(chipRow({clock:'Часы 3D',gorilla:'Банка Gorilla',custom:b.png?'Своя PNG':'+ Своя PNG',none:'Без картинки'},b.img,k=>{b.img=k;if(k==='custom'&&!b.png)setTimeout(()=>pickPng(b),0)}));if(b.png){const x=document.createElement('button');x.className='add';x.textContent='Заменить свою PNG';x.onclick=()=>pickPng(b);bb.appendChild(x)}bb.appendChild(sub('Цвет'));bb.appendChild(chipRow(COL,b.c,k=>b.c=k))}
  if(b.t==='band'){bb.appendChild(inp(b.text,'Текст полосы',v=>b.text=v));bb.appendChild(chipRow(COL,b.c,k=>b.c=k))}
- if(b.t==='qr'){bb.appendChild(inp(b.l1,'Подпись под QR-кодом',v=>b.l1=v))}}
+ if(b.t==='qr'){
+  const fields={kicker:'Условие акции',title:'Бонус',subtitle:'Зал',l1:'Подпись под QR-кодом'};
+  for(const [key,label] of Object.entries(fields)){
+   const field=inp(b[key]??TELEGRAM_BONUS[key],label,value=>b[key]=value);
+   field.setAttribute('aria-label',label);
+   bb.append(sub(label),field);
+  }
+ }}
 // Enter only hides the keyboard.
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();e.target.blur()}});
 
