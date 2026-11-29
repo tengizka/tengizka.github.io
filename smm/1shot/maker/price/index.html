@@ -190,7 +190,7 @@ const B={
      else{c.fillStyle='#fff';c.font='500 26px UB';c.fillText(r.t,x,by);x+=c.measureText(r.t).width}})});
    if(L.img){const I=L.img,can=b.img==='gorilla';let ih=can?286:210,iw=ih*I.width/I.height;if(!can&&iw>290){iw=290;ih=iw*I.height/I.width}const cx=can?X0+3+70+iw/2:X0+24+iw/2,cy=can?h-3+12-ih/2:h/2;c.save();c.translate(cx,cy);c.rotate((can?-9:-4)*Math.PI/180);
     c.shadowColor='rgba(0,0,0,.7)';c.shadowBlur=30;c.shadowOffsetY=18;c.drawImage(I,-iw/2,-ih/2,iw,ih);c.shadowColor=`rgba(${rgb},.35)`;c.shadowOffsetY=0;c.drawImage(I,-iw/2,-ih/2,iw,ih);c.restore()}}},
- qr:{h:()=>304,draw(c,b){
+ qr:{h:()=>292,draw(c,b){
   const h=this.h(),qrSize=168,qrX=X0+CW-45-qrSize,qrY=49,left=X0+44;
   const bg=c.createLinearGradient(X0,0,X0+CW,0);
   bg.addColorStop(0,'#171F40');bg.addColorStop(1,'#101422');
