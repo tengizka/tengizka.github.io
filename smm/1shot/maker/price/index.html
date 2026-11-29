@@ -214,16 +214,31 @@ const B={
   c.fillText(b.l1??TELEGRAM_BONUS.l1,qrX+qrSize/2,253,qrSize+25);
   c.textAlign='left';
  }}};
+const CLOCK_TURN_SECONDS=4;
+let clockSprite=null;
 function drawClock(c,h,t){
  const image=IMG.clock;
  if(!image)return;
+ if(!clockSprite){
+  clockSprite=mk(image.width,image.height);
+  const sprite=clockSprite.getContext('2d');
+  sprite.drawImage(image,0,0);
+  const pixels=sprite.getImageData(0,0,image.width,image.height);
+  // The source image includes a translucent ground shadow. Keep it out of the rotation.
+  for(let i=3;i<pixels.data.length;i+=4){
+   const alpha=pixels.data[i];
+   if(alpha<128)pixels.data[i]=Math.max(0,(alpha-90)*128/38);
+  }
+  sprite.putImageData(pixels,0,0);
+ }
  const height=210,width=height*image.width/image.height;
- const phase=Number.isFinite(t)?t*Math.PI/2:0;
+ const angle=Number.isFinite(t)?(t%CLOCK_TURN_SECONDS)/CLOCK_TURN_SECONDS*Math.PI*2:0;
  c.save();
- c.translate(X0+26+width/2,h/2-7*Math.sin(phase));
- c.rotate((-4+6*Math.sin(phase))*Math.PI/180);
- c.shadowColor='rgba(0,0,0,.65)';c.shadowBlur=20;c.shadowOffsetY=13;
- c.drawImage(image,-width/2,-height/2,width,height);
+ c.translate(X0+148,h/2);
+ c.shadowColor='rgba(0,0,0,.65)';c.shadowBlur=20;c.shadowOffsetY=12;
+ c.rotate(angle-4*Math.PI/180);
+ // Rotate about the center of the clock body in the original sprite.
+ c.drawImage(clockSprite,-width*535/922,-height*397/808,width,height);
  c.restore();
 }
 function hexRgb(h){const n=parseInt(h.slice(1),16);return `${n>>16&255},${n>>8&255},${n&255}`}
@@ -272,7 +287,9 @@ const prev=document.getElementById(SCREEN?'scr':'prev');prev.appendChild(cv);
 let playing=0,raf=0;
 function still(){cancelAnimationFrame(raf);playing=0;const L=frame(Infinity);document.getElementById('warn').classList.toggle('on',L.over);setPlay()}
 function play(loop=false){cancelAnimationFrame(raf);const t0=performance.now();playing=1;setPlay();
- const step=now=>{const t=(now-t0)/1000;frame(t);if(!loop&&t>introLen()+.3){still();return}raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)}
+ const clockVisible=cfg.blocks.some(b=>b.on&&b.t==='promo'&&b.img==='clock');
+ const end=(cfg.anim==='none'?0:introLen()+.3)+(clockVisible?CLOCK_TURN_SECONDS:0);
+ const step=now=>{const t=(now-t0)/1000;frame(t);if(!loop&&t>Math.max(.3,end)){still();return}raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)}
 function setPlay(){const b=document.getElementById('play');if(b)b.textContent=playing?'■ Стоп':'▶ Анимировать'}
 
 // ---------- editor ----------
