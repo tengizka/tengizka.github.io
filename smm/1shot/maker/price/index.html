@@ -192,12 +192,13 @@ const B={
   const ps5=b.ic==='ps5';
   icon(c,b.ic,106,22,60,'#000');
   c.fillStyle='#000';c.font='700 36px RSN';spaced(c,String(b.title||''),192,52,2);
-  c.font='700 18px UB';c.fillText(b.sub||'',192,78,ps5&&b.price?426:590);
+  c.font='700 18px UB';c.fillText(b.sub||'',192,78,ps5&&b.price?522:590);
   if(!b.price)return;
   if(ps5){
-   c.fillStyle='#D3D5DC';c.fillRect(652,20,2,64);
-   c.fillStyle='#000';c.font='700 23px UB';c.fillText('1 час',689,59,110);
-   price(c,num(b.price,k),974,69,50,'#000');
+   c.fillStyle='#D3D5DC';c.fillRect(749,20,2,64);
+   price(c,num(b.price,k),974,57,49,'#000');
+   c.fillStyle='#535660';c.font='700 16px RS';
+   spaced(c,'ЗА ЧАС',974,82,2.5,'right');
   }else price(c,num(b.price,k),974,74,58,'#000','right',b.unit||'');
  }},
  band:{h:()=>84,draw(c,b){const col=COL[b.c]?.[0]||'#A3FF10';c.fillStyle=col;c.fillRect(X0,0,CW,84);c.fillStyle=b.c==='blue'?'#fff':'#000';
