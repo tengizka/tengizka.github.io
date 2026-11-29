@@ -89,7 +89,7 @@ const ICONS={pc:'Монитор',vip:'Алмаз',pad:'Геймпад',tv:'Те�
 // ---------- the price as it hangs at the reception (v4) ----------
 const STANDARD_HARDWARE='RTX 4060 · i5-13400F';
 const TELEGRAM_BONUS={t:'qr',on:true,kicker:'ЗА ПОДПИСКУ НА TELEGRAM',title:'+30 минут',subtitle:'в зале STANDART',l1:'Наш канал'};
-const DEFAULT={anim:'rise',dur:16,blocks:[
+const DEFAULT={anim:'none',dur:16,blocks:[
  {t:'logo',on:true,sub:'КОМПЬЮТЕРНЫЙ КЛУБ'},
  {t:'stats',on:true,items:[{ic:'pc',v:'20',s:'ПК в зале'},{ic:'vip',v:'10',s:'ПК в VIP',hl:true},{ic:'pad',v:'PS5',s:'TV-зона'}]},
  {t:'table',on:true,k:'ТАРИФ',c1:'STANDART',s1:STANDARD_HARDWARE,c2:'VIP',s2:'RTX 4070 · I7-13700F',rows:[
@@ -195,22 +195,22 @@ const B={
  qr:{h:()=>292,draw(c,b){
   const h=this.h(),qrSize=168,qrX=X0+CW-45-qrSize,qrY=49,left=X0+44;
   const bg=c.createLinearGradient(X0,0,X0+CW,0);
-  bg.addColorStop(0,'#171F40');bg.addColorStop(1,'#101422');
-  glowRect(c,X0,0,CW,h,'rgba(91,123,255,.27)',34,'#101422');
+  bg.addColorStop(0,'#123F56');bg.addColorStop(1,'#0A2538');
+  glowRect(c,X0,0,CW,h,'rgba(69,197,255,.40)',38,'#0A2538');
   c.fillStyle=bg;c.fillRect(X0,0,CW,h);
-  c.lineWidth=2;c.strokeStyle='#566CBE';c.strokeRect(X0+1,1,CW-2,h-2);
-  c.fillStyle='#536391';c.fillRect(qrX-34,49,1,206);
+  c.lineWidth=3;c.strokeStyle='#55CFFF';c.strokeRect(X0+1.5,1.5,CW-3,h-3);
+  c.fillStyle='#416C82';c.fillRect(qrX-34,49,1,206);
 
-  c.fillStyle='#B9C6FF';c.font='700 22px RS';
+  c.fillStyle='#E2F5FF';c.font='700 27px RS';
   c.fillText(b.kicker??TELEGRAM_BONUS.kicker,left,89,qrX-left-64);
-  c.fillStyle='#fff';c.font='900 64px UB';
+  c.fillStyle='#70DCFF';c.font='900 76px UB';
   c.fillText(b.title??TELEGRAM_BONUS.title,left,173,qrX-left-64);
-  c.fillStyle='#D5DBF1';c.font='500 29px UB';
+  c.fillStyle='#E2F5FF';c.font='500 29px UB';
   c.fillText(b.subtitle??TELEGRAM_BONUS.subtitle,left,228,qrX-left-64);
 
   c.fillStyle='#fff';rr(c,qrX,qrY,qrSize,qrSize,14);c.fill();
   if(IMG.q1)c.drawImage(IMG.q1,qrX+9,qrY+9,qrSize-18,qrSize-18);
-  c.fillStyle='#D5DBF1';c.font='700 21px RS';c.textAlign='center';
+  c.fillStyle='#E2F5FF';c.font='700 21px RS';c.textAlign='center';
   c.fillText(b.l1??TELEGRAM_BONUS.l1,qrX+qrSize/2,253,qrSize+25);
   c.textAlign='left';
  }}};
