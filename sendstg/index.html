@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Вход</title>
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 1.5rem; background: #181414; color: #f7eeeb; font: 1rem/1.5 system-ui, sans-serif }
+    main { width: min(100%, 22rem) }
+    h1 { font: 400 clamp(2.75rem, 12vw, 4rem)/1 Georgia, serif; margin: 0 0 1.75rem }
+    label { display: block; margin-bottom: .5rem }
+    input, button { width: 100%; padding: .8rem 1rem; border-radius: .55rem; font: inherit }
+    input { border: 1px solid #827173; background: #211a1b; color: inherit; margin-bottom: .75rem }
+    button { border: 0; background: #f5d6cd; color: #211313; font-weight: 650; cursor: pointer }
+    button:disabled { opacity: .7; cursor: wait }
+    input:focus-visible, button:focus-visible { outline: 2px solid #f5d6cd; outline-offset: 3px }
+    #status { color: #f5beaf; min-height: 1.5em; margin: .75rem 0 0 }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Вход</h1>
+    <form id="access">
+      <label for="pin">Пароль</label>
+      <input id="pin" type="password" inputmode="numeric" minlength="2" maxlength="2" pattern="[0-9]{2}" autocomplete="off" required>
+      <button type="submit">Открыть</button>
+      <p id="status" role="status"></p>
+    </form>
+  </main>
+  <script>
+    const endpoint = "https://lbuitcpgsjryngiteksa.supabase.co/functions/v1/sendstg";
+    const form = document.querySelector("#access");
+    const pin = document.querySelector("#pin");
+    const button = form.querySelector("button");
+    const status = document.querySelector("#status");
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (button.disabled) return;
+      button.disabled = true;
+      status.textContent = "";
+      try {
+        const response = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ pin: pin.value }),
+          credentials: "omit",
+          cache: "no-store",
+        });
+
+        if (response.status === 401) {
+          status.textContent = "Неверный пароль.";
+          pin.select();
+          return;
+        }
+        if (response.status === 429) {
+          status.textContent = "Лимит попыток исчерпан. Попробуй завтра.";
+          return;
+        }
+        if (!response.ok) throw new Error("Request failed");
+        const { page } = await response.json();
+        if (typeof page !== "string") throw new Error("Invalid response");
+        pin.value = "";
+        document.open();
+        document.write(page);
+        document.close();
+      } catch {
+        status.textContent = "Страница временно недоступна. Попробуй ещё раз.";
+      } finally {
+        button.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
