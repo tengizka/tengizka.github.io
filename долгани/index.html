@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light">
+<title>Долгани — договор займа</title>
+<style>
+:root{font:16px/1.5 system-ui,sans-serif;color:#191822;background:#f0eef5;--line:#dedbe7;--muted:#595563;--accent:#d9ff73}
+*{box-sizing:border-box}body{margin:0}button,input,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.55;cursor:default}
+[hidden]{display:none!important}.bar{background:#1d1b25;color:#faf8ff}.bar-inner,main{max-width:1180px;margin:auto;padding-inline:clamp(16px,4vw,36px)}.bar-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:68px}.brand{font-size:1.55rem;font-weight:900;letter-spacing:-.08em}.brand small{font-size:inherit;color:var(--accent)}.bar small:last-child{font-size:.875rem}
+main{padding-block:clamp(20px,4vw,44px) 52px}.intro{margin-bottom:26px}h1,h2,p{margin:0}h1{font-size:clamp(2.4rem,7vw,4.3rem);line-height:1;letter-spacing:-.075em;margin-bottom:12px}h2{font-size:1.24rem;line-height:1.25;letter-spacing:-.035em}.intro p,.note{color:var(--muted)}
+.layout{display:grid;grid-template-columns:1.04fr 1fr;gap:20px;align-items:start}.left{display:grid;gap:14px}.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:clamp(16px,3vw,24px)}.card h2{margin-bottom:15px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.span{grid-column:1/-1}
+label{display:block;font-size:.9rem;font-weight:650}input:not([type=checkbox]),select{display:block;width:100%;min-width:0;min-height:44px;margin-top:5px;border:1px solid #cfccdb;border-radius:10px;padding:7px 10px;color:inherit;background:#fcfbfe}select{appearance:none;padding-right:32px;background:#fcfbfe linear-gradient(45deg,transparent 50%,#595563 50%) calc(100% - 17px) 50%/6px 6px no-repeat;background-image:linear-gradient(45deg,transparent 50%,#595563 50%),linear-gradient(135deg,#595563 50%,transparent 50%);background-position:calc(100% - 17px) 50%,calc(100% - 11px) 50%;background-size:6px 6px;background-repeat:no-repeat}
+:focus-visible{outline:2px solid #6646c4;outline-offset:3px}.check{display:flex;align-items:baseline;gap:8px;font-weight:550;margin-top:12px}.check input{accent-color:#6545c5;flex:none}.note{font-size:.875rem}.fine{margin-top:7px}.pad{display:block;width:100%;height:auto;touch-action:none;border:1px dashed #aaa4ba;border-radius:12px;background:linear-gradient(to bottom,transparent 75%,#e0ddea 75%,#e0ddea calc(75% + 1px),transparent calc(75% + 1px)),#faf9fd;cursor:crosshair;margin-top:12px}.padrow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:5px}.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}.btn{border:1px solid #cfccdb;border-radius:10px;background:white;color:#1d1b25;padding:8px 13px;font-weight:700;min-height:42px}.primary{background:var(--accent);border-color:#a6c84c}.textbtn{border:0;background:none;color:#51438a;font-weight:700;padding:7px 0}.notice{margin-top:10px;color:#473675;overflow-wrap:anywhere}.error{color:#a12738}.preview{border-radius:20px;background:#e3dfec;padding:clamp(14px,3vw,24px)}.preview-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:10px}.preview-head h2{font-size:1rem}.paper{width:100%;height:auto;display:block;background:white;box-shadow:0 12px 30px #27203520}.linkout{margin-top:12px}.status{display:grid;gap:5px}.status strong{font-size:1.1rem}.jokes{padding-left:19px;margin:9px 0 0}.jokes li+li{margin-top:5px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}}
+@media(max-width:390px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="bar"><div class="bar-inner"><div class="brand">долгани<small>.</small></div><small>Тенгиз × Никита</small></div></header>
+<main>
+<section class="intro"><h1 id="title">Договор займа</h1><p id="subtitle">Укажите условия, подпишите и отправьте ссылку второй стороне.</p></section>
+<div class="layout">
+<div class="left">
+<div class="card status" id="shared" hidden></div>
+<form id="terms" class="card">
+<h2>Условия займа</h2>
+<div class="grid">
+<label>ФИО Тенгиза<input name="tengiz" placeholder="Тенгиз …" maxlength="90" required></label>
+<label>ФИО Никиты<input name="nikita" placeholder="Никита …" maxlength="90" required></label>
+<label>Кто берёт в долг<select name="borrower"><option value="nikita">Никита</option><option value="tengiz">Тенгиз</option></select></label>
+<label>Сумма в рублях<input name="amount" inputmode="decimal" placeholder="5 000" maxlength="16" required></label>
+<label>Дата передачи<input name="transfer" type="date" min="1900-01-01" max="2099-12-31" required></label>
+<label>Вернуть до (включительно)<input name="due" type="date" min="1900-01-01" max="2099-12-31" required></label>
+<label>Передача денег<select name="transferMethod"><option value="bank">Банковским переводом</option><option value="cash">Наличными</option></select></label>
+<label>Возврат денег<select name="returnMethod"><option value="bank">Банковским переводом</option><option value="cash">Наличными</option></select></label>
+</div>
+<label class="check"><input name="received" type="checkbox"> Деньги уже переданы</label>
+<label class="check"><input name="jokes" type="checkbox" checked> Добавить шуточный протокол просрочки</label>
+<details class="note fine"><summary>Что за протокол</summary><ul class="jokes" id="jokes"></ul></details>
+</form>
+<section class="card" id="sign">
+<h2 id="sign-title">Ваша подпись</h2>
+<label id="author-label">Кто подписывает<select id="author"><option value="tengiz">Тенгиз</option><option value="nikita">Никита</option></select></label>
+<canvas class="pad" id="pad" width="600" height="180" aria-label="Поле подписи пальцем или мышью"></canvas>
+<div class="padrow"><span class="note">Распишитесь пальцем или мышью.</span><button class="textbtn" id="clear" type="button">Очистить</button></div>
+</section>
+<section class="card" id="actions">
+<h2 id="actions-title">Отправить на подпись</h2>
+<p class="note" id="action-note">Открыть договор сможет любой, у кого есть ссылка. Отправьте её лично второй стороне.</p>
+<div class="actions">
+<button class="btn primary" id="share" type="button">Создать ссылку</button>
+<button class="btn" id="pdf" type="button">PDF для подписи от руки</button>
+</div>
+<div class="linkout" id="linkout" hidden>
+<label id="link-label" for="link">Ссылка для второй стороны</label>
+<input id="link" readonly spellcheck="false">
+<button class="textbtn" id="copy" type="button">Скопировать ссылку</button>
+</div>
+<p class="notice" id="notice" role="status" hidden></p>
+</section>
+</div>
+<aside class="preview"><div class="preview-head"><h2>Предпросмотр PDF</h2><span class="note">А4</span></div><canvas class="paper" id="paper" width="1488" height="2104" aria-label="Предпросмотр договора. Условия можно прочитать в форме или карточке договора."></canvas></aside>
+</div>
+</main>
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+const form = byId('terms');
+const field = name => form.elements.namedItem(name);
+const paper = byId('paper');
+const pad = byId('pad');
+const padContext = pad.getContext('2d');
+const people = {tengiz: 'Тенгиз', nikita: 'Никита'};
+const methods = {bank: 'банковским переводом', cash: 'наличными'};
+const jokes = [
+  'На один вечер должник получает титул «Министр переноса дедлайнов». Кресло министра предоставляется воображаемое.',
+  'Кошелёк вправе собрать экстренную пресс-конференцию и объявить: «Деньги ушли за хлебом». Пресс-секретарь — любой носок без пары.',
+  'При втором переносе можно торжественно наградить пустой кошелёк орденом «За выдающееся отсутствие». Вручение проходит под гимн калькулятора.'
+];
+const enc = new TextEncoder();
+const dec = new TextDecoder('utf-8', {fatal:true});
+const rubles = new Intl.NumberFormat('ru-RU', {minimumFractionDigits:2, maximumFractionDigits:2});
+const dateFormat = new Intl.DateTimeFormat('ru-RU', {timeZone:'UTC'});
+const signedDate = new Intl.DateTimeFormat('ru-RU', {dateStyle:'short', timeStyle:'short', timeZone:'Europe/Moscow'});
+const cleanUrl = new URL(location.pathname.replace(/\/?$/, '/'), location.origin);
+const dateText = value => value ? dateFormat.format(new Date(value + 'T12:00:00Z')) : '__________';
+const other = person => person === 'tengiz' ? 'nikita' : 'tengiz';
+const marks = [];
+let activeStroke = null, pointer = null, shared = null, output = null, busy = false;
+
+for (const joke of jokes) {
+  const item = document.createElement('li');
+  item.textContent = joke;
+  byId('jokes').append(item);
+}
+
+function show(message, error = false) {
+  const node = byId('notice');
+  node.hidden = !message;
+  node.textContent = message;
+  node.classList.toggle('error', error);
+}
+
+function normalizedName(value) {
+  return value.trim().replace(/\s+/gu, ' ');
+}
+function validDate(value) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value) || value < '1900-01-01' || value > '2099-12-31') return false;
+  const parsed = new Date(value + 'T12:00:00Z');
+  return !Number.isNaN(+parsed) && parsed.toISOString().slice(0,10) === value;
+}
+function formTerms() {
+  const amount = field('amount').value.replace(/[\u0020\u00a0\u202f]/g, '').replace(',', '.');
+  return {
+    tengiz:normalizedName(field('tengiz').value), nikita:normalizedName(field('nikita').value),
+    borrower:field('borrower').value,
+    cents:/^\d{1,9}(?:\.\d{1,2})?$/.test(amount) ? Math.round(Number(amount)*100) : 0,
+    transfer:field('transfer').value, due:field('due').value,
+    transferMethod:field('transferMethod').value, returnMethod:field('returnMethod').value,
+    received:field('received').checked, jokes:field('jokes').checked
+  };
+}
+function validName(value) {
+  return typeof value === 'string' && value.length <= 90 && /^\p{L}[\p{L}\p{M} .’'\-]* \p{L}[\p{L}\p{M} .’'\-]*$/u.test(value);
+}
+function validTerms(terms) {
+  return terms && validName(terms.tengiz) && validName(terms.nikita) && terms.tengiz.toLowerCase() !== terms.nikita.toLowerCase()
+    && Object.hasOwn(people, terms.borrower) && Number.isSafeInteger(terms.cents)
+    && terms.cents > 0 && terms.cents < 100000000000 && validDate(terms.transfer) && validDate(terms.due)
+    && terms.due >= terms.transfer && Object.hasOwn(methods, terms.transferMethod) && Object.hasOwn(methods, terms.returnMethod)
+    && typeof terms.received === 'boolean' && typeof terms.jokes === 'boolean';
+}
+function readTerms() {
+  for (const name of ['tengiz','nikita','amount','due']) field(name).setCustomValidity('');
+  const terms = formTerms();
+  for (const name of ['tengiz','nikita']) {
+    if (!validName(terms[name])) field(name).setCustomValidity('Введите фамилию и имя целиком.');
+  }
+  if (terms.tengiz && terms.tengiz.toLowerCase() === terms.nikita.toLowerCase()) {
+    field('nikita').setCustomValidity('Укажите ФИО второй стороны.');
+  }
+  if (!terms.cents) field('amount').setCustomValidity('Введите сумму больше нуля с точностью до двух знаков после запятой.');
+  if (terms.transfer && terms.due && terms.due < terms.transfer) {
+    field('due').setCustomValidity('Срок возврата не может быть раньше передачи денег.');
+  }
+  return form.reportValidity() && validTerms(terms) ? terms : null;
+}
+
+function ink(context, paths, x, y, width, height, lineWidth) {
+  context.save();
+  context.lineWidth = lineWidth;
+  context.strokeStyle = '#17171b';
+  context.lineCap = 'round';
+  context.lineJoin = 'round';
+  for (const stroke of paths) {
+    if (stroke.length < 4) continue;
+    context.beginPath();
+    context.moveTo(x + stroke[0]*width/600, y + stroke[1]*height/180);
+    for (let i=2;i<stroke.length;i+=2) context.lineTo(x + stroke[i]*width/600, y + stroke[i+1]*height/180);
+    context.stroke();
+  }
+  context.restore();
+}
+function padPoint(event) {
+  const box = pad.getBoundingClientRect();
+  return [
+    Math.round(Math.max(0, Math.min(600, (event.clientX-box.left)*600/box.width))),
+    Math.round(Math.max(0, Math.min(180, (event.clientY-box.top)*180/box.height)))
+  ];
+}
+function redrawPad() {
+  padContext.clearRect(0,0,600,180);
+  ink(padContext, marks, 0,0,600,180,4);
+}
+function clearPad() {
+  marks.length = 0;
+  activeStroke = null;
+  pointer = null;
+  redrawPad();
+}
+pad.addEventListener('pointerdown', event => {
+  if (pointer !== null || busy || event.button !== 0 || marks.length >= 24) return;
+  event.preventDefault();
+  pad.setPointerCapture(event.pointerId);
+  pointer = event.pointerId;
+  activeStroke = padPoint(event);
+  marks.push(activeStroke);
+  clearLink();
+});
+pad.addEventListener('pointermove', event => {
+  if (event.pointerId !== pointer || !activeStroke || activeStroke.length >= 240) return;
+  const [x,y] = padPoint(event);
+  const end = activeStroke.length;
+  if (Math.hypot(x-activeStroke[end-2],y-activeStroke[end-1]) < 3) return;
+  activeStroke.push(x,y);
+  redrawPad();
+  renderPreview();
+});
+function endStroke(event) {
+  if (event.pointerId !== pointer) return;
+  if (activeStroke?.length < 4) marks.pop();
+  pointer = null;
+  activeStroke = null;
+}
+pad.addEventListener('pointerup', endStroke);
+pad.addEventListener('pointercancel', endStroke);
+pad.addEventListener('lostpointercapture', endStroke);
+byId('clear').onclick = () => { clearPad(); clearLink(); renderPreview(); };
+
+function signatureLength(paths) {
+  let total = 0;
+  for (const stroke of paths) {
+    for(let i=2;i<stroke.length;i+=2) total += Math.hypot(stroke[i]-stroke[i-2], stroke[i+1]-stroke[i-1]);
+  }
+  return total;
+}
+function encodeMarks(paths) {
+  const drawable = paths.filter(stroke => stroke.length >= 4);
+  const pointCount = drawable.reduce((sum,stroke)=>sum+stroke.length/2,0);
+  const bytes = [];
+  for (const stroke of drawable) {
+    const original = stroke.length/2;
+    const count = Math.min(original,Math.max(2,Math.floor(original*220/pointCount)));
+    bytes.push(count);
+    for (let i=0;i<count;i++) {
+      const index = 2*Math.round(i*(original-1)/(count-1));
+      bytes.push(Math.round(stroke[index]*255/600),Math.round(stroke[index+1]*255/180));
+    }
+  }
+  return b64(new Uint8Array(bytes));
+}
+function decodeMarks(encoded) {
+  if (typeof encoded !== 'string' || encoded.length > 7800) throw new Error('Bad signature');
+  const bytes = from64(encoded);
+  const paths = [];
+  for(let i=0;i<bytes.length;) {
+    const count = bytes[i++];
+    if (count < 2 || count > 120 || i+2*count > bytes.length || paths.length >= 24) throw new Error('Bad stroke');
+    const stroke = [];
+    for(let j=0;j<count;j++) stroke.push(bytes[i++]*600/255, bytes[i++]*180/255);
+    paths.push(stroke);
+  }
+  if(signatureLength(paths) < 14) throw new Error('Empty signature');
+  return paths;
+}
+function b64(bytes) {
+  let binary = '';
+  for(let i=0;i<bytes.length;i+=8192) binary += String.fromCharCode(...bytes.subarray(i,i+8192));
+  return btoa(binary).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/g,'');
+}
+function from64(text) {
+  return Uint8Array.from(atob(text.replace(/-/g,'+').replace(/_/g,'/')), ch => ch.charCodeAt(0));
+}
+async function zip(bytes) {
+  const stream = new Blob([bytes]).stream().pipeThrough(new CompressionStream('deflate'));
+  return new Uint8Array(await new Response(stream).arrayBuffer());
+}
+async function unzip(bytes) {
+  const reader = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate')).getReader();
+  const parts = [];
+  let size = 0;
+  for (;;) {
+    const chunk = await reader.read();
+    if (chunk.done) break;
+    size += chunk.value.length;
+    if (size > 28000) {
+      await reader.cancel();
+      throw new Error('Oversize document');
+    }
+    parts.push(chunk.value);
+  }
+  const combined = new Uint8Array(size);
+  let offset = 0;
+  for (const part of parts) {
+    combined.set(part,offset);
+    offset += part.length;
+  }
+  return combined;
+}
+async function createLink(doc) {
+  const secret = crypto.getRandomValues(new Uint8Array(32));
+  const nonce = crypto.getRandomValues(new Uint8Array(12));
+  const key = await crypto.subtle.importKey('raw',secret,'AES-GCM',false,['encrypt']);
+  const data = await zip(enc.encode(JSON.stringify(doc)));
+  const encrypted = new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv:nonce},key,data));
+  const url = new URL(cleanUrl);
+  url.hash = 'd1.' + b64(secret) + '.' + b64(nonce) + '.' + b64(encrypted);
+  return url.href;
+}
+async function loadLink() {
+  const hash = location.hash.slice(1);
+  if (!/^d1\.[A-Za-z0-9_-]{43}\.[A-Za-z0-9_-]{16}\.[A-Za-z0-9_-]{20,26000}$/.test(hash)) throw new Error('Bad link');
+  const [,secret,nonce,cipher] = hash.split('.');
+  const key = await crypto.subtle.importKey('raw',from64(secret),'AES-GCM',false,['decrypt']);
+  const bytes = await crypto.subtle.decrypt({name:'AES-GCM',iv:from64(nonce)},key,from64(cipher));
+  const doc = JSON.parse(dec.decode(await unzip(new Uint8Array(bytes))));
+  if (!doc || !validTerms(doc.terms) || !/^[0-9A-F]{8}$/.test(doc.number) || !Object.hasOwn(people,doc.author)
+    || !Array.isArray(doc.signatures) || doc.signatures.length < 1 || doc.signatures.length > 2) throw new Error('Bad document');
+  doc.signatures.forEach((sign,i) => {
+    if (!sign || sign.person !== (i === 0 ? doc.author : other(doc.author))
+      || !Number.isSafeInteger(sign.time) || sign.time < Date.UTC(2020,0,1) || sign.time > Date.UTC(2100,0,1)) throw new Error('Bad signer');
+    sign.paths = decodeMarks(sign.ink);
+  });
+  return doc;
+}
+
+function clearLink() {
+  output = null;
+  byId('linkout').hidden = true;
+  byId('link').value = '';
+  show('');
+}
+function activePerson() {
+  return shared ? other(shared.author) : byId('author').value;
+}
+function renderPreview() {
+  if (output) { drawDocument(output); return; }
+  const terms = shared ? shared.terms : formTerms();
+  const signatures = [...(shared?.signatures ?? [])];
+  if (signatures.length < 2 && signatureLength(marks) >= 14) {
+    signatures.push({person:activePerson(),paths:marks});
+  }
+  drawDocument({terms,signatures,number:shared?.number});
+}
+form.addEventListener('input', () => {
+  clearPad(); clearLink(); renderPreview();
+});
+byId('author').onchange = () => { clearPad(); clearLink(); renderPreview(); };
+
+function money(terms) {
+  return terms.cents ? rubles.format(terms.cents/100) + ' руб.' : '__________ руб.';
+}
+function drawDocument(doc) {
+  const ctx = paper.getContext('2d',{alpha:false});
+  const w = 744;
+  const h = 1052;
+  const left = 58;
+  const right = w-left;
+  const full = right-left;
+  const t = doc.terms;
+  const lender = other(t.borrower);
+  const name = p => t[p] || (p === 'tengiz' ? 'ФИО Тенгиза' : 'ФИО Никиты');
+  const method = value => methods[value] || 'согласованным сторонами способом';
+
+  ctx.setTransform(2,0,0,2,0,0);
+  ctx.fillStyle = '#fff';
+  ctx.fillRect(0,0,w,h);
+  ctx.fillStyle = '#17171b';
+  ctx.strokeStyle = '#17171b';
+  ctx.textBaseline = 'alphabetic';
+
+  function textLine(value, x, y, size, weight = 400) {
+    ctx.font = weight + ' ' + size + 'px Arial, sans-serif';
+    ctx.fillText(value,x,y);
+  }
+  function wrapped(value,x,y,width,size,leading,weight=400) {
+    ctx.font = weight + ' ' + size + 'px Arial, sans-serif';
+    let line = '';
+    for (const word of value.split(' ')) {
+      if (line && ctx.measureText(line+' '+word).width > width) {
+        ctx.fillText(line,x,y);
+        y += leading;
+        line = '';
+      }
+      let rest = word;
+      while (ctx.measureText(rest).width > width) {
+        const chars = Array.from(rest);
+        let count = 1;
+        while (count < chars.length && ctx.measureText(chars.slice(0,count+1).join('')).width <= width) count++;
+        ctx.fillText(chars.slice(0,count).join(''),x,y);
+        y += leading;
+        rest = chars.slice(count).join('');
+      }
+      line += (line ? ' ' : '') + rest;
+    }
+    if (line) ctx.fillText(line,x,y);
+    return y + leading;
+  }
+  function rule(x1,x2,y) {
+    ctx.beginPath(); ctx.moveTo(x1,y); ctx.lineTo(x2,y); ctx.stroke();
+  }
+  function clause(title,body,y) {
+    textLine(title,left,y,17,700);
+    return wrapped(body,left,y+25,full,16,22)+12;
+  }
+
+  textLine('ДОЛГАНИ',left,58,14,800);
+  textLine(doc.number ? '№ '+doc.number : 'ПРЕДПРОСМОТР',right-122,58,13,700);
+  rule(left,right,73);
+  textLine('Договор денежного займа',left,121,34,700);
+  textLine('Беспроцентный заём между физическими лицами',left,151,16);
+  let y = wrapped('Займодавец: '+name(lender)+'.',left,190,full,16,22);
+  y = wrapped('Заёмщик: '+name(t.borrower)+'.',left,y+3,full,16,22)+15;
+  y = clause('1. Сумма и передача денег',t.received
+    ? 'Заёмщик подтверждает, что получил от займодавца '+money(t)+' '+dateText(t.transfer)+' '+method(t.transferMethod)+'. Заём беспроцентный.'
+    : 'Стороны согласовали передачу '+money(t)+' '+dateText(t.transfer)+' '+method(t.transferMethod)+'. Факт передачи подтверждается отдельно. Заём беспроцентный.',y);
+  y = clause('2. Возврат займа','Заёмщик обязуется вернуть всю сумму '+method(t.returnMethod)+' не позднее '+dateText(t.due)+' включительно. Досрочный возврат возможен.',y);
+  y = clause('3. Просрочка','При просрочке заёмщик уведомляет займодавца. Новый срок стороны могут согласовать письменно.',y);
+  if(t.jokes) {
+    textLine('Шуточный протокол просрочки',left,y,16,700);
+    y = wrapped('Добровольные шутки без штрафов и обязательств.',left,y+22,full,14,19)+4;
+    for(const joke of jokes) y = wrapped('• '+joke,left,y,full,14,19)+4;
+  }
+  y = Math.max(y+5,620);
+  textLine('Подписи сторон',left,y,17,700);
+  const column = (full-28)/2;
+  const peopleByRole = [lender,t.borrower];
+  for (let i=0;i<2;i++) {
+    const p = peopleByRole[i];
+    const x = left+i*(column+28);
+    textLine(i===0 ? 'Займодавец' : 'Заёмщик',x,y+27,15,700);
+    const signature = doc.signatures.find(item => item.person===p);
+    if(signature?.paths) ink(ctx,signature.paths,x+4,y+36,column-10,63,2.1);
+    rule(x,x+column,y+101);
+    const end = wrapped(name(p),x,y+124,column,14,16);
+    if(signature?.time) textLine(signedDate.format(signature.time)+' МСК',x,end+2,12);
+  }
+  const sx = right-61, sy = 958;
+  ctx.save();
+  ctx.translate(sx,sy);
+  ctx.rotate(-.14);
+  ctx.lineWidth = 1.4;
+  for (const radius of [49,45]) {
+    ctx.beginPath(); ctx.arc(0,0,radius,0,Math.PI*2); ctx.stroke();
+  }
+  ctx.textAlign='center';
+  textLine('ДОЛГАНИ',0,-2,13,800);
+  textLine('ШТАМП',0,13,10,700);
+  ctx.restore();
+  textLine('Штамп декоративный.',left,953,13);
+  if (doc.signatures.length) textLine('Подписи нанесены графически.',left,975,13);
+}
+function pdfBlob() {
+  const jpeg = from64(paper.toDataURL('image/jpeg',.92).split(',')[1]);
+  const chunks = [];
+  let length = 0;
+  const offsets = [0];
+  function append(value) {
+    const bytes = typeof value === 'string' ? enc.encode(value) : value;
+    chunks.push(bytes);
+    length += bytes.length;
+  }
+  function object(id,body) {
+    offsets[id] = length;
+    append(id+' 0 obj\n');
+    for (const part of body) append(part);
+    append('\nendobj\n');
+  }
+  append('%PDF-1.4\n%âãÏÓ\n');
+  object(1,['<< /Type /Catalog /Pages 2 0 R >>']);
+  object(2,['<< /Type /Pages /Kids [3 0 R] /Count 1 >>']);
+  object(3,['<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /PageImage 4 0 R >> >> /Contents 5 0 R >>']);
+  object(4,['<< /Type /XObject /Subtype /Image /Width '+paper.width+' /Height '+paper.height+
+    ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+jpeg.length+' >>\nstream\n',jpeg,'\nendstream']);
+  const content = 'q\n595.28 0 0 841.89 0 0 cm\n/PageImage Do\nQ\n';
+  object(5,['<< /Length '+content.length+' >>\nstream\n'+content+'endstream']);
+  const xref = length;
+  append('xref\n0 6\n0000000000 65535 f \n');
+  for (const offset of offsets.slice(1)) append(String(offset).padStart(10,'0')+' 00000 n \n');
+  append('trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF\n');
+  return new Blob(chunks,{type:'application/pdf'});
+}
+function download(doc) {
+  drawDocument(doc);
+  const url = URL.createObjectURL(pdfBlob());
+  const anchor = document.createElement('a');
+  anchor.href = url;
+  anchor.download = 'dolgani' + (doc.number ? '-'+doc.number : '') + '.pdf';
+  document.body.append(anchor);
+  anchor.click();
+  anchor.remove();
+  setTimeout(() => URL.revokeObjectURL(url),60000);
+  renderPreview();
+}
+function docNumber() {
+  return Array.from(crypto.getRandomValues(new Uint8Array(4)),x=>x.toString(16).padStart(2,'0')).join('').toUpperCase();
+}
+function displayShared(doc) {
+  const box = byId('shared');
+  const finished = doc.signatures.length === 2;
+  byId('title').textContent = finished ? 'Договор подписан' : 'Договор на подпись';
+  byId('subtitle').textContent = finished ? 'Обе подписи на месте. PDF доступен для скачивания.' : 'Проверьте условия и поставьте свою подпись.';
+  form.hidden = true;
+  box.hidden = false;
+  const terms = doc.terms;
+  const lines = [
+    'Договор № '+doc.number,
+    terms[terms.borrower]+' берёт в долг у '+terms[other(terms.borrower)]+'.',
+    'Сумма — '+money(terms)+' Заём беспроцентный.',
+    'Передача '+dateText(terms.transfer)+' '+methods[terms.transferMethod]+(terms.received ? '. Деньги уже переданы.' : '. Факт передачи подтверждается отдельно.'),
+    'Возврат до '+dateText(terms.due)+' включительно, '+methods[terms.returnMethod]+'.',
+    'При просрочке заёмщик уведомляет займодавца. Новый срок стороны могут согласовать письменно.',
+    ...doc.signatures.map(signature=>people[signature.person]+' подписал '+signedDate.format(signature.time)+' МСК.')
+  ];
+  box.replaceChildren(...lines.map((value,i)=>{
+    const line = document.createElement(i === 0 ? 'strong' : 'p');
+    line.textContent = value;
+    return line;
+  }));
+  if (terms.jokes) {
+    const list = document.createElement('ul');
+    list.className = 'jokes note';
+    for (const joke of jokes) {
+      const item = document.createElement('li');
+      item.textContent = joke;
+      list.append(item);
+    }
+    const label = document.createElement('p');
+    label.textContent = 'Шуточный протокол: добровольные шутки без штрафов и обязательств.';
+    box.append(label,list);
+  }
+  byId('author-label').hidden = true;
+  byId('sign').hidden = finished;
+  byId('sign-title').textContent = 'Подпись: '+people[other(doc.author)];
+  byId('actions-title').textContent = finished ? 'Готовый документ' : 'Подписать договор';
+  byId('action-note').textContent = finished
+    ? 'Рисованные подписи добавлены в PDF. Личность подписантов сайт не проверяет.'
+    : 'Подписывая, вы подтверждаете согласие с условиями. Подписанная копия будет доступна по новой ссылке.';
+  byId('share').textContent = 'Подписать и создать ссылку';
+  byId('share').hidden = finished;
+  byId('pdf').hidden = !finished;
+  byId('pdf').textContent = finished ? 'Скачать PDF' : 'PDF для подписи от руки';
+}
+byId('share').onclick = async () => {
+  const terms = shared?.terms ?? readTerms();
+  if (!terms || busy) return;
+  if (signatureLength(marks) < 16) { show('Поставьте подпись в поле выше.',true); return; }
+  busy = true;
+  byId('share').disabled = true;
+  byId('clear').disabled = true;
+  try {
+    const person = activePerson();
+    const inkValue = encodeMarks(marks);
+    const signature = {person,time:Date.now(),ink:inkValue};
+    const signatures = [...(shared?.signatures ?? []).map(({paths,...sign})=>sign),signature];
+    const doc = {terms,number:shared?.number ?? docNumber(),author:shared?.author ?? person,signatures};
+    const link = await createLink(doc);
+    output = {...doc,signatures:signatures.map(sign=>({...sign,paths:decodeMarks(sign.ink)}))};
+    const complete = signatures.length === 2;
+    if (complete) {
+      shared = output;
+      displayShared(shared);
+    }
+    byId('link-label').textContent = complete ? 'Ссылка на подписанный договор' : 'Ссылка для '+(person==='tengiz'?'Никиты':'Тенгиза');
+    byId('link').value = link;
+    byId('linkout').hidden = false;
+    show(complete ? 'Скопируйте ссылку и отправьте её второй стороне. PDF уже можно скачать.' : 'Скопируйте ссылку и отправьте её на подпись.');
+    renderPreview();
+  } catch {
+    show('Не получилось создать ссылку. Попробуйте открыть страницу в свежей версии браузера.',true);
+  } finally {
+    busy = false;
+    byId('share').disabled = false;
+    byId('clear').disabled = false;
+  }
+};
+byId('copy').onclick = async () => {
+  const input = byId('link');
+  try {
+    await navigator.clipboard.writeText(input.value);
+    show('Ссылка скопирована.');
+  } catch {
+    input.focus(); input.select();
+    show('Скопируйте выделенную ссылку.');
+  }
+};
+byId('pdf').onclick = () => {
+  if (shared?.signatures.length === 2) { download(shared); return; }
+  const terms = readTerms();
+  if(terms) download({terms,number:output?.number ?? docNumber(),signatures:[]});
+};
+function bootShared() {
+  form.hidden = true;
+  byId('sign').hidden = true;
+  byId('actions').hidden = true;
+  byId('title').textContent = 'Открываем договор';
+  byId('subtitle').textContent = 'Расшифровываем условия в браузере.';
+  loadLink().then(doc => {
+    shared = doc;
+    byId('actions').hidden = false;
+    byId('sign').hidden = false;
+    displayShared(doc);
+    if (doc.signatures.length === 2) {
+      byId('link-label').textContent = 'Ссылка на подписанный договор';
+      byId('link').value = location.href;
+      byId('linkout').hidden = false;
+    }
+    renderPreview();
+  }).catch(() => {
+    byId('title').textContent = 'Ссылка не открылась';
+    byId('subtitle').textContent = 'Проверьте, что ссылка скопирована целиком, или запросите её у отправителя ещё раз.';
+    const box = byId('shared');
+    const start = document.createElement('a');
+    start.href = cleanUrl.href;
+    start.textContent = 'Создать новый договор';
+    box.replaceChildren(start);
+    box.hidden = false;
+  });
+}
+addEventListener('hashchange',()=>location.reload());
+renderPreview();
+if(location.hash) bootShared();
+</script>
+</body>
+</html>
