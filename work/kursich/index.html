@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Курсич · кейс · tengizka</title>
-<meta name="description" content="Мини-приложение с короткими уроками в Telegram. Как я собрал Курсича: один SVG-персонаж, 30 эмоций и 12 образов.">
+<meta name="description" content="Курсич учит в Telegram. Интерфейс коротких уроков и персонаж с 30 выражениями лица.">
 <meta property="og:image" content="https://tengizka.fun/work/kursich/img/splash.webp">
 <meta name="theme-color" content="#EFF6E7">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -80,21 +80,21 @@
   <div>
    <span class="kr-tag">Персонаж и интерфейс · 2026</span>
    <h1>курсич</h1>
-   <p class="kr-intro">Пять минут учёбы. И кто-то рядом.</p>
-   <p class="kr-text">Собрал мини-приложение с короткими уроками в Telegram. Вместо сухого «верно / неверно» на твой ответ реагирует кудрявый парень в очках.</p>
-   <div class="kr-actions"><a class="kr-cta" href="https://t.me/kursich67bot?startapp" target="_blank" rel="noopener">Открыть в Telegram <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a class="kr-secondary" href="#emotions">Проверить эмоции ↓</a></div>
+   <p class="kr-intro">Короткие уроки в Telegram.</p>
+   <p class="kr-text">Первым я сделал курс по финансовой грамотности. Уроки ведёт Курсич: кудрявый парень в очках разбирает тему и реагирует на ответы.</p>
+   <div class="kr-actions"><a class="kr-cta" href="https://t.me/kursich67bot?startapp" target="_blank" rel="noopener">Открыть в Telegram <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a class="kr-secondary" href="#emotions">Посмотреть реакции ↓</a></div>
   </div>
   <div class="kr-stage">
    <div class="kr-meta"><span>SVG / КУРСИЧ</span><span id="kr-hero-name">Радость</span></div>
    <button type="button" class="hero-emo" aria-label="Показать следующую эмоцию Курсича"><img id="hero-m" src="mascot/m-happy.svg" width="300" height="300" alt="Курсич радуется" fetchpriority="high"></button>
-   <p class="bubble" id="say" role="status">Привет! Нажми на меня.</p>
-   <span class="hint">Нажми на Курсича, чтобы сменить эмоцию</span>
+   <p class="bubble" id="say" role="status">Привет, я Курсич!</p>
+   <span class="hint">Нажми, чтобы сменить эмоцию</span>
   </div>
  </div>
 </header>
 <section class="wrap kr-facts" aria-label="О проекте">
  <div class="facts">
-  <div><small>Моя роль</small><b>Персонаж, интерфейс, сборка</b></div>
+  <div><small>Моя роль</small><b>Персонаж, интерфейс и разработка</b></div>
   <div><small>Формат</small><b>Telegram Mini App</b></div>
   <div><small>Персонаж</small><b>30 эмоций · 12 образов</b></div>
   <div><small>В приложении</small><b>26 курсов · 144 урока</b></div>
@@ -102,15 +102,15 @@
 </section>
 <nav class="case-index wrap" aria-label="В этом кейсе"><a href="#product">Экраны</a><a href="#emotions">Эмоции</a><a href="#outfits-section">Образы</a></nav>
 <section class="wrap kr-section" id="product">
- <span class="kr-tag">01 / Как это работает</span>
- <h2>Один урок, потом <strong>ещё один</strong></h2>
- <p class="kr-text">Хотел, чтобы не надо было разбираться, с чего начать. Выбираешь тему, видишь ближайший шаг и возвращаешься ровно туда, где остановился.</p>
+ <span class="kr-tag">01 / Приложение</span>
+ <h2>От каталога до <strong>первого урока</strong></h2>
+ <p class="kr-text">В уроке можно нажать на незнакомое сокращение, например «СБП». Расшифровка появится прямо в тексте, а позже её можно найти в словаре.</p>
  <div class="kr-product">
-  <figure><img src="img/catalog.webp" width="780" height="1688" alt="Каталог курсов: финансы, карьера, технологии и другие темы" loading="lazy"><figcaption><strong>01. Выбери тему</strong>Финансы, технологии, языки и не только.</figcaption></figure>
-  <figure><img src="img/path.webp" width="780" height="1688" alt="Карта последовательных уроков курса" loading="lazy"><figcaption><strong>02. Пройди урок</strong>На карте сразу видно, куда дальше.</figcaption></figure>
-  <figure><img src="img/profile.webp" width="780" height="1688" alt="Профиль с достижениями и коллекцией Курсичей" loading="lazy"><figcaption><strong>03. Забери образ</strong>Награды остаются в коллекции.</figcaption></figure>
+  <figure><img src="img/catalog.webp" width="780" height="1688" alt="Каталог курсов: финансы, карьера, технологии и другие темы" loading="lazy"><figcaption><strong>Каталог</strong>Пять тем: от финансов до творчества.</figcaption></figure>
+  <figure><img src="img/path.webp" width="780" height="1688" alt="Карта последовательных уроков курса" loading="lazy"><figcaption><strong>Карта курса</strong>Зелёным отмечен доступный урок.</figcaption></figure>
+  <figure><img src="img/profile.webp" width="780" height="1688" alt="Профиль с достижениями и коллекцией Курсичей" loading="lazy"><figcaption><strong>Профиль</strong>Пройденные уроки и коллекция образов.</figcaption></figure>
  </div>
- <details class="kr-detail"><summary>Заставка и знакомство с Курсичем</summary><div class="kr-product">
+ <details class="kr-detail"><summary>Знакомство с Курсичем</summary><div class="kr-product">
   <figure><img src="img/splash.webp" width="780" height="1688" alt="Зелёный экран запуска Курсича" loading="lazy"><figcaption><strong>Заставка</strong></figcaption></figure>
   <figure><img src="img/k-1.webp" width="780" height="1688" alt="Курсич спрашивает имя" loading="lazy"><figcaption><strong>Имя</strong></figcaption></figure>
   <figure><img src="img/k-2.webp" width="780" height="1688" alt="Приветствие персонажа" loading="lazy"><figcaption><strong>Привет</strong></figcaption></figure>
@@ -122,25 +122,25 @@
 <section class="kr-section kr-lab" id="emotions">
  <div class="wrap">
   <div class="split">
-   <div><span class="kr-tag">02 / Лаборатория персонажа</span><h2>Один Курсич, <strong>30 эмоций</strong></h2></div>
-   <p class="kr-text">Не рисовал 30 лиц с нуля. Разделил глаза, брови и рот на части SVG. Курсич может радоваться, задумываться и ошибаться, оставаясь узнаваемым.</p>
+   <div><span class="kr-tag">02 / Персонаж</span><h2>Тридцать <strong>выражений лица</strong></h2></div>
+   <p class="kr-text">Очки и кудри остаются на месте. Чтобы Курсич засмеялся или нахмурился, я меняю в SVG глаза, брови и рот. Выбери эмоцию ниже.</p>
   </div>
   <div class="kr-gallery">
-   <div class="kr-reaction"><img id="kr-face" src="mascot/m-happy.svg" width="80" height="80" alt="" loading="lazy"><div id="kr-live" role="status"><span class="kr-tag" id="kr-reaction-name">Радость</span><strong id="kr-reaction-line">Верно! Так держать.</strong></div></div>
+   <div class="kr-reaction"><img id="kr-face" src="mascot/m-happy.svg" width="80" height="80" alt="" loading="lazy"><div id="kr-live" role="status"><span class="kr-tag" id="kr-reaction-name">Радость</span><strong id="kr-reaction-line">Верно!</strong></div></div>
    <div class="emo" id="emo" role="group" aria-label="Шесть основных эмоций"></div>
    <details class="kr-detail" id="kr-more"><summary>Показать ещё 24 эмоции</summary><div id="kr-all" class="emo" role="group" aria-label="Дополнительные эмоции"></div></details>
-   <noscript><p class="kr-text">Чтобы менять эмоции персонажа, включи JavaScript. Экраны и описание доступны и без него.</p></noscript>
+   <noscript><p class="kr-text">Для переключения эмоций нужен JavaScript.</p></noscript>
   </div>
  </div>
 </section>
 <section class="wrap kr-section" id="outfits-section">
- <span class="kr-tag">03 / Вторая половина персонажа</span>
- <h2>Глаза те же, <strong>костюм другой</strong></h2>
- <p class="kr-text">Одни и те же эмоции подходят к разным образам, потому что одежда и аксессуары собраны отдельными слоями. Прошёл курс по инвестициям? Курсич примеряет костюм финансиста.</p>
+ <span class="kr-tag">03 / Коллекция</span>
+ <h2>Гардероб <strong>Курсича</strong></h2>
+ <p class="kr-text">После «Инвестиций» можно выбрать финансиста, а после «Финансовой грамотности» примерить шляпу детектива. Одежду я вынес в отдельный слой: Курсич меняет выражение лица в любом костюме.</p>
  <div class="outfits" id="outfits"></div>
 </section>
-<section class="wrap kr-section" aria-label="Итог">
- <div class="kr-result"><div><span class="kr-tag">Результат</span><h2>Маскот не просто для красоты.</h2><p class="kr-text">Один герой встречает, подсказывает и отмечает прогресс. Хочется пройти следующий шаг не ради ещё одной галочки.</p></div><a class="kr-cta" href="https://t.me/kursich67bot?startapp" target="_blank" rel="noopener">Посмотреть в Telegram <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+<section class="wrap kr-section" aria-label="Открыть Курсича">
+ <div class="kr-result"><div><span class="kr-tag">Попробовать</span><h2>Первый урок: «Куда утекают деньги»</h2><p class="kr-text">Ищи его в разделе «Финансы», в курсе «Финансовая грамотность».</p></div><a class="kr-cta" href="https://t.me/kursich67bot?startapp" target="_blank" rel="noopener">Открыть каталог <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
 </section>
 </main>
 <a class="next wrap" href="/work/maplink/"><small>Следующий кейс</small><strong>MapLink <i>→</i></strong></a>
@@ -149,7 +149,7 @@
 (()=>{
  const EMO={idle:'спокоен',happy:'радость',think:'думает',celebrate:'праздник',sad:'грусть',oops:'упс',surprised:'удивлён',proud:'гордость',sleepy:'сонный',wink:'подмигивает',love:'влюблён',star:'звезда',laugh:'смех',cool:'крутой',dizzy:'голова кругом',worried:'волнуется',angry:'злится',shy:'смущён',money:'деньги',excited:'в восторге',cry:'плачет',determined:'решителен',confused:'не понял',amazed:'поражён',bored:'скучает',kiss:'поцелуй',party:'вечеринка',dreamy:'мечтает',genius:'гений',silly:'дурачится'};
  const OUT=[['financier','Финансист','#58CC02'],['detective','Детектив','#1CB0F6'],['builder','Строитель','#FF9600'],['cosmonaut','Космонавт','#3E5CE9'],['artist','Художник','#FF86D0'],['coder','Программист','#263238'],['seller','Продавец','#FF4B4B'],['traveler','Путешественник','#1CB0F6'],['blogger','Блогер','#CE82FF'],['hacker','Хакер','#2B3A2B'],['graduate','Выпускник','#58CC02'],['none','Без образа','#8A9BA5']];
- const LINES={happy:'Верно! Так держать.',think:'Хм, дай подумать…',celebrate:'Раздел пройден!',sad:'Серия прервалась…',oops:'Упс, почти!',proud:'Я тобой горжусь.',sleepy:'Пять минут, и спать.',genius:'Это было гениально.',money:'Подушка безопасности!',party:'Новая награда!',love:'Обожаю этот урок.',cool:'Легко!',confused:'Не понял вопрос.',determined:'Ещё один урок!'};
+ const LINES={happy:'Верно!',think:'Хм, дай подумать…',celebrate:'Раздел пройден!',sad:'Серия прервалась…',oops:'Упс, почти!',proud:'Все ответы верные!',sleepy:'Пять минут, и спать.',genius:'Кажется, я всё понял.',money:'Подушка безопасности!',party:'Новая награда!',love:'Вот это я люблю.',cool:'Легко!',confused:'Не понял вопрос.',determined:'Ещё один урок!'};
  const featured=['happy','think','oops','celebrate','proud','sad'],extra=Object.keys(EMO).filter(k=>!featured.includes(k));
  const keys=[...featured,...extra],$=id=>document.getElementById(id);
  const hero=$('hero-m'),face=$('kr-face');
