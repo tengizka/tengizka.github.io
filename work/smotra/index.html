@@ -49,8 +49,9 @@ body{transition:background .6s}
 .card.drag{transition:none;cursor:grabbing}
 .card:not(:last-child){transform:scale(.94) translateY(18px);filter:brightness(.7)}
 .card .poster{position:absolute;inset:0;background:radial-gradient(circle at 30% 25%,var(--c1),transparent 55%),radial-gradient(circle at 75% 80%,var(--c2),transparent 60%),#111}
-.card .poster::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.85),transparent 55%)}
-.card h4{position:absolute;left:20px;bottom:44px;font:900 26px/1 Unbounded;z-index:1}
+.card .poster img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}.card .poster img[hidden]{display:none}
+.card .poster::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.94),rgba(0,0,0,.22) 36%,transparent 62%)}
+.card h4{position:absolute;left:20px;right:13px;bottom:44px;font:900 26px/1 Unbounded;z-index:1}
 .card small{position:absolute;left:20px;bottom:20px;color:#C6CBE0;z-index:1;font-size:13px}
 .card .stamp{position:absolute;top:22px;left:50%;transform:translateX(-50%) rotate(-8deg);padding:8px 14px;border:3px solid;border-radius:10px;font:900 18px/1 Unbounded;letter-spacing:.06em;text-transform:uppercase;opacity:0;z-index:2;background:rgba(0,0,0,.35)}
 .legend{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -77,6 +78,11 @@ body{transition:background .6s}
 .sm-proof{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.72fr);align-items:center;background:linear-gradient(140deg,color-mix(in srgb,var(--accent) 28%,#151623),var(--bg2));border:1px solid var(--line);border-radius:24px;padding:clamp(12px,3vw,34px);gap:10px;overflow:hidden}
 .sm-proof img{border-radius:14px;border:1px solid #ffffff34;width:100%;height:auto;max-height:430px;object-fit:contain;object-position:center;background:#111424}
 .sm-proof img:nth-child(2){transform:translateY(12px);max-height:330px}
+.sm-screen{position:relative;display:block;width:100%;aspect-ratio:780/1688;border-radius:inherit;overflow:hidden}
+.sm-proof .sm-screen{width:min(100%,198.7px);justify-self:center;border-radius:14px}
+.sm-proof .sm-screen img{display:block;max-height:none;object-fit:fill}
+.sm-screen::after{content:"";position:absolute;z-index:1;pointer-events:none;top:10.58%;left:4.37%;width:91.26%;height:65.4%;border-radius:8% 8% 0 0 / 5% 5% 0 0;background:var(--shot-art) center 38% / cover no-repeat;clip-path:polygon(0 0,100% 0,100% 1.15%,88.8% 1.15%,88.8% 8.55%,100% 8.55%,100% 100%,0 100%);-webkit-mask-image:linear-gradient(#000 66%,transparent 99%);mask-image:linear-gradient(#000 66%,transparent 99%)}
+.sm-shot-neon{--shot-art:url("img/poster-night-train.svg")}.sm-shot-amber{--shot-art:url("img/poster-room-12.svg")}.sm-shot-emerald{--shot-art:url("img/poster-last-frame.svg")}.sm-shot-rose{--shot-art:url("img/poster-depth.svg")}.sm-shot-graphite{--shot-art:url("img/poster-night-train.svg");filter:grayscale(1)}
 .sm-proof figcaption{grid-column:1/-1;margin-top:7px;letter-spacing:.04em}
 .sm-section{padding-block:clamp(46px,8vw,95px);border-bottom:1px solid var(--line)}
 .sm-section .h2{max-width:21ch;line-height:1.04}
@@ -96,7 +102,7 @@ body{transition:background .6s}
 .sm-main .showcase .phone{width:min(258px,70vw)}
 .sm-main .showcase .note b{line-height:1.1;overflow-wrap:anywhere}
 .sm-result{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
-@media(max-width:730px){.sm-hero,.sm-result{grid-template-columns:minmax(0,1fr)}.sm-hero .sword{font-size:clamp(34px,11vw,70px)}.sm-hero .sm-copy h1{max-width:18ch}.sm-proof{max-width:470px}.sm-proof img{max-height:275px}.sm-proof img:nth-child(2){max-height:203px}}
+@media(max-width:730px){.sm-hero,.sm-result{grid-template-columns:minmax(0,1fr)}.sm-hero .sword{font-size:clamp(34px,11vw,70px)}.sm-hero .sm-copy h1{max-width:18ch}.sm-proof{max-width:470px}.sm-proof img{max-height:275px}.sm-proof .sm-screen{width:min(100%,127px)}.sm-proof img:nth-child(2){max-height:203px}}
 @media(max-width:360px){.sm-hero .sword{font-size:clamp(31px,10.7vw,39px)}}
 </style>
 <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
@@ -113,7 +119,7 @@ body{transition:background .6s}
   <p class="lead">Фильмы и сериалы по одному. Свайпом отправляешь их в нужный список или убираешь из ленты.</p>
   <a class="open" href="https://t.me/smotra67bot?startapp" target="_blank" rel="noopener">Открыть в Telegram ↗︎</a>
  </div>
- <figure class="sm-proof"><img src="img/feed-neon.webp" width="780" height="1688" alt="Карточка фильма в синей теме SMOTRA"><img src="img/genres.webp" width="780" height="1688" alt="Экран подбора жанров для ленты"><figcaption>Лента и выбор жанров · экраны приложения</figcaption></figure>
+ <figure class="sm-proof"><span class="sm-screen sm-shot-neon"><img src="img/feed-neon.webp" width="780" height="1688" alt="Карточка фильма «Ночной поезд» в синей теме SMOTRA"></span><img src="img/genres.webp" width="780" height="1688" alt="Экран подбора жанров для ленты"><figcaption>Лента с демо-обложкой и экран выбора жанров</figcaption></figure>
 </header>
 <section class="wrap">
   <div class="facts reveal">
@@ -138,7 +144,9 @@ body{transition:background .6s}
       </div>
     </div>
     <div class="sm-lab" id="sm-interactive" tabindex="0" aria-label="Карточка фильма. Доступны кнопки и клавиши со стрелками.">
-      <div class="deck" id="deck" aria-hidden="true"></div>
+      <div class="deck" id="deck" aria-hidden="true">
+        <div class="card" data-title="Ночной поезд" style="--c1:#7c6bff;--c2:#ff5fa2"><div class="poster"><img src="img/poster-night-train.svg" alt="" width="600" height="900" decoding="async" draggable="false"></div><span class="stamp"></span><h4>Ночной поезд</h4><small>драма · 2 ч 4 мин</small></div>
+      </div>
       <div class="sm-command" id="sm-commands" hidden>
        <button type="button" data-action="left"><span aria-hidden="true">←</span>Мимо</button><button type="button" data-action="right"><span aria-hidden="true">→</span>Смотрел</button>
        <button type="button" data-action="up"><span aria-hidden="true">↑</span>Чекнуть</button><button type="button" data-action="down"><span aria-hidden="true">↓</span>Смотрю</button>
@@ -152,8 +160,8 @@ body{transition:background .6s}
   <h2 class="h2">Пять настроений. Одна механика.</h2>
   <div class="themes reveal" id="themes"></div>
   <div class="showcase reveal">
-    <figure class="phone"><img id="feed" src="img/feed-neon.webp" alt="Лента SMOTRA"></figure>
-    <div class="note"><b id="tname">Синий</b><span id="tnote">Неон и космос</span><p class="lead" style="margin-top:22px">Тема меняет акцент, фон и рисунок в настройках. Эта страница тоже переключается: нажми на тему выше. Обложки на скриншотах — демонстрационные.</p></div>
+    <figure class="phone"><span class="sm-screen sm-shot-neon" id="feed-screen"><img id="feed" src="img/feed-neon.webp" width="780" height="1688" alt="Лента SMOTRA: Ночной поезд"></span></figure>
+    <div class="note"><b id="tname">Синий</b><span id="tnote">Неон и космос</span><p class="lead" style="margin-top:22px">Тема меняет акцент, фон и рисунок в настройках. Эта страница тоже переключается: нажми на тему выше. Обложки сделаны для вымышленных фильмов в этом кейсе.</p></div>
   </div>
 </section>
 
@@ -178,21 +186,23 @@ body{transition:background .6s}
 <footer><div class="wrap"><span>© 2026 tengizka</span><a href="/#work">← Все работы</a><a href="https://t.me/teng1zka">Написать Тенгизу ↗︎</a></div></footer>
 <script>
 const T=[{id:'neon',name:'Синий',note:'Неон и космос',a:'#7c6bff',b:'#4f8bff',bg:'#0c0e16',bg2:'#12141f'},{id:'amber',name:'Янтарь',note:'Тёплое кино',a:'#e3a63e',b:'#c9832a',bg:'#131110',bg2:'#1a1714'},{id:'emerald',name:'Изумруд',note:'Спокойный зелёный',a:'#2fc08d',b:'#19a7b8',bg:'#08120f',bg2:'#0d1a16'},{id:'rose',name:'Роза',note:'Ягодный вечер',a:'#ff5fa2',b:'#c05cff',bg:'#150a12',bg2:'#1d0f19'},{id:'graphite',name:'Графит',note:'Строгий монохром',a:'#a3adbd',b:'#6f7b8d',bg:'#0d0d10',bg2:'#131317'}];
-const root=document.documentElement,feed=document.getElementById('feed'),box=document.getElementById('themes');
+const root=document.documentElement,feed=document.getElementById('feed'),feedScreen=document.getElementById('feed-screen'),box=document.getElementById('themes');
+const SCREEN_FILMS={neon:'Ночной поезд',amber:'Комната 12',emerald:'Последний кадр',rose:'Глубина',graphite:'Ночной поезд'};
 function setTheme(t){root.style.setProperty('--accent',t.a);root.style.setProperty('--accent2',t.b);root.style.setProperty('--bg',t.bg);root.style.setProperty('--bg2',t.bg2);
-  feed.src='img/feed-'+(t.id==='graphite'?'neon':t.id)+'.webp';feed.style.filter=t.id==='graphite'?'grayscale(1)':'';
+  feed.src='img/feed-'+(t.id==='graphite'?'neon':t.id)+'.webp';feed.alt='Лента SMOTRA: '+SCREEN_FILMS[t.id];feedScreen.className='sm-screen sm-shot-'+t.id;
   document.getElementById('tname').textContent=t.name;document.getElementById('tnote').textContent=t.note;
   box.querySelectorAll('button').forEach(b=>{b.classList.toggle('on',b.dataset.id===t.id);b.setAttribute('aria-pressed',String(b.dataset.id===t.id))})}
 T.forEach(t=>{const b=document.createElement('button');b.type='button';b.dataset.id=t.id;b.innerHTML=`<i style="background:${t.a}"></i>${t.name}`;b.onclick=()=>setTheme(t);box.appendChild(b)});
 setTheme(T[0]);
 
-const FILMS=[['Ночной поезд','драма · 2h 4m','#7c6bff','#ff5fa2'],['Глубина','триллер · 1h 52m','#19a7b8','#2fc08d'],['Последний кадр','детектив · 8 серий','#e3a63e','#c05cff'],['Тихий берег','мелодрама · 1h 40m','#ff5fa2','#4f8bff'],['Сигнал','фантастика · 2h 11m','#2fc08d','#7c6bff']];
+const FILMS=[['Ночной поезд','драма · 2 ч 4 мин','#7c6bff','#ff5fa2','night-train'],['Глубина','триллер · 1 ч 52 мин','#19a7b8','#2fc08d','depth'],['Последний кадр','детектив · 8 серий','#e3a63e','#c05cff','last-frame'],['Тихий берег','мелодрама · 1 ч 40 мин','#ff5fa2','#4f8bff','quiet-shore'],['Сигнал','фантастика · 2 ч 11 мин','#2fc08d','#7c6bff','signal']];
 const ACT={left:['Мимо','#ff6b6b'],right:['Смотрел','#2fc08d'],up:['Чекнуть','#e3a63e'],down:['Смотрю','#7c6bff']};
 const deck=document.getElementById('deck'),commands=document.getElementById('sm-commands'),out=document.getElementById('sm-action-note');
-let fi=0,busy=false;
+let fi=1,busy=false;
+function coverFallback(c){const img=c.querySelector(".poster img");const hide=()=>{img.hidden=true};img.addEventListener("error",hide,{once:true});if(img.complete&&!img.naturalWidth)hide()}
 function makeCard(){
  const f=FILMS[fi++%FILMS.length],c=document.createElement('div');c.className='card';c.dataset.title=f[0];c.style.setProperty('--c1',f[2]);c.style.setProperty('--c2',f[3]);
- c.innerHTML=`<div class="poster"></div><span class="stamp"></span><h4>${f[0]}</h4><small>${f[1]}</small>`;deck.prepend(c);bind(c);
+ c.innerHTML=`<div class="poster"><img src="img/poster-${f[4]}.svg" alt="" width="600" height="900" decoding="async" draggable="false"></div><span class="stamp"></span><h4>${f[0]}</h4><small>${f[1]}</small>`;coverFallback(c);deck.prepend(c);bind(c);
 }
 function choose(direction){
  if(busy||!ACT[direction])return;
@@ -213,7 +223,8 @@ function bind(c){
  function end(e,commit){if(e.pointerId!==pointer)return;pointer=null;c.classList.remove('drag');if(commit&&Math.hypot(dx,dy)>75){choose(dir());return}c.style.transform='';stamp.style.opacity=0}
  c.addEventListener('pointerup',e=>end(e,true));c.addEventListener('pointercancel',e=>end(e,false));
 }
-for(let i=0;i<3;i++)makeCard();
+const firstCard=deck.lastElementChild;coverFallback(firstCard);bind(firstCard);
+for(let i=0;i<2;i++)makeCard();
 commands.hidden=false;
 commands.addEventListener('click',e=>{const b=e.target.closest('button[data-action]');if(b)choose(b.dataset.action)});
 document.getElementById('sm-interactive').addEventListener('keydown',e=>{const direction={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down'}[e.key];if(direction){e.preventDefault();choose(direction)}});
