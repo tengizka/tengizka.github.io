@@ -70,6 +70,9 @@ section{--section-top:clamp(54px,8vw,112px);padding-block:var(--section-top) 0;s
 .cover .key{position:absolute;z-index:2;left:16px;top:15px;color:inherit}
 .cover img{max-width:none;transform-origin:center;transition:transform .35s ease}
 .cover .visual{position:absolute}
+.cover.project-shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;max-width:100%}
+.project-shot-map{background:#f1ddcf;color:#632d3c}.project-shot-smotra{background:#11142a;color:#c5bfff}
+.project-shot .key{background:var(--shot-chip,#f9f2e7);padding:4px 6px;border:1px solid currentColor}.project-shot-smotra{--shot-chip:#11142a}
 .pj-cap{display:grid;grid-template-columns:minmax(0,1fr) auto;min-height:87px;align-items:center;gap:12px;padding:15px 16px}
 .pj-cap h3{font:740 clamp(18px,2.3vw,30px)/1.15 var(--heading);letter-spacing:-.035em;margin-bottom:3px}
 .pj-cap p{font-size:14px;color:var(--muted);max-width:45ch}
@@ -78,19 +81,13 @@ section{--section-top:clamp(54px,8vw,112px);padding-block:var(--section-top) 0;s
 .art-shot .club{position:absolute;bottom:15%;left:5%;width:32%;z-index:2}
 .art-shot .desk{border:3px solid #494b44;border-radius:8px;right:4%;bottom:-23%;width:51%;transform:rotate(-8deg);box-shadow:-15px 15px 80px #000b}
 .art-shot .phone{width:16%;right:9%;bottom:-19%;border:5px solid #262823;border-radius:16px;z-index:1;transform:rotate(8deg);box-shadow:0 0 0 1px #b5ff40,0 20px 45px #000}
-@media (hover:hover){.project:hover .art-shot .desk{transform:translateY(-9px) rotate(-8deg)}.project:hover .art-shot .phone{transform:translateY(-6px) rotate(5deg)}.project:hover .art-school .mascot{transform:translateY(-7px) rotate(-7deg)}.project:hover .art-map .map{transform:translateY(-6px) rotate(11deg)}}
+@media (hover:hover){.project:hover .art-shot .desk{transform:translateY(-9px) rotate(-8deg)}.project:hover .art-shot .phone{transform:translateY(-6px) rotate(5deg)}.project:hover .art-school .mascot{transform:translateY(-7px) rotate(-7deg)}}
 .art-school{background:#b4ed64;background-image:radial-gradient(circle at 22% 84%,#9ddb47 0 27%,transparent 27.5%);color:#152400}
 .art-school .mascot{left:5%;bottom:1%;width:49%;max-height:94%;object-fit:contain;filter:drop-shadow(0 13px 0 #29450030);z-index:2}
 .art-school .lesson{right:11%;bottom:-31%;width:36%;transform:rotate(12deg);border:4px solid #365917;border-radius:13px}
-.art-map{background:#f1ddcf;color:#632d3c;background-image:repeating-linear-gradient(130deg,#ffffff31 0 1px,transparent 1px 42px)}
-.art-map .map{left:12%;bottom:-49%;width:37%;transform:rotate(-13deg);border:4px solid #e6bcc3;border-radius:16px;box-shadow:0 5px 35px #61293a34}
-.art-map .ticket{z-index:2;position:absolute;top:28%;right:5%;width:48%;min-height:48%;padding:5%;transform:rotate(8deg);display:grid;place-items:center;border:1px dashed #8a4455;background:#f9f2e7;box-shadow:4px 5px 0 #632d3c1f;font:750 clamp(22px,4vw,70px)/1 Georgia,serif;letter-spacing:-.075em}
-.art-map .ticket em{display:inline;font:inherit;font-style:italic}
 .art-more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
 .more-label{margin:24px 0 10px}
-.art-smotra{background:#11142a;color:#c5bfff;background-image:radial-gradient(circle at 35% 110%,#694bab,transparent 75%)}
-.art-smotra img{width:32%;right:9%;bottom:-42%;transform:rotate(9deg);border:3px solid #c5bfff;border-radius:11px}
-.art-smotra .name,.art-time .name{display:block;font:800 clamp(20px,3vw,42px)/1 var(--heading);letter-spacing:-.07em;justify-self:start;margin-left:9%;z-index:1}
+.art-time .name{display:block;font:800 clamp(20px,3vw,42px)/1 var(--heading);letter-spacing:-.07em;justify-self:start;margin-left:9%;z-index:1}
 .art-rofls{background:#edb5f7;color:#24142a;text-align:center}
 .art-rofls .name{font:900 clamp(28px,6vw,78px)/.8 var(--body);letter-spacing:-.09em}
 .art-rofls .name i{font-style:normal;display:block;padding-left:.45em}.art-time{background:#1b0608;color:#ffd9d9}
@@ -143,6 +140,7 @@ footer a{display:flex;align-items:center;min-height:44px}
 @media(max-width:1000px){:root{--page:calc(100% - 56px)}.hero h1{font-size:calc((100vw - 56px)/5.7)}.hero{padding-block:38px 35px}.links-nav{gap:16px}}
 @media(max-width:820px){:root{--page:calc(100% - 40px)}.hero h1{font-size:calc((100vw - 40px)/5.7)}.navline{grid-template-columns:1fr auto;min-height:57px}.links-nav{display:none}.mnav{display:block}.row{grid-template-columns:minmax(0,1fr) auto}.row p{grid-column:1/-1}.row .pr{grid-column:2;grid-row:1}.row .tm{grid-column:1;grid-row:3}.section-head{margin-bottom:22px}.section-head>p{max-width:180px}}
 @media(max-width:600px){:root{--page:calc(100% - 32px)}html{scroll-padding-top:74px}.brand{font-size:13px}.brand img{width:24px;height:24px}.navline{gap:6px}.nav-actions .button{min-height:44px;padding-inline:9px;gap:5px}.mnav summary{padding-inline:9px}.hero h1{font-size:calc((100vw - 32px)/5.7)}.hero{padding-block:28px 22px}.hero-meta{margin-bottom:18px;gap:3px 18px}.hero-row{display:block;margin-top:18px}.hero-row .go{margin-top:15px}.hero-row p{max-width:405px}section,#work{--section-top:48px}.section-head{grid-template-columns:auto minmax(0,1fr);gap:8px 9px;margin-bottom:17px}.section-head>p{grid-column:2;max-width:100%}.section-head .n{width:29px;height:29px}.featured,.art-more{grid-template-columns:1fr;gap:12px}.project.landscape{grid-column:auto}.art-shot{aspect-ratio:1.6}.art-shot .desk{right:-2%;bottom:-7%;width:59%}.art-shot .phone{right:10%;width:24%;bottom:-29%}.art-shot .club{width:35%;bottom:28%}.pj-cap{min-height:72px;padding:10px 12px}.pj-cap p{font-size:13px}.pj-arrow{width:36px;height:36px}.cover .key{top:12px;left:12px}.art-shot .desk{bottom:0}.art-shot .phone{bottom:-20%}.art-more{gap:9px}.art-more .project{display:grid;grid-template-columns:33% 1fr}.art-more .cover{height:100%;min-height:89px;aspect-ratio:auto}.art-more .cover>.key{display:none}.art-more .cover .name{font-size:clamp(16px,5vw,25px)}.art-more .cover .visual{width:41%;right:3%}.art-more .pj-cap{gap:6px;padding:7px 8px}.art-more .pj-cap h3{font-size:15px}.art-more .pj-cap p{font-size:12px;line-height:1.32}.art-more .pj-arrow{width:25px;height:30px}.service-grid,.packs,.about,.contact-layout{grid-template-columns:1fr}.service{padding:14px 0 12px}.price-intro{grid-template-columns:1fr;gap:5px}.price-intro p{display:flex;gap:12px;justify-content:space-between;align-items:center;padding:9px 10px}.price-intro strong{margin:0}.group summary{padding-right:29px}.group summary::after{right:4px}.group summary .from{font-size:12px}.row{font-size:13px;padding:11px 9px;gap:5px}.about figure{max-width:68%;order:2}.contact{margin-top:55px}.contact-layout{gap:15px}.social{margin-top:16px}}
+@media(max-width:600px){.art-more .project.showcase-project{display:flex}.art-more .showcase-project .cover{height:auto;min-height:0;aspect-ratio:1.75}.art-more .showcase-project .cover>.key{display:inline}.art-more .showcase-project .pj-cap{min-height:72px;gap:12px;padding:10px 12px}.art-more .showcase-project .pj-cap h3{font-size:18px}.art-more .showcase-project .pj-cap p{font-size:13px}}
 @media(max-width:360px){.brand span{display:none}.row{grid-template-columns:minmax(0,1fr) auto}.row .pr{font-size:12px}.hero-row p{font-size:20px}.art-more .pj-arrow{display:none}.art-more .pj-cap{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
 </style>
@@ -177,13 +175,13 @@ footer a{display:flex;align-items:center;min-height:44px}
         <div class="pj-cap"><div><h3>Курсич</h3><p>Приложение с короткими уроками и кудрявым напарником.</p></div><span class="pj-arrow" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></span></div>
       </a>
       <a class="project" href="/work/maplink/">
-        <div class="cover art-map" aria-hidden="true"><span class="key small">03 / 06</span><img class="visual map" src="/work/maplink/img/home.webp" width="780" height="1688" alt="" loading="lazy" decoding="async"><div class="ticket"><span>Map<em>Link</em></span></div></div>
+        <div class="cover project-shot project-shot-map" aria-hidden="true"><span class="key small">03 / 06</span><img src="/work/maplink/img/cover-demo.webp" width="1200" height="720" alt="" loading="lazy" decoding="async"></div>
         <div class="pj-cap"><div><h3>MapLink</h3><p>Карта поездок, открытки и штампы из путешествий.</p></div><span class="pj-arrow" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></span></div>
       </a>
     </div>
     <p class="more-label small muted">Ещё работы</p>
     <div class="art-more">
-      <a class="project" href="/work/smotra/"><div class="cover art-smotra" aria-hidden="true"><span class="key small">04 / 06</span><span class="name">SMOTRA</span><img class="visual" src="/work/smotra/img/feed-neon.webp" width="780" height="1688" alt="" loading="lazy" decoding="async"></div><div class="pj-cap"><div><h3>SMOTRA</h3><p>Выбор кино свайпами.</p></div><span class="pj-arrow" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></span></div></a>
+      <a class="project showcase-project" href="/work/smotra/"><div class="cover project-shot project-shot-smotra" aria-hidden="true"><span class="key small">04 / 06</span><img src="/work/smotra/img/cover-demo.webp" width="1200" height="720" alt="" loading="lazy" decoding="async"></div><div class="pj-cap"><div><h3>SMOTRA</h3><p>Выбор кино свайпами.</p></div><span class="pj-arrow" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></span></div></a>
       <a class="project" href="/work/roflsstudio/"><div class="cover art-rofls" aria-hidden="true"><span class="key small">05 / 06</span><span class="name">rofls<i>studio.</i></span></div><div class="pj-cap"><div><h3>rofls studio</h3><p>Айдентика и сайт студии.</p></div><span class="pj-arrow" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></span></div></a>
       <a class="project" href="/work/timetodie/"><div class="cover art-time" aria-hidden="true"><span class="key small">06 / 06</span><span class="name">Time<b>to die</b></span><img class="visual" src="/work/timetodie/img/verdict.webp" width="780" height="1688" alt="" loading="lazy" decoding="async"></div><div class="pj-cap"><div><h3>Time to die</h3><p>Хоррор с обратным отсчётом.</p></div><span class="pj-arrow" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></span></div></a>
     </div>

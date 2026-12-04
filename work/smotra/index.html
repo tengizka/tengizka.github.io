@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SMOTRA · кейс · tengizka</title>
 <meta name="description" content="Надпись, пять тем и интерфейс приложения, где кино выбирают свайпом.">
-<meta property="og:image" content="https://tengizka.fun/work/smotra/img/feed-neon.webp">
+<meta property="og:image" content="https://tengizka.fun/work/smotra/img/cover-demo.webp">
 <meta name="theme-color" content="#0C0E16">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
@@ -75,15 +75,25 @@ body{transition:background .6s}
 .sm-copy>small,.sm-proof>figcaption{font:700 11px/1.35 var(--body);text-transform:uppercase;letter-spacing:.13em;color:var(--muted)}
 .sm-copy>small{display:block;margin-bottom:16px}
 .sm-hero .open{margin-top:20px;min-height:44px;font:800 13px/1.2 var(--body);color:#100f18;box-shadow:none;padding:9px 16px}
-.sm-proof{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.72fr);align-items:center;background:linear-gradient(140deg,color-mix(in srgb,var(--accent) 28%,#151623),var(--bg2));border:1px solid var(--line);border-radius:24px;padding:clamp(12px,3vw,34px);gap:10px;overflow:hidden}
-.sm-proof img{border-radius:14px;border:1px solid #ffffff34;width:100%;height:auto;max-height:430px;object-fit:contain;object-position:center;background:#111424}
-.sm-proof img:nth-child(2){transform:translateY(12px);max-height:330px}
-.sm-screen{position:relative;display:block;width:100%;aspect-ratio:780/1688;border-radius:inherit;overflow:hidden}
-.sm-proof .sm-screen{width:min(100%,198.7px);justify-self:center;border-radius:14px}
-.sm-proof .sm-screen img{display:block;max-height:none;object-fit:fill}
-.sm-screen::after{content:"";position:absolute;z-index:1;pointer-events:none;top:10.58%;left:4.37%;width:91.26%;height:65.4%;border-radius:8% 8% 0 0 / 5% 5% 0 0;background:var(--shot-art) center 38% / cover no-repeat;clip-path:polygon(0 0,100% 0,100% 1.15%,88.8% 1.15%,88.8% 8.55%,100% 8.55%,100% 100%,0 100%);-webkit-mask-image:linear-gradient(#000 66%,transparent 99%);mask-image:linear-gradient(#000 66%,transparent 99%)}
-.sm-shot-neon{--shot-art:url("img/poster-night-train.svg")}.sm-shot-amber{--shot-art:url("img/poster-room-12.svg")}.sm-shot-emerald{--shot-art:url("img/poster-last-frame.svg")}.sm-shot-rose{--shot-art:url("img/poster-depth.svg")}.sm-shot-graphite{--shot-art:url("img/poster-night-train.svg");filter:grayscale(1)}
-.sm-proof figcaption{grid-column:1/-1;margin-top:7px;letter-spacing:.04em}
+.sm-proof{margin:0;min-width:0}
+.sm-proof>a{display:block;border:1px solid var(--line);border-radius:24px;overflow:hidden;background:var(--bg2)}
+.sm-proof>a:hover{border-color:var(--accent)}
+.sm-proof>a:focus-visible,.sm-gallery a:focus-visible,.sm-jump:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.sm-proof img{display:block;width:100%;height:auto;aspect-ratio:5/3;object-fit:cover}
+.sm-proof figcaption{margin-top:10px;letter-spacing:.04em}
+.sm-jump{display:inline-flex;align-items:center;margin:10px 0 0 10px;padding:8px;min-height:44px;font-weight:700;color:var(--ink);text-underline-offset:4px;text-decoration:underline}
+#screens{scroll-margin-top:65px}
+.sm-gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-top:24px}
+.sm-gallery figure{margin:0;min-width:0;border:1px solid var(--line);border-radius:20px;padding:8px;background:var(--bg2)}
+.sm-gallery a{display:block;border-radius:13px;overflow:hidden;background:#101222}
+.sm-gallery img{display:block;width:100%;height:auto;aspect-ratio:390/844}
+.sm-gallery figcaption{padding:10px 6px 6px;font:550 13px/1.35 var(--body);color:var(--muted)}
+.sm-gallery figcaption b{display:block;margin-bottom:3px;font-size:15px;color:var(--ink)}
+.sm-gallery-help{color:var(--muted);font:550 13px/1.45 var(--body);margin-top:10px}
+@media(min-width:651px) and (max-width:900px){.sm-gallery{grid-template-columns:repeat(2,minmax(0,1fr));max-width:720px}}
+@media(max-width:650px){.sm-gallery{display:flex;overflow-x:auto;margin-inline:-16px;padding:4px 16px 13px;scroll-padding-inline:16px;scroll-snap-type:x mandatory;overscroll-behavior-inline:contain}
+.sm-gallery figure{flex:0 0 min(78vw,310px);scroll-snap-align:start}
+.sm-proof>a{border-radius:16px}}
 .sm-section{padding-block:clamp(46px,8vw,95px);border-bottom:1px solid var(--line)}
 .sm-section .h2{max-width:21ch;line-height:1.04}
 .sm-section .lead{margin-top:16px}
@@ -102,7 +112,7 @@ body{transition:background .6s}
 .sm-main .showcase .phone{width:min(258px,70vw)}
 .sm-main .showcase .note b{line-height:1.1;overflow-wrap:anywhere}
 .sm-result{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
-@media(max-width:730px){.sm-hero,.sm-result{grid-template-columns:minmax(0,1fr)}.sm-hero .sword{font-size:clamp(34px,11vw,70px)}.sm-hero .sm-copy h1{max-width:18ch}.sm-proof{max-width:470px}.sm-proof img{max-height:275px}.sm-proof .sm-screen{width:min(100%,127px)}.sm-proof img:nth-child(2){max-height:203px}}
+@media(max-width:730px){.sm-hero,.sm-result{grid-template-columns:minmax(0,1fr)}.sm-hero .sword{font-size:clamp(34px,11vw,70px)}.sm-hero .sm-copy h1{max-width:18ch}.sm-proof{max-width:570px}}
 @media(max-width:360px){.sm-hero .sword{font-size:clamp(31px,10.7vw,39px)}}
 </style>
 <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
@@ -118,8 +128,9 @@ body{transition:background .6s}
   <h1>Не листай каталог. Свайпни кино.</h1>
   <p class="lead">Фильмы и сериалы по одному. Свайпом отправляешь их в нужный список или убираешь из ленты.</p>
   <a class="open" href="https://t.me/smotra67bot?startapp" target="_blank" rel="noopener">Открыть в Telegram ↗︎</a>
+  <a class="sm-jump" href="#screens">Скриншоты ↓</a>
  </div>
- <figure class="sm-proof"><span class="sm-screen sm-shot-neon"><img src="img/feed-neon.webp" width="780" height="1688" alt="Карточка фильма «Ночной поезд» в синей теме SMOTRA"></span><img src="img/genres.webp" width="780" height="1688" alt="Экран подбора жанров для ленты"><figcaption>Лента с демо-обложкой и экран выбора жанров</figcaption></figure>
+ <figure class="sm-proof"><a href="#screens" aria-label="Перейти к скриншотам SMOTRA"><img src="img/cover-demo.webp" width="1200" height="720" fetchpriority="high" alt="SMOTRA: лента с фильмом «Ночной поезд» и каталог с обложками"></a><figcaption>Лента и каталог · скриншоты с демо-данными</figcaption></figure>
 </header>
 <section class="wrap">
   <div class="facts reveal">
@@ -130,10 +141,22 @@ body{transition:background .6s}
   </div>
 </section>
 
+<section class="wrap sm-section" id="screens">
+ <span class="kicker">01 / Скриншоты</span>
+ <h2 class="h2">SMOTRA изнутри.</h2>
+ <p class="lead">Лента, каталог, страница фильма и личный список. Это экраны самого приложения с вымышленными фильмами и обложками.</p>
+ <div class="sm-gallery" aria-label="Скриншоты приложения">
+  <figure><a href="img/screen-home.webp" target="_blank" rel="noopener" aria-label="Увеличить скриншот: Главная"><img src="img/screen-home.webp" width="780" height="1688" alt="Лента рекомендаций: фильм «Ночной поезд», обложка, оценка и четыре кнопки." loading="lazy" decoding="async"></a><figcaption><b>Главная</b>Карточка и четыре действия.</figcaption></figure>
+  <figure><a href="img/screen-catalog.webp" target="_blank" rel="noopener" aria-label="Увеличить скриншот: Каталог"><img src="img/screen-catalog.webp" width="780" height="1688" alt="Сетка каталога с постерами и панелью фильтров." loading="lazy" decoding="async"></a><figcaption><b>Каталог</b>Обложки и фильтры.</figcaption></figure>
+  <figure><a href="img/screen-details.webp" target="_blank" rel="noopener" aria-label="Увеличить скриншот: Карточка фильма"><img src="img/screen-details.webp" width="780" height="1688" alt="Карточка «Ночной поезд»: крупный постер, описание и кнопки списка." loading="lazy" decoding="async"></a><figcaption><b>Карточка фильма</b>Описание и действия в одном окне.</figcaption></figure>
+  <figure><a href="img/screen-wishlist.webp" target="_blank" rel="noopener" aria-label="Увеличить скриншот: Чек-лист"><img src="img/screen-wishlist.webp" width="780" height="1688" alt="Чек-лист с тремя сохранёнными фильмами, постерами и кнопкой рандомайзера." loading="lazy" decoding="async"></a><figcaption><b>Чек-лист</b>Фильмы, оставленные на потом.</figcaption></figure>
+ </div>
+ <p class="sm-gallery-help">Пролистай галерею. Нажми на любой экран, чтобы открыть его крупнее.</p>
+</section>
 <section class="wrap sm-section" id="swipe-demo">
   <div class="swipe">
     <div>
-      <span class="kicker">01 / Как это работает</span>
+      <span class="kicker">02 / Как это работает</span>
       <h2 class="h2">Жест уже говорит, что делать.</h2>
       <p class="lead">Сделал четыре направления, чтобы не открывать меню у каждого фильма. Потяни карточку или нажми одну из кнопок. Это демо с вымышленными тайтлами, твои ответы никуда не отправятся.</p>
       <div class="legend">
@@ -156,20 +179,20 @@ body{transition:background .6s}
   </div>
 </section>
 <section class="wrap sm-section" id="themes-panel">
-  <span class="kicker">02 / Темы</span>
+  <span class="kicker">03 / Темы</span>
   <h2 class="h2">Пять настроений. Одна механика.</h2>
   <div class="themes reveal" id="themes"></div>
   <div class="showcase reveal">
-    <figure class="phone"><span class="sm-screen sm-shot-neon" id="feed-screen"><img id="feed" src="img/feed-neon.webp" width="780" height="1688" alt="Лента SMOTRA: Ночной поезд"></span></figure>
+    <figure class="phone"><img id="feed" src="img/screen-home.webp" width="780" height="1688" alt="Лента SMOTRA в теме «Синий»" loading="lazy" decoding="async"></figure>
     <div class="note"><b id="tname">Синий</b><span id="tnote">Неон и космос</span><p class="lead" style="margin-top:22px">Тема меняет акцент, фон и рисунок в настройках. Эта страница тоже переключается: нажми на тему выше. Обложки сделаны для вымышленных фильмов в этом кейсе.</p></div>
   </div>
 </section>
 
 <section class="wrap sm-section">
- <div class="sm-result"><div><span class="kicker">03 / В результате</span><h2 class="h2">Выбор стал частью просмотра.</h2></div><p class="lead">Вместо ещё одного бесконечного каталога получилось место, где можно быстро ответить «не моё» или собрать список на вечер. Лента, списки и пять тем собраны в Mini App. Открой его, если хочешь попробовать на фильмах, а не на демо-карточках.</p></div>
+ <div class="sm-result"><div><span class="kicker">04 / В результате</span><h2 class="h2">Выбор стал частью просмотра.</h2></div><p class="lead">Вместо ещё одного бесконечного каталога получилось место, где можно быстро ответить «не моё» или собрать список на вечер. Лента, списки и пять тем собраны в Mini App. Открой его, если хочешь попробовать на фильмах, а не на демо-карточках.</p></div>
 </section>
 <section class="wrap sm-section">
-  <span class="kicker">04 / Надпись</span>
+  <span class="kicker">05 / Надпись</span>
   <h2 class="h2 reveal" style="margin-bottom:36px">Живая надпись</h2>
   <div class="wordcard reveal"><span class="sword" aria-label="SMOTRA"><span>S</span><span>M</span><span class="o">O</span><span>T</span><span>R</span><span>A</span></span><p>На заставке надпись набрана живым текстом Unbounded 900. Объём дают восемь слоёв тени, а буква O красится в цвет темы. Переключи тему выше, и она поменяется.</p></div>
   <div class="swatches reveal" style="margin-top:20px">
@@ -186,10 +209,13 @@ body{transition:background .6s}
 <footer><div class="wrap"><span>© 2026 tengizka</span><a href="/#work">← Все работы</a><a href="https://t.me/teng1zka">Написать Тенгизу ↗︎</a></div></footer>
 <script>
 const T=[{id:'neon',name:'Синий',note:'Неон и космос',a:'#7c6bff',b:'#4f8bff',bg:'#0c0e16',bg2:'#12141f'},{id:'amber',name:'Янтарь',note:'Тёплое кино',a:'#e3a63e',b:'#c9832a',bg:'#131110',bg2:'#1a1714'},{id:'emerald',name:'Изумруд',note:'Спокойный зелёный',a:'#2fc08d',b:'#19a7b8',bg:'#08120f',bg2:'#0d1a16'},{id:'rose',name:'Роза',note:'Ягодный вечер',a:'#ff5fa2',b:'#c05cff',bg:'#150a12',bg2:'#1d0f19'},{id:'graphite',name:'Графит',note:'Строгий монохром',a:'#a3adbd',b:'#6f7b8d',bg:'#0d0d10',bg2:'#131317'}];
-const root=document.documentElement,feed=document.getElementById('feed'),feedScreen=document.getElementById('feed-screen'),box=document.getElementById('themes');
-const SCREEN_FILMS={neon:'Ночной поезд',amber:'Комната 12',emerald:'Последний кадр',rose:'Глубина',graphite:'Ночной поезд'};
+const root=document.documentElement,feed=document.getElementById('feed'),box=document.getElementById('themes');
 function setTheme(t){root.style.setProperty('--accent',t.a);root.style.setProperty('--accent2',t.b);root.style.setProperty('--bg',t.bg);root.style.setProperty('--bg2',t.bg2);
-  feed.src='img/feed-'+(t.id==='graphite'?'neon':t.id)+'.webp';feed.alt='Лента SMOTRA: '+SCREEN_FILMS[t.id];feedScreen.className='sm-screen sm-shot-'+t.id;
+  const nextSrc='img/screen-'+(t.id==='neon'?'home':t.id)+'.webp';
+  const picture=new Image();picture.src=nextSrc;
+  const show=()=>{if(root.dataset.smTheme!==t.id)return;feed.src=nextSrc;feed.alt='Лента SMOTRA в теме «'+t.name+'»'};
+  root.dataset.smTheme=t.id;
+  if(picture.complete&&picture.naturalWidth)show();else picture.onload=show;
   document.getElementById('tname').textContent=t.name;document.getElementById('tnote').textContent=t.note;
   box.querySelectorAll('button').forEach(b=>{b.classList.toggle('on',b.dataset.id===t.id);b.setAttribute('aria-pressed',String(b.dataset.id===t.id))})}
 T.forEach(t=>{const b=document.createElement('button');b.type='button';b.dataset.id=t.id;b.innerHTML=`<i style="background:${t.a}"></i>${t.name}`;b.onclick=()=>setTheme(t);box.appendChild(b)});
