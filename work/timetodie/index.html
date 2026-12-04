@@ -54,10 +54,12 @@
 .final .lead{margin:16px auto 0}
 @media(max-width:400px){.h2{font-size:30px}.count{gap:12px}.count .hms div{min-width:0;padding:8px 7px 6px}.count .hms b{font-size:20px}.specs b{white-space:normal;font-size:26px}}
 @media(prefers-reduced-motion:reduce){.dead b{animation:none}}
+.play-note{margin-top:16px;color:var(--muted);font-size:15px}
 </style>
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 </head>
 <body>
-<div class="pf"><a class="home" href="/"><i></i>tengizka</a><span class="crumb">Кейс 07 / 07 · Time to die</span><a href="/work/1shot/">Следующий →</a></div>
+<div class="pf"><a class="home" href="/"><i></i>tengizka</a><span class="crumb">Кейс 06 / 06 · Time to die</span><a href="/work/1shot/">Следующий →</a></div>
 
 <header class="hero wrap">
   <div>
@@ -68,6 +70,7 @@
       <div class="days"><div class="lbl">Осталось</div><b id="cd">1 310</b><small>дней</small></div>
       <div class="hms"><div><b id="ch">14</b><small>час</small></div><div><b id="cm">08</b><small>мин</small></div><div><b id="cs">58</b><small>сек</small></div></div>
     </div>
+    <p class="play-note">Это хоррор-игра. Внутри звук и скример.</p>
     <a class="btn" href="https://t.me/timetodie67bot?startapp" target="_blank" rel="noopener">Узнать свою дату <svg viewBox="0 0 24 24" width=".8em" height=".8em" style="display:inline-block;vertical-align:-.04em" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="square"/></svg></a>
   </div>
   <figure class="phone"><img src="img/verdict.webp" width="780" height="1688" alt="Вердикт: дата смерти и обратный отсчёт"></figure>
@@ -135,7 +138,7 @@
 </section>
 
 <a class="next wrap" href="/work/1shot/"><small>Снова к началу</small><strong>1SHOT <i>→</i></strong></a>
-<footer><div class="wrap"><span>© 2026 tengizka</span><a href="/">← Все работы</a></div></footer>
+<footer><div class="wrap"><span>© 2026 tengizka</span><a href="/#work">← Все работы</a><a href="https://t.me/teng1zka">Написать Тенгизу ↗</a></div></footer>
 <script>
 /* таймер в духе вердикта: 1310 дней от момента открытия страницы */
 const end=Date.now()+((1310*24+14)*3600+8*60+58)*1000,p=n=>String(n).padStart(2,'0');

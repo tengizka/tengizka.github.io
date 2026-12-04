@@ -64,11 +64,13 @@ body{transition:background .6s}
 .wordcard .sword{font-size:clamp(46px,10vw,140px)}
 .wordcard p{color:var(--muted);font-size:16px;max-width:560px}
 .swatches .sw b{font-family:Unbounded}
+@media(prefers-reduced-motion:reduce){.hero .sword span{opacity:1;transform:none}}
 </style>
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 </head>
 <body>
 <div class="glow" aria-hidden="true"></div>
-<div class="pf"><a class="home" href="/"><i></i>tengizka</a><span class="crumb">Кейс 04 / 07 · SMOTRA</span><a href="/work/tengiz/">Следующий →</a></div>
+<div class="pf"><a class="home" href="/"><i></i>tengizka</a><span class="crumb">Кейс 04 / 06 · SMOTRA</span><a href="/work/roflsstudio/">Следующий →</a></div>
 
 <header class="hero wrap">
   <h1 aria-label="SMOTRA"><span class="sword" aria-hidden="true"><span>S</span><span>M</span><span class="o">O</span><span>T</span><span>R</span><span>A</span></span></h1>
@@ -136,8 +138,8 @@ body{transition:background .6s}
   </div>
 </section>
 
-<a class="next wrap" href="/work/tengiz/"><small>Следующий кейс</small><strong>Говорящий Тенгиз <i>→</i></strong></a>
-<footer><div class="wrap"><span>© 2026 tengizka</span><a href="/">← Все работы</a></div></footer>
+<a class="next wrap" href="/work/roflsstudio/"><small>Следующий кейс</small><strong>rofls studio <i>→</i></strong></a>
+<footer><div class="wrap"><span>© 2026 tengizka</span><a href="/#work">← Все работы</a><a href="https://t.me/teng1zka">Написать Тенгизу ↗</a></div></footer>
 <script>
 const T=[{id:'neon',name:'Синий',note:'Неон и космос',a:'#7c6bff',b:'#4f8bff',bg:'#0c0e16',bg2:'#12141f'},{id:'amber',name:'Янтарь',note:'Тёплое кино',a:'#e3a63e',b:'#c9832a',bg:'#131110',bg2:'#1a1714'},{id:'emerald',name:'Изумруд',note:'Спокойный зелёный',a:'#2fc08d',b:'#19a7b8',bg:'#08120f',bg2:'#0d1a16'},{id:'rose',name:'Роза',note:'Ягодный вечер',a:'#ff5fa2',b:'#c05cff',bg:'#150a12',bg2:'#1d0f19'},{id:'graphite',name:'Графит',note:'Строгий монохром',a:'#a3adbd',b:'#6f7b8d',bg:'#0d0d10',bg2:'#131317'}];
 const root=document.documentElement,feed=document.getElementById('feed'),box=document.getElementById('themes');

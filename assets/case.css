@@ -61,3 +61,18 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .reveal{opacity:0;transform:translateY(36px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
 .reveal.on{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+/* Навигация не мельчает на телефоне. Полоса со скринами подсказывает следующий экран. */
+.pf a, footer .wrap a{min-height:44px;display:inline-flex;align-items:center}
+.pf a:focus-visible,footer a:focus-visible,.next:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
+@media(max-width:600px){
+ .wrap{padding-inline:16px}
+ section{padding-block:52px}
+ .next.wrap{width:calc(100% - 32px);padding-block:24px}
+ .facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts div{min-width:0;padding:16px 8px 16px 0;overflow-wrap:anywhere}
+ .phones{padding-inline:16px;gap:14px;scroll-padding-inline:16px}.phones>.phone{width:min(77vw,260px);scroll-snap-align:start}
+ .phones>:first-child{margin-left:0}.phones>:last-child{margin-right:0}
+ .swatches{grid-template-columns:repeat(2,minmax(0,1fr))}
+ footer{padding:16px 0 22px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

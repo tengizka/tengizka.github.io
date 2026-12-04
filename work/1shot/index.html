@@ -70,13 +70,15 @@ body{background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px
 .marq div{display:flex;white-space:nowrap;animation:m 26s linear infinite;width:max-content}
 .marq span{font:700 26px/1 var(--display);text-transform:uppercase;padding-right:40px}
 @keyframes m{to{transform:translateX(-50%)}}
+@media(max-width:600px){.big-quote{font-size:clamp(23px,6.6vw,30px);overflow-wrap:anywhere;hyphens:auto}.hero{min-height:0;padding-block:56px}.hero .mascot{margin-top:24px;width:92px}}
 </style>
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 </head>
 <body>
-<div class="pf"><a class="home" href="/"><i></i>tengizka</a><span class="crumb">Кейс 01 / 07 · 1SHOT</span><a href="/work/kursich/">Следующий →</a></div>
+<div class="pf"><a class="home" href="/"><i></i>tengizka</a><span class="crumb">Кейс 01 / 06 · 1SHOT</span><a href="/work/kursich/">Следующий →</a></div>
 
 <header class="hero wrap">
-  <img class="logo" src="img/logo.svg" alt="1SHOT">
+  <h1><img class="logo" src="img/logo.svg" alt="1SHOT"></h1>
   <div class="sub"><span>Компьютерный клуб</span><span>Айдентика</span><span>Маскот</span><span>Мини-приложение</span><span>Desk</span><span>Моушн</span></div>
   <p class="lead">Собрал для клуба одну визуальную систему и перенёс её во всё, чего касается гость и администратор: соцсети, бронирование в Telegram, программу на стойке и промо-ролики.</p>
   <div class="mascot" aria-hidden="true"></div>
@@ -164,7 +166,7 @@ body{background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px
 </section>
 
 <a class="next wrap" href="/work/kursich/"><small>Следующий кейс</small><strong>Курсич <i>→</i></strong></a>
-<footer><div class="wrap"><span>© 2026 tengizka</span><a href="/">← Все работы</a></div></footer>
+<footer><div class="wrap"><span>© 2026 tengizka</span><a href="/#work">← Все работы</a><a href="https://t.me/teng1zka">Написать Тенгизу ↗</a></div></footer>
 <script>
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.1});document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 document.querySelectorAll('video').forEach(v=>v.addEventListener('play',()=>document.querySelectorAll('video').forEach(o=>o!==v&&o.pause())));
