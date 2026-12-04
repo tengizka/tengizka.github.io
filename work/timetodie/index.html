@@ -4,147 +4,156 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Time to die · кейс · tengizka</title>
-<meta name="description" content="Telegram Mini App по мотивам фильма «Countdown»: вводишь имя и дату рождения, получаешь дату смерти и обратный отсчёт.">
+<meta name="description" content="Хоррор в Telegram по мотивам Countdown. Как я собрал анкету, вымышленный Реестр судеб и тревожный обратный отсчёт.">
 <meta property="og:title" content="TIME TO DIE">
 <meta property="og:image" content="https://tengizka.fun/work/timetodie/img/verdict.webp">
-<meta name="theme-color" content="#040404">
+<meta name="theme-color" content="#070708">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/fonts.css">
-<link rel="stylesheet" href="/assets/case.css">
+<link rel="stylesheet" href="/assets/case.css?v=portfolio-20261204">
 <style>
-:root{--bg:#040404;--bg2:#0d0d0d;--ink:#e4e4e4;--muted:#7a7a7a;--line:#1b1b1b;--accent:#ff1e2d;--blood:#5c0009;--radius:10px;--frame:#141414;--display:Oswald,'Arial Narrow',sans-serif;--body:Montserrat,system-ui,sans-serif}
-.kicker{color:var(--accent);font-family:Oswald,sans-serif;font-weight:500;letter-spacing:.3em}
-.h2{font-weight:700;letter-spacing:.01em;text-transform:uppercase}
-.mono{font-family:'Share Tech Mono',ui-monospace,monospace}
-
-/* первый экран */
-.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center;min-height:calc(100vh - 44px);padding-top:48px;padding-bottom:48px}
-.hero h1{font:700 clamp(64px,10vw,150px)/.9 Oswald,sans-serif;letter-spacing:.02em;text-transform:uppercase;text-shadow:0 0 40px rgba(255,30,45,.18)}
-.hero h1 span{color:var(--accent)}
-.hero .lead{margin-top:26px}
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;margin-top:30px;border:1px solid var(--accent);background:var(--accent);color:#fff;font:500 15px/1 Oswald,sans-serif;letter-spacing:.14em;text-transform:uppercase;transition:background .2s,color .2s,box-shadow .3s}
-.btn:hover{background:transparent;color:var(--accent);box-shadow:0 0 30px rgba(255,30,45,.35)}
-.hero .phone{width:min(300px,100%);margin:0 auto}
-@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr);min-height:0;gap:40px}}
-
-/* живой отсчёт как в приложении */
-.count{display:flex;align-items:flex-end;gap:18px;margin-top:34px}
-.count .days b{display:block;font:700 clamp(54px,6.4vw,92px)/.9 Oswald,sans-serif;color:var(--ink)}
-.count .days small,.count .hms small{display:block;font:500 11px/1 Oswald,sans-serif;letter-spacing:.3em;color:var(--muted);margin-top:8px}
-.count .hms{display:flex;gap:6px;padding-bottom:4px}
-.count .hms div{border:1px solid var(--line);background:var(--bg2);padding:10px 10px 8px;text-align:center;min-width:56px}
-.count .hms b{font:400 26px/1 'Share Tech Mono',monospace;color:var(--accent)}
-.count .lbl{font:500 11px/1 Oswald,sans-serif;letter-spacing:.3em;color:var(--muted);margin-bottom:10px}
-
-/* цифры */
-.specs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.specs div{background:var(--bg2);border:1px solid var(--line);padding:22px 20px}
-.specs b{display:block;font:700 clamp(30px,3.4vw,46px)/1 Oswald,sans-serif;color:var(--accent);margin-bottom:10px}
-.specs span{color:var(--muted);font-size:14px;line-height:1.45}
-@media(max-width:820px){.specs{grid-template-columns:repeat(2,minmax(0,1fr))}}
-
-.dead{border:1px solid var(--blood);background:#0a0204;padding:clamp(28px,5vw,56px);text-align:center}
-.dead b{display:block;font:700 clamp(40px,7vw,96px)/1 Oswald,sans-serif;color:var(--accent);letter-spacing:.04em;text-transform:uppercase;animation:flick 3.2s steps(1) infinite}
-.dead p{color:var(--muted);margin-top:14px;font-size:16px}
-@keyframes flick{0%,92%,100%{opacity:1}93%{opacity:.25}95%{opacity:.9}96%{opacity:.4}}
-
-.final{text-align:center}
-.final .lead{margin:16px auto 0}
-@media(max-width:400px){.h2{font-size:30px}.count{gap:12px}.count .hms div{min-width:0;padding:8px 7px 6px}.count .hms b{font-size:20px}.specs b{white-space:normal;font-size:26px}}
-@media(prefers-reduced-motion:reduce){.dead b{animation:none}}
-.play-note{margin-top:16px;color:var(--muted);font-size:15px}
+:root{--bg:#070708;--ink:#f4f1ef;--muted:#bbb1b1;--line:#312629;--accent:#ff5961;--on-accent:#130507;--card:#111013;--radius:12px;--display:Oswald,'Arial Narrow',sans-serif;--body:'Golos Text',system-ui,sans-serif;--frame:#100d0f}
+.terminal{overflow:clip}.tt-hero{position:relative;background:radial-gradient(ellipse at 82% 43%,#250b12 0,transparent 58%),var(--bg);border-bottom:1px solid var(--line);isolation:isolate}
+.tt-hero::before{content:"";z-index:-1;position:absolute;inset:0;background-image:linear-gradient(to right,#ffe7eb09 1px,transparent 1px),linear-gradient(to bottom,#ffe7eb09 1px,transparent 1px);background-size:46px 46px;mask-image:linear-gradient(180deg,#000 20%,transparent)}
+.tt-hero>.wrap{display:grid;grid-template-columns:1.04fr .96fr;align-items:center;gap:clamp(28px,6vw,92px);padding-block:clamp(38px,6vw,90px)}
+.tt-kicker,.tt-id,.tt-label{font:400 12px/1.35 'Share Tech Mono',ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase}
+.tt-kicker{display:flex;align-items:center;gap:8px;color:#ff8488;margin-bottom:12px}.tt-kicker::before{content:"";width:9px;height:9px;display:inline-block;background:var(--accent);box-shadow:0 0 16px #fa394580}
+.tt-hero h1{font:700 clamp(70px,10.8vw,156px)/.86 var(--display);letter-spacing:-.03em;text-transform:uppercase;max-width:640px}
+.tt-hero h1 span{display:block;color:var(--accent)}
+.tt-intro{font-size:clamp(18px,2.1vw,25px);line-height:1.36;max-width:26ch;margin-top:24px}
+.tt-cta{display:inline-flex;align-items:center;justify-content:center;min-height:50px;gap:12px;padding:12px 19px;background:var(--accent);color:var(--on-accent);font-weight:750;border:1px solid var(--accent)}
+.tt-cta:hover{background:#ff858a}.tt-secondary{display:inline-flex;align-items:center;min-height:48px;text-decoration:underline;text-underline-offset:.25em;font-weight:650}.tt-secondary:hover{color:var(--accent)}
+.tt-actions{display:flex;flex-wrap:wrap;gap:9px 18px;align-items:flex-start}
+.tt-warning{display:flex;align-items:center;gap:9px;color:#d9c6c7;font-size:13px;line-height:1.4;margin:20px 0 9px}
+.tt-warning svg{flex:0 0 17px;color:var(--accent)}
+.tt-scene{position:relative;display:grid;justify-items:center;align-items:center;min-width:0;padding:16px 10px 22px;isolation:isolate;border:1px solid #67363d;background:radial-gradient(ellipse,#4a111d 0%,#1a0c11 51%,#130c10 81%)}
+.tt-scene::before,.tt-scene::after{content:"";position:absolute;inset:clamp(18px,4vw,48px);border:1px dashed #fc6e7866;z-index:-1;border-radius:50%;aspect-ratio:1;margin:auto;max-width:min(420px,86%)}
+.tt-scene::after{inset:8px;border-style:solid;border-color:#98585b55;max-width:min(480px,91%)}
+.tt-ribbon{display:flex;justify-content:space-between;width:100%;padding:0 8px;gap:6px;color:#f297a1;font-family:'Share Tech Mono',ui-monospace,monospace;font-size:11px}
+.tt-scene img{width:clamp(160px,54%,250px);aspect-ratio:780/1688;object-fit:cover;margin:14px auto 10px;border:1px solid #483137;box-shadow:0 20px 44px #000b;border-radius:20px}
+.tt-scene figcaption{font-size:13px;color:#e3c2c6;padding-top:4px;text-align:center}
+.tt-passport{padding-top:18px;padding-bottom:0}
+.tt-section{padding-block:clamp(42px,6vw,90px)}
+.tt-section h2{max-width:18ch;font-size:clamp(42px,5.75vw,80px);line-height:.96;letter-spacing:-.018em;text-transform:uppercase}
+.tt-section h2 span{color:var(--accent)}
+.tt-copy{color:#d1c5c6;font-size:clamp(16px,1.8vw,20px);line-height:1.54}
+.tt-copy p+p{margin-top:12px}
+.tt-story{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-top:25px}
+.tt-story figure{padding:clamp(10px,2vw,20px);background:#100d10;border:1px solid var(--line);min-width:0}
+.tt-story img{width:min(190px,100%);margin:0 auto 13px;border:1px solid #412b31;border-radius:12px}
+.tt-story strong{display:block;font:650 clamp(20px,3vw,30px)/1.14 var(--display);margin-top:7px}
+.tt-story figcaption p{color:var(--muted);font-size:14px;margin-top:4px}
+.tt-label{color:var(--accent)}
+.tt-extra{margin-top:18px;border:1px solid var(--line);background:#100d10}
+.tt-extra summary{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px;padding:8px 14px;cursor:pointer;font-weight:700;list-style:none}
+.tt-extra summary::after{content:"+";font:400 25px/1 var(--display);color:var(--accent)}
+.tt-extra[open] summary::after{content:"−"}
+.tt-extra[open] .tt-story{padding:0 12px 12px;margin-top:8px}
+.tt-end{border:1px solid #674047;padding:clamp(20px,4vw,52px);background:repeating-linear-gradient(180deg,#ffffff06 0 1px,transparent 1px 5px),radial-gradient(ellipse at 70% 50%,#2b0d13,#0d090b);display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:20px}
+.tt-end h2{font-size:clamp(33px,4.7vw,59px);max-width:22ch;margin:7px 0 12px}
+.tt-end .tt-warning{margin-top:12px}
+.tt-count{padding:14px;border:1px solid #6c3a45;background:#0b0809;text-align:center}
+.tt-digits{display:flex;align-items:baseline;justify-content:center;gap:8px;white-space:nowrap;letter-spacing:-.03em;font:600 clamp(25px,4.2vw,62px)/1 var(--display);font-variant-numeric:tabular-nums;margin:10px 0;color:#ff858c}
+.tt-digits small{font:500 12px/1 var(--body);color:#e5ccd0}
+.tt-count p{color:#bfa5a9;font-size:13px;margin:6px 0 2px}
+.tt-count button{font:700 14px/1 var(--body);cursor:pointer;border:1px solid #8a4c55;background:#211215;color:#f5e1e3;padding:10px;min-height:44px;margin-top:7px}
+.terminal :focus-visible{outline:2px solid #ffd1d1;outline-offset:3px}
+@media(max-width:760px){.tt-hero>.wrap,.tt-end{grid-template-columns:1fr;gap:22px}.tt-hero>.wrap{padding-top:30px;padding-bottom:24px}.tt-hero h1{font-size:clamp(64px,14vw,109px)}.tt-hero h1 span{display:inline}.tt-intro{margin-top:15px}.tt-warning{margin-top:14px}.tt-scene img{width:min(46%,205px);margin-top:9px}.tt-scene{padding-top:12px}.tt-story{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.tt-story figure{padding:7px}.tt-story figcaption p{font-size:12px;line-height:1.35}.tt-story strong{overflow-wrap:anywhere;font-size:18px}.tt-label{font-size:11px}}
+@media(max-width:360px){.tt-story{grid-template-columns:1fr}.tt-story figure{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1fr);align-items:center;gap:12px}.tt-story img{margin:0;width:100%}.tt-ribbon,.tt-scene figcaption{font-size:10px}.tt-actions .tt-cta{width:100%}}
 </style>
-<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 </head>
 <body>
-<div class="pf"><a class="home" href="/"><i></i>tengizka</a><span class="crumb">Кейс 06 / 06 · Time to die</span><a href="/work/1shot/">Следующий →</a></div>
-
-<header class="hero wrap">
+<nav class="pf" aria-label="Портфолио"><a class="home" href="/"><i aria-hidden="true"></i>tengizka</a><span class="crumb">Кейс 06 / 06 · Time to die</span><a href="/work/1shot/">Следующий →</a></nav>
+<main class="terminal">
+<header class="tt-hero">
+ <div class="wrap">
   <div>
-    <span class="kicker">Telegram Mini App · 2026</span>
-    <h1>Time <span>to die</span></h1>
-    <p class="lead">Приложение по мотивам фильма «Countdown». Вводишь имя и дату рождения, оно сканирует тебя, сверяется с Реестром судеб и выдаёт точную дату смерти. Дальше только таймер.</p>
-    <div class="count" aria-hidden="true">
-      <div class="days"><div class="lbl">Осталось</div><b id="cd">1 310</b><small>дней</small></div>
-      <div class="hms"><div><b id="ch">14</b><small>час</small></div><div><b id="cm">08</b><small>мин</small></div><div><b id="cs">58</b><small>сек</small></div></div>
-    </div>
-    <p class="play-note">Это хоррор-игра. Внутри звук и скример.</p>
-    <a class="btn" href="https://t.me/timetodie67bot?startapp" target="_blank" rel="noopener">Узнать свою дату <svg viewBox="0 0 24 24" width=".8em" height=".8em" style="display:inline-block;vertical-align:-.04em" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="square"/></svg></a>
+   <span class="tt-kicker">Хоррор · 2026</span>
+   <h1>Time <span>to die</span></h1>
+   <p class="tt-intro">Что, если приложение знает твою дату? Собрал небольшой хоррор по мотивам фильма «Countdown», который открывается в Telegram.</p>
+   <p class="tt-warning"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" aria-hidden="true"><path d="M10 2 19 18H1L10 2Z" stroke-width="1.5"/><path d="M10 7v5m0 2v1" stroke-width="1.6"/></svg>В игре есть звук и скример. Этот кейс без звука.</p>
+   <div class="tt-actions"><a class="tt-cta" href="https://t.me/timetodie67bot?startapp" target="_blank" rel="noopener">Открыть игру в Telegram <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a class="tt-secondary" href="#scene">Смотреть кейс ↓</a></div>
   </div>
-  <figure class="phone"><img src="img/verdict.webp" width="780" height="1688" alt="Вердикт: дата смерти и обратный отсчёт"></figure>
+  <figure class="tt-scene">
+   <div class="tt-ribbon" aria-hidden="true"><span>REGISTRY / 01</span><span>● SIGNAL ACTIVE</span></div>
+   <img src="img/scan.webp" width="780" height="1688" alt="Оригинальный экран: Реестр показывает ход сканирования, 32 процента" fetchpriority="high">
+   <figcaption>Сканирование · кадр из игры</figcaption>
+  </figure>
+ </div>
 </header>
-
-<section class="wrap" style="padding-top:0">
-  <div class="facts reveal">
-    <div><small>Роль</small><b>Идея, дизайн, сборка</b></div>
-    <div><small>Год</small><b>2026</b></div>
-    <div><small>Платформа</small><b>Telegram Mini App</b></div>
-    <div><small>По мотивам</small><b>Фильм «Countdown»</b></div>
+<section class="wrap tt-passport" aria-label="О проекте">
+ <div class="facts">
+  <div><small>Моя роль</small><b>Идея, дизайн, сборка</b></div>
+  <div><small>Формат</small><b>Telegram Mini App</b></div>
+  <div><small>Жанр</small><b>Интерактивный хоррор</b></div>
+  <div><small>По мотивам</small><b>«Countdown»</b></div>
+ </div>
+</section>
+<nav class="case-index wrap" aria-label="В этом кейсе"><a href="#scene">Завязка</a><a href="#path">Экраны</a><a href="#timer">Таймер</a></nav>
+<section class="wrap tt-section" id="scene">
+ <div class="split">
+  <div><span class="tt-kicker">01 / Режиссура экрана</span><h2>Пугает то, <span>что похоже на правду</span></h2></div>
+  <div class="tt-copy">
+   <p>Я начал с виду обычной формы. Мелкие подписи, строгая сетка и сухие фразы делают Реестр похожим на сервис, которому ты зачем-то веришь.</p>
+   <p>Красный оставил для главного: предупреждения, процентов и отсчёта. Мне хотелось, чтобы страшно было уже от того, как долго ты смотришь на цифры.</p>
+   <p>Результат подаётся как ответ Реестра, а не как набор случайных эффектов. Это вымышленная игра, не предсказание.</p>
   </div>
+ </div>
 </section>
-
-<section class="wrap" style="padding-top:40px">
-  <div class="split reveal">
-    <div><span class="kicker">Идея</span><h2 class="h2" style="font-size:clamp(30px,3.6vw,52px)">Приложение, которое знает твою дату</h2></div>
-    <div>
-      <p class="lead">В фильме «Countdown» приложение показывало, сколько тебе осталось жить. TIME TO DIE делает то же самое, только в Telegram.</p>
-      <p class="lead">Вердикт привязан к аккаунту. Сменить дату рождения и вытянуть срок получше не выйдет. Кнопки «назад» тоже нет.</p>
-    </div>
+<section class="wrap tt-section" id="path">
+ <span class="tt-kicker">02 / Оригинальные экраны</span>
+ <h2>От анкеты до <span>вердикта</span></h2>
+ <div class="tt-story">
+  <figure><img src="img/form.webp" width="780" height="1688" alt="Экран анкеты игры с полями имени и даты" loading="lazy"><figcaption><span class="tt-label">01 / Вход</span><strong>Анкета</strong><p>Знакомый интерфейс. Пока ничего странного.</p></figcaption></figure>
+  <figure><img src="img/scan.webp" width="780" height="1688" alt="Индикатор синхронизации с Реестром" loading="lazy"><figcaption><span class="tt-label">02 / Ожидание</span><strong>Сканирование</strong><p>Прогресс идёт, а ответ всё ещё неизвестен.</p></figcaption></figure>
+  <figure><img src="img/verdict.webp" width="780" height="1688" alt="Сценарный экран обратного отсчёта" loading="lazy"><figcaption><span class="tt-label">03 / Финал</span><strong>Таймер</strong><p>На экране остаётся самое громкое: цифры.</p></figcaption></figure>
+ </div>
+ <details class="tt-extra">
+  <summary>Ещё три экрана Реестра</summary>
+  <div class="tt-story">
+   <figure><img src="img/boot.webp" width="780" height="1688" alt="Стартовый экран Time to Die" loading="lazy"><figcaption><strong>Загрузка</strong></figcaption></figure>
+   <figure><img src="img/eula.webp" width="780" height="1688" alt="Вымышленное соглашение Реестра" loading="lazy"><figcaption><strong>Соглашение</strong></figcaption></figure>
+   <figure><img src="img/stats.webp" width="780" height="1688" alt="Игровая статистика Реестра" loading="lazy"><figcaption><strong>Статистика</strong></figcaption></figure>
   </div>
+ </details>
 </section>
-
-<section style="padding-top:20px">
-  <div class="wrap"><span class="kicker reveal">Путь</span><h2 class="h2 reveal" style="margin-bottom:40px">От анкеты до вердикта</h2></div>
-  <div class="phones reveal">
-    <figure class="phone"><img src="img/boot.webp" width="780" height="1688" alt="Загрузка" loading="lazy"><figcaption>Загрузка Реестра</figcaption></figure>
-    <figure class="phone"><img src="img/form.webp" width="780" height="1688" alt="Анкета" loading="lazy"><figcaption>Анкета и свой барабан для даты</figcaption></figure>
-    <figure class="phone"><img src="img/eula.webp" width="780" height="1688" alt="Пользовательское соглашение" loading="lazy"><figcaption>Соглашение, которое нельзя не принять</figcaption></figure>
-    <figure class="phone"><img src="img/scan.webp" width="780" height="1688" alt="Сканирование" loading="lazy"><figcaption>Синхронизация с Реестром</figcaption></figure>
-    <figure class="phone"><img src="img/verdict.webp" width="780" height="1688" alt="Вердикт" loading="lazy"><figcaption>Дата, причина и таймер</figcaption></figure>
-    <figure class="phone"><img src="img/stats.webp" width="780" height="1688" alt="Статистика" loading="lazy"><figcaption>Статистика и особые отметки</figcaption></figure>
+<section class="wrap tt-section" id="timer">
+ <div class="tt-end">
+  <div>
+   <span class="tt-kicker">03 / Без спойлеров</span>
+   <h2>Дальше только таймер.</h2>
+   <p class="tt-copy">Скример в кейс не положил. В игре он работает именно потому, что его не ждёшь.</p>
+   <p class="tt-warning">Внутри игры есть звук и скример.</p>
+   <a class="tt-cta" href="https://t.me/timetodie67bot?startapp" target="_blank" rel="noopener">Открыть игру в Telegram <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
   </div>
-</section>
-
-<section class="wrap" style="padding-top:20px">
-  <span class="kicker reveal">Цифры</span>
-  <div class="specs reveal">
-    <div><b>~8 сек</b><span>длится сканирование</span></div>
-    <div><b>11</b><span>пунктов в соглашении</span></div>
-    <div><b>1 день – 100 лет</b><span>такой разброс у сроков</span></div>
-    <div><b>03:00–05:59</b><span>сюда чаще всего падает время смерти</span></div>
+  <div class="tt-count">
+   <span class="tt-label">Пример · без звука</span>
+   <div class="tt-digits" aria-hidden="true"><span>1 310 <small>дн.</small></span><span id="tt-ticks">14:08:58</span></div>
+   <p>Условный отсчёт, не связанный с твоими данными.</p>
+   <button id="tt-toggle" type="button" aria-pressed="false" hidden>Запустить пример</button>
   </div>
+ </div>
 </section>
-
-<section class="wrap" style="padding-top:20px">
-  <div class="split reveal">
-    <div><span class="kicker">Звук и страх</span><h2 class="h2" style="font-size:clamp(30px,3.6vw,52px)">Страшно с первой секунды</h2></div>
-    <div>
-      <p class="lead">Мрачный эмбиент играет сразу после запуска. Во время скана нарастает низкий гул и ускоряется сердцебиение, а ближе к концу прилетает скример.</p>
-      <p class="lead">Скриншот скримера тут не покажу. Проверь сам.</p>
-    </div>
-  </div>
-</section>
-
-<section class="wrap" style="padding-top:20px">
-  <div class="dead reveal"><b>Время вышло</b><p>Если срок уже истёк, вместо вердикта на экране статика. Обжалованию не подлежит.</p></div>
-</section>
-
-<section class="wrap final" style="padding-top:20px">
-  <h2 class="h2 reveal">Узнаешь свою дату?</h2>
-  <p class="lead reveal">Открывается прямо в Telegram.</p>
-  <a class="btn reveal" href="https://t.me/timetodie67bot?startapp" target="_blank" rel="noopener">Открыть в Telegram <svg viewBox="0 0 24 24" width=".8em" height=".8em" style="display:inline-block;vertical-align:-.04em" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="square"/></svg></a>
-</section>
-
+</main>
 <a class="next wrap" href="/work/1shot/"><small>Снова к началу</small><strong>1SHOT <i>→</i></strong></a>
 <footer><div class="wrap"><span>© 2026 tengizka</span><a href="/#work">← Все работы</a><a href="https://t.me/teng1zka">Написать Тенгизу ↗</a></div></footer>
 <script>
-/* таймер в духе вердикта: 1310 дней от момента открытия страницы */
-const end=Date.now()+((1310*24+14)*3600+8*60+58)*1000,p=n=>String(n).padStart(2,'0');
-const D=document.getElementById('cd'),H=document.getElementById('ch'),M=document.getElementById('cm'),S=document.getElementById('cs');
-const tick=()=>{let t=Math.max(0,Math.floor((end-Date.now())/1000));const d=Math.floor(t/86400);t%=86400;D.textContent=d.toLocaleString('ru-RU');H.textContent=p(Math.floor(t/3600));M.textContent=p(Math.floor(t%3600/60));S.textContent=p(t%60)};tick();setInterval(tick,1000);
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.1});document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+(()=>{
+ const toggle=document.getElementById('tt-toggle'),ticks=document.getElementById('tt-ticks');
+ let until=0,remaining=(14*60*60+8*60+58)*1000,loop=null;
+ const p=n=>String(n).padStart(2,'0');
+ function paint(){const seconds=Math.ceil(Math.max(0,loop?until-Date.now():remaining)/1000);ticks.textContent=p(Math.floor(seconds/3600))+':'+p(Math.floor(seconds/60)%60)+':'+p(seconds%60)}
+ function pause(){if(!loop)return;remaining=Math.max(0,until-Date.now());clearInterval(loop);loop=null;toggle.textContent='Продолжить пример';toggle.setAttribute('aria-pressed','false');paint()}
+ toggle.hidden=false;
+ toggle.onclick=()=>{
+  if(loop)return pause();
+  until=Date.now()+remaining;toggle.setAttribute('aria-pressed','true');toggle.textContent='Поставить на паузу';
+  loop=setInterval(()=>{if(Date.now()>=until)pause();else paint()},1000);paint();
+ };
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+})();
 </script>
 </body>
 </html>

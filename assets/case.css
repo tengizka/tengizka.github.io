@@ -76,3 +76,34 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
  footer{padding:16px 0 22px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* The case keeps its own palette; the tan bar is always the portfolio's. */
+:root{--portfolio-paper:#f3f1ec;--portfolio-ink:#131212;--portfolio-accent:#5b2bff;--case-nav-height:52px}
+html{scroll-padding-top:calc(var(--case-nav-height) + 18px);overflow-x:clip}
+body{overflow-x:clip}
+.pf{height:auto;min-height:var(--case-nav-height);padding-inline:max(16px,calc((100vw - 1320px)/2));background:var(--portfolio-paper);color:var(--portfolio-ink);border-color:#d5cfc4}
+.pf .home{gap:7px;letter-spacing:-.03em}
+.pf .home i{width:24px;height:24px;flex:none}
+.pf>a:last-child{justify-content:center;min-height:40px;padding-inline:10px;border:1px solid #d5cfc4;white-space:nowrap;line-height:1.15;text-align:center}
+.pf>a:last-child:hover,.pf>a:last-child:focus-visible{color:var(--portfolio-accent);border-color:var(--portfolio-accent)}
+.pf a:focus-visible{outline:2px solid var(--portfolio-accent);outline-offset:3px}
+a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex="0"]:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.case-index{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-block:16px 0}
+.case-index a{min-height:44px;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:8px 13px;color:var(--ink);font:650 13px/1.2 var(--body)}
+.case-index a:hover,.case-index a:focus-visible{border-color:currentColor}
+.case-label{display:block;color:var(--muted);font:700 11px/1.3 Montserrat,system-ui,sans-serif;letter-spacing:.13em;text-transform:uppercase}
+.case-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;color:var(--muted);font:600 14px/1.4 var(--body)}
+.next{position:relative;padding-inline:14px;min-height:76px;margin-top:24px}
+.next.wrap{padding-inline:0}
+.next:hover strong{text-decoration:underline;text-underline-offset:.18em}
+footer .wrap{border-top:1px solid var(--line);padding-top:6px}
+footer .wrap>a{min-height:44px;text-decoration:underline;text-underline-offset:4px}
+footer .wrap>a:hover{color:var(--ink)}
+@media(max-width:600px){
+  :root{--case-nav-height:50px}
+  .pf{gap:5px}.pf>a:last-child{min-height:42px}
+  .case-index{gap:6px}.case-index a{font-size:12px;padding-inline:11px}
+  .next strong{gap:8px}
+  footer .wrap{gap:2px 14px}footer .wrap>span:first-child{width:100%}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.next:hover strong i{transform:none}}

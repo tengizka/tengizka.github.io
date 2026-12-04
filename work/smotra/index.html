@@ -11,7 +11,7 @@
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/fonts.css">
-<link rel="stylesheet" href="/assets/case.css">
+<link rel="stylesheet" href="/assets/case.css?v=portfolio-20261204">
 <style>
 :root{--bg:#0C0E16;--bg2:#12141F;--ink:#F4F6FF;--muted:#9AA0B8;--line:rgba(255,255,255,.1);--accent:#7C6BFF;--accent2:#4F8BFF;--radius:22px;--frame:#1A1C28}
 body{transition:background .6s}
@@ -65,19 +65,56 @@ body{transition:background .6s}
 .wordcard p{color:var(--muted);font-size:16px;max-width:560px}
 .swatches .sw b{font-family:Unbounded}
 @media(prefers-reduced-motion:reduce){.hero .sword span{opacity:1;transform:none}}
+/* Editorial case, backed by the actual screens. */
+.sm-main{background:radial-gradient(ellipse at 92% 10%,color-mix(in srgb,var(--accent) 23%,transparent),transparent 46rem)}
+.sm-hero{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);align-items:center;gap:clamp(20px,5vw,62px);padding-block:clamp(36px,6vw,82px)}
+.sm-hero .sword{font-size:clamp(29px,6vw,91px);line-height:1.04}
+.sm-hero .sm-copy h1{font:800 clamp(25px,4.35vw,57px)/1.07 var(--display);letter-spacing:-.05em;max-width:16ch;margin-top:24px}
+.sm-hero .lead{margin-top:14px}
+.sm-copy>small,.sm-proof>figcaption{font:700 11px/1.35 var(--body);text-transform:uppercase;letter-spacing:.13em;color:var(--muted)}
+.sm-copy>small{display:block;margin-bottom:16px}
+.sm-hero .open{margin-top:20px;min-height:44px;font:800 13px/1.2 var(--body);color:#100f18;box-shadow:none;padding:9px 16px}
+.sm-proof{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.72fr);align-items:center;background:linear-gradient(140deg,color-mix(in srgb,var(--accent) 28%,#151623),var(--bg2));border:1px solid var(--line);border-radius:24px;padding:clamp(12px,3vw,34px);gap:10px;overflow:hidden}
+.sm-proof img{border-radius:14px;border:1px solid #ffffff34;width:100%;height:auto;max-height:430px;object-fit:contain;object-position:center;background:#111424}
+.sm-proof img:nth-child(2){transform:translateY(12px);max-height:330px}
+.sm-proof figcaption{grid-column:1/-1;margin-top:7px;letter-spacing:.04em}
+.sm-section{padding-block:clamp(46px,8vw,95px);border-bottom:1px solid var(--line)}
+.sm-section .h2{max-width:21ch;line-height:1.04}
+.sm-section .lead{margin-top:16px}
+.sm-lab{padding:10px;border:1px solid var(--line);border-radius:24px;background:var(--bg2);min-width:0}
+.sm-lab .deck{height:clamp(250px,46vw,390px);overflow:hidden;touch-action:auto}
+.sm-lab .card{width:min(230px,78%);height:86%;touch-action:none}
+.sm-lab .card h4{font-size:clamp(17px,4vw,25px)}
+.sm-command{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.sm-command[hidden]{display:none}.sm-command button{min-height:44px;min-width:0;padding:7px;background:#1a2030;color:#f4f6ff;border:1px solid #ffffff23;border-radius:10px;text-align:left;font:750 13px/1.25 var(--body);cursor:pointer}
+.sm-command button span{font-size:17px;margin-right:5px;color:#c9c4ff}
+.sm-command button:focus-visible,.themes button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+#sm-action-note{min-height:32px;padding:9px 4px 2px;color:var(--muted);font:550 12px/1.25 var(--body)}
+.sm-main .themes{justify-content:flex-start;gap:8px;margin:20px 0}
+.sm-main .themes button{min-height:44px;font:800 12px/1 var(--body)}
+.sm-main .showcase{background:var(--bg2);border:1px solid var(--line);border-radius:24px;padding:clamp(16px,4vw,40px);gap:clamp(18px,4vw,48px)}
+.sm-main .showcase .phone{width:min(258px,70vw)}
+.sm-main .showcase .note b{line-height:1.1;overflow-wrap:anywhere}
+.sm-result{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:730px){.sm-hero,.sm-result{grid-template-columns:minmax(0,1fr)}.sm-hero .sword{font-size:clamp(34px,11vw,70px)}.sm-hero .sm-copy h1{max-width:18ch}.sm-proof{max-width:470px}.sm-proof img{max-height:275px}.sm-proof img:nth-child(2){max-height:203px}}
+@media(max-width:360px){.sm-hero .sword{font-size:clamp(31px,10.7vw,39px)}}
 </style>
 <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 </head>
 <body>
 <div class="glow" aria-hidden="true"></div>
-<div class="pf"><a class="home" href="/"><i></i>tengizka</a><span class="crumb">Кейс 04 / 06 · SMOTRA</span><a href="/work/roflsstudio/">Следующий →</a></div>
-
-<header class="hero wrap">
-  <h1 aria-label="SMOTRA"><span class="sword" aria-hidden="true"><span>S</span><span>M</span><span class="o">O</span><span>T</span><span>R</span><span>A</span></span></h1>
-  <p>Приложение, где фильмы и сериалы выбирают свайпом, как сторис. Отметки складываются в списки, за просмотры растёт уровень, рядом друзья и подборки.</p>
-  <a class="open" href="https://t.me/smotra67bot?startapp" target="_blank" rel="noopener">Открыть в Telegram <svg viewBox="0 0 24 24" width=".8em" height=".8em" style="display:inline-block;vertical-align:-.04em" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="square"/></svg></a>
+<nav class="pf" aria-label="Навигация по портфолио"><a class="home" href="/"><i></i>tengizka</a><span class="crumb">Кейс 04 / 06 · SMOTRA</span><a href="/work/roflsstudio/">Следующий →</a></nav>
+<main class="sm-main">
+<header class="wrap sm-hero">
+ <div class="sm-copy">
+  <small>Telegram Mini App · 2026</small>
+  <div class="sword" aria-label="SMOTRA"><span>S</span><span>M</span><span class="o">O</span><span>T</span><span>R</span><span>A</span></div>
+  <h1>Не листай каталог. Свайпни кино.</h1>
+  <p class="lead">Фильмы и сериалы по одному. Свайпом отправляешь их в нужный список или убираешь из ленты.</p>
+  <a class="open" href="https://t.me/smotra67bot?startapp" target="_blank" rel="noopener">Открыть в Telegram ↗︎</a>
+ </div>
+ <figure class="sm-proof"><img src="img/feed-neon.webp" width="780" height="1688" alt="Карточка фильма в синей теме SMOTRA"><img src="img/genres.webp" width="780" height="1688" alt="Экран подбора жанров для ленты"><figcaption>Лента и выбор жанров · экраны приложения</figcaption></figure>
 </header>
-
 <section class="wrap">
   <div class="facts reveal">
     <div><small>Роль</small><b>Надпись, темы, интерфейс, сборка</b></div>
@@ -87,26 +124,32 @@ body{transition:background .6s}
   </div>
 </section>
 
-<section class="wrap">
+<section class="wrap sm-section" id="swipe-demo">
   <div class="swipe">
-    <div class="reveal">
-      <span class="kicker">Механика</span>
-      <h2 class="h2" style="margin-bottom:18px">Четыре жеста вместо кнопок</h2>
-      <p class="lead" style="margin-bottom:28px">Каждый жест сразу кладёт тайтл в нужный список. Попробуй потянуть карточку в любую сторону.</p>
+    <div>
+      <span class="kicker">01 / Как это работает</span>
+      <h2 class="h2">Жест уже говорит, что делать.</h2>
+      <p class="lead">Сделал четыре направления, чтобы не открывать меню у каждого фильма. Потяни карточку или нажми одну из кнопок. Это демо с вымышленными тайтлами, твои ответы никуда не отправятся.</p>
       <div class="legend">
-        <div><em>←</em><b>Мимо</b><span>Не твоё. Больше не покажется.</span></div>
-        <div><em>→</em><b>Смотрел</b><span>Уже видел и понравилось.</span></div>
-        <div><em>↑</em><b>Чекнуть</b><span>Отложить на потом.</span></div>
-        <div><em>↓</em><b>Смотрю</b><span>Смотрю прямо сейчас.</span></div>
+        <div><em>←</em><b>Мимо</b><span>Пропустить.</span></div>
+        <div><em>→</em><b>Смотрел</b><span>Отметить просмотренным.</span></div>
+        <div><em>↑</em><b>Чекнуть</b><span>Сохранить на потом.</span></div>
+        <div><em>↓</em><b>Смотрю</b><span>Добавить в текущие.</span></div>
       </div>
     </div>
-    <div class="deck reveal" id="deck"></div>
+    <div class="sm-lab" id="sm-interactive" tabindex="0" aria-label="Карточка фильма. Доступны кнопки и клавиши со стрелками.">
+      <div class="deck" id="deck" aria-hidden="true"></div>
+      <div class="sm-command" id="sm-commands" hidden>
+       <button type="button" data-action="left"><span aria-hidden="true">←</span>Мимо</button><button type="button" data-action="right"><span aria-hidden="true">→</span>Смотрел</button>
+       <button type="button" data-action="up"><span aria-hidden="true">↑</span>Чекнуть</button><button type="button" data-action="down"><span aria-hidden="true">↓</span>Смотрю</button>
+      </div>
+      <p id="sm-action-note" role="status">Демо · Ночной поезд</p>
+    </div>
   </div>
 </section>
-
-<section class="wrap">
-  <span class="kicker reveal" style="text-align:center">Пять тем</span>
-  <h2 class="h2 reveal" style="text-align:center;margin-bottom:30px">Одно приложение, пять настроений</h2>
+<section class="wrap sm-section" id="themes-panel">
+  <span class="kicker">02 / Темы</span>
+  <h2 class="h2">Пять настроений. Одна механика.</h2>
   <div class="themes reveal" id="themes"></div>
   <div class="showcase reveal">
     <figure class="phone"><img id="feed" src="img/feed-neon.webp" alt="Лента SMOTRA"></figure>
@@ -114,19 +157,11 @@ body{transition:background .6s}
   </div>
 </section>
 
-<section>
-  <div class="wrap"><span class="kicker reveal">Интерфейс</span><h2 class="h2 reveal" style="margin-bottom:40px">Заставка, жанры, лента</h2></div>
-  <div class="phones reveal">
-    <figure class="phone"><img src="img/splash.webp" alt="" loading="lazy"><figcaption>Заставка</figcaption></figure>
-    <figure class="phone"><img src="img/genres.webp" alt="" loading="lazy"><figcaption>Выбор жанров</figcaption></figure>
-    <figure class="phone"><img src="img/feed-emerald.webp" alt="" loading="lazy"><figcaption>Лента · Изумруд</figcaption></figure>
-    <figure class="phone"><img src="img/feed-amber.webp" alt="" loading="lazy"><figcaption>Лента · Янтарь</figcaption></figure>
-    <figure class="phone"><img src="img/feed-rose.webp" alt="" loading="lazy"><figcaption>Лента · Роза</figcaption></figure>
-  </div>
+<section class="wrap sm-section">
+ <div class="sm-result"><div><span class="kicker">03 / В результате</span><h2 class="h2">Выбор стал частью просмотра.</h2></div><p class="lead">Вместо ещё одного бесконечного каталога получилось место, где можно быстро ответить «не моё» или собрать список на вечер. Лента, списки и пять тем собраны в Mini App. Открой его, если хочешь попробовать на фильмах, а не на демо-карточках.</p></div>
 </section>
-
-<section class="wrap">
-  <span class="kicker reveal">Надпись</span>
+<section class="wrap sm-section">
+  <span class="kicker">04 / Надпись</span>
   <h2 class="h2 reveal" style="margin-bottom:36px">Живая надпись</h2>
   <div class="wordcard reveal"><span class="sword" aria-label="SMOTRA"><span>S</span><span>M</span><span class="o">O</span><span>T</span><span>R</span><span>A</span></span><p>На заставке надпись набрана живым текстом Unbounded 900. Объём дают восемь слоёв тени, а буква O красится в цвет темы. Переключи тему выше, и она поменяется.</p></div>
   <div class="swatches reveal" style="margin-top:20px">
@@ -139,33 +174,49 @@ body{transition:background .6s}
 </section>
 
 <a class="next wrap" href="/work/roflsstudio/"><small>Следующий кейс</small><strong>rofls studio <i>→</i></strong></a>
-<footer><div class="wrap"><span>© 2026 tengizka</span><a href="/#work">← Все работы</a><a href="https://t.me/teng1zka">Написать Тенгизу ↗</a></div></footer>
+</main>
+<footer><div class="wrap"><span>© 2026 tengizka</span><a href="/#work">← Все работы</a><a href="https://t.me/teng1zka">Написать Тенгизу ↗︎</a></div></footer>
 <script>
 const T=[{id:'neon',name:'Синий',note:'Неон и космос',a:'#7c6bff',b:'#4f8bff',bg:'#0c0e16',bg2:'#12141f'},{id:'amber',name:'Янтарь',note:'Тёплое кино',a:'#e3a63e',b:'#c9832a',bg:'#131110',bg2:'#1a1714'},{id:'emerald',name:'Изумруд',note:'Спокойный зелёный',a:'#2fc08d',b:'#19a7b8',bg:'#08120f',bg2:'#0d1a16'},{id:'rose',name:'Роза',note:'Ягодный вечер',a:'#ff5fa2',b:'#c05cff',bg:'#150a12',bg2:'#1d0f19'},{id:'graphite',name:'Графит',note:'Строгий монохром',a:'#a3adbd',b:'#6f7b8d',bg:'#0d0d10',bg2:'#131317'}];
 const root=document.documentElement,feed=document.getElementById('feed'),box=document.getElementById('themes');
 function setTheme(t){root.style.setProperty('--accent',t.a);root.style.setProperty('--accent2',t.b);root.style.setProperty('--bg',t.bg);root.style.setProperty('--bg2',t.bg2);
   feed.src='img/feed-'+(t.id==='graphite'?'neon':t.id)+'.webp';feed.style.filter=t.id==='graphite'?'grayscale(1)':'';
   document.getElementById('tname').textContent=t.name;document.getElementById('tnote').textContent=t.note;
-  box.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.id===t.id))}
-T.forEach(t=>{const b=document.createElement('button');b.dataset.id=t.id;b.innerHTML=`<i style="background:${t.a}"></i>${t.name}`;b.onclick=()=>setTheme(t);box.appendChild(b)});
-box.firstChild.classList.add('on');
+  box.querySelectorAll('button').forEach(b=>{b.classList.toggle('on',b.dataset.id===t.id);b.setAttribute('aria-pressed',String(b.dataset.id===t.id))})}
+T.forEach(t=>{const b=document.createElement('button');b.type='button';b.dataset.id=t.id;b.innerHTML=`<i style="background:${t.a}"></i>${t.name}`;b.onclick=()=>setTheme(t);box.appendChild(b)});
+setTheme(T[0]);
 
 const FILMS=[['Ночной поезд','драма · 2h 4m','#7c6bff','#ff5fa2'],['Глубина','триллер · 1h 52m','#19a7b8','#2fc08d'],['Последний кадр','детектив · 8 серий','#e3a63e','#c05cff'],['Тихий берег','мелодрама · 1h 40m','#ff5fa2','#4f8bff'],['Сигнал','фантастика · 2h 11m','#2fc08d','#7c6bff']];
 const ACT={left:['Мимо','#ff6b6b'],right:['Смотрел','#2fc08d'],up:['Чекнуть','#e3a63e'],down:['Смотрю','#7c6bff']};
-const deck=document.getElementById('deck');let fi=0;
-function makeCard(){const f=FILMS[fi++%FILMS.length];const c=document.createElement('div');c.className='card';c.style.setProperty('--c1',f[2]);c.style.setProperty('--c2',f[3]);
-  c.innerHTML=`<div class="poster"></div><span class="stamp"></span><h4>${f[0]}</h4><small>${f[1]}</small>`;deck.prepend(c);bind(c);return c}
-function bind(c){let sx,sy,dx=0,dy=0,on=false;const st=c.querySelector('.stamp');
-  const dir=()=>Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up');
-  c.addEventListener('pointerdown',e=>{if(c!==deck.lastElementChild)return;on=true;sx=e.clientX;sy=e.clientY;c.classList.add('drag');c.setPointerCapture(e.pointerId)});
-  c.addEventListener('pointermove',e=>{if(!on)return;dx=e.clientX-sx;dy=e.clientY-sy;c.style.transform=`translate(${dx}px,${dy}px) rotate(${dx/14}deg)`;
-    const d=Math.hypot(dx,dy);if(d>20){const a=ACT[dir()];st.textContent=a[0];st.style.color=a[1];st.style.borderColor=a[1];st.style.opacity=Math.min(1,d/110)}else st.style.opacity=0});
-  const end=()=>{if(!on)return;on=false;c.classList.remove('drag');
-    if(Math.hypot(dx,dy)>110){const d=dir(),k=1.8;c.style.transform=`translate(${dx*k+(d==='left'?-300:d==='right'?300:0)}px,${dy*k+(d==='up'?-300:d==='down'?300:0)}px) rotate(${dx/8}deg)`;c.style.opacity=0;setTimeout(()=>{c.remove();makeCard()},350)}
-    else{c.style.transform='';st.style.opacity=0}dx=dy=0};
-  c.addEventListener('pointerup',end);c.addEventListener('pointercancel',end)}
+const deck=document.getElementById('deck'),commands=document.getElementById('sm-commands'),out=document.getElementById('sm-action-note');
+let fi=0,busy=false;
+function makeCard(){
+ const f=FILMS[fi++%FILMS.length],c=document.createElement('div');c.className='card';c.dataset.title=f[0];c.style.setProperty('--c1',f[2]);c.style.setProperty('--c2',f[3]);
+ c.innerHTML=`<div class="poster"></div><span class="stamp"></span><h4>${f[0]}</h4><small>${f[1]}</small>`;deck.prepend(c);bind(c);
+}
+function choose(direction){
+ if(busy||!ACT[direction])return;
+ const c=deck.lastElementChild;if(!c)return;
+ busy=true;c.classList.remove('drag');c.style.opacity='0';
+ const [x,y]={left:[-320,0],right:[320,0],up:[0,-320],down:[0,320]}[direction];c.style.transform=`translate(${x}px,${y}px) rotate(${x/28}deg)`;
+ const title=c.dataset.title;
+ setTimeout(()=>{c.remove();makeCard();busy=false;out.textContent=`«${title}» → ${ACT[direction][0]}. Дальше: ${deck.lastElementChild.dataset.title}.`},matchMedia('(prefers-reduced-motion: reduce)').matches?0:260);
+}
+function bind(c){
+ let sx=0,sy=0,dx=0,dy=0,pointer=null;
+ const stamp=c.querySelector('.stamp');
+ const dir=()=>Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up');
+ c.addEventListener('pointerdown',e=>{if(c!==deck.lastElementChild||busy||!e.isPrimary||e.button!==0)return;pointer=e.pointerId;sx=e.clientX;sy=e.clientY;dx=dy=0;c.classList.add('drag');c.setPointerCapture(pointer)});
+ c.addEventListener('pointermove',e=>{if(e.pointerId!==pointer)return;dx=e.clientX-sx;dy=e.clientY-sy;c.style.transform=`translate(${dx}px,${dy}px) rotate(${dx/14}deg)`;
+  const d=Math.hypot(dx,dy);if(d>18){const [label,color]=ACT[dir()];stamp.textContent=label;stamp.style.color=stamp.style.borderColor=color;stamp.style.opacity=Math.min(1,d/80)}else stamp.style.opacity=0
+ });
+ function end(e,commit){if(e.pointerId!==pointer)return;pointer=null;c.classList.remove('drag');if(commit&&Math.hypot(dx,dy)>75){choose(dir());return}c.style.transform='';stamp.style.opacity=0}
+ c.addEventListener('pointerup',e=>end(e,true));c.addEventListener('pointercancel',e=>end(e,false));
+}
 for(let i=0;i<3;i++)makeCard();
-
+commands.hidden=false;
+commands.addEventListener('click',e=>{const b=e.target.closest('button[data-action]');if(b)choose(b.dataset.action)});
+document.getElementById('sm-interactive').addEventListener('keydown',e=>{const direction={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down'}[e.key];if(direction){e.preventDefault();choose(direction)}});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.1});document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 </script>
 </body>

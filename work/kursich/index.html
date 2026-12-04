@@ -3,168 +3,188 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>КУРСИЧ · кейс · tengizka</title>
-<meta name="description" content="Мини-приложение с короткими уроками и маскотом Курсичем: 30 эмоций, 12 образов, 26 курсов.">
+<title>Курсич · кейс · tengizka</title>
+<meta name="description" content="Мини-приложение с короткими уроками в Telegram. Как я собрал Курсича: один SVG-персонаж, 30 эмоций и 12 образов.">
 <meta property="og:image" content="https://tengizka.fun/work/kursich/img/splash.webp">
-<meta name="theme-color" content="#58CC02">
+<meta name="theme-color" content="#EFF6E7">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/fonts.css">
-<link rel="stylesheet" href="/assets/case.css">
+<link rel="stylesheet" href="/assets/case.css?v=portfolio-20261204">
 <style>
-:root{--bg:#F4F7F0;--ink:#263238;--muted:#6E8290;--line:#E2E8DC;--accent:#58CC02;--radius:22px;--display:Nunito,sans-serif;--body:Nunito,sans-serif;--frame:#fff}
-body{font-weight:600}
-.kicker{font-weight:900;letter-spacing:.12em}
-.h2{font-weight:900;letter-spacing:-.02em}
-.btn3d{display:inline-flex;align-items:center;gap:10px;padding:16px 26px;border-radius:16px;font:900 16px/1 Nunito;text-transform:uppercase;letter-spacing:.04em;background:var(--accent);color:#fff;box-shadow:0 5px 0 #46A302;transition:transform .1s,box-shadow .1s}
-.btn3d:active{transform:translateY(5px);box-shadow:0 0 0 #46A302}
-.btn3d.white{background:#fff;color:var(--accent);box-shadow:0 5px 0 #E2E8DC;border:2px solid #E2E8DC}
-
-.hero{background:linear-gradient(160deg,#58CC02,#8EE000);color:#fff;overflow:hidden;position:relative}
-.hero .wrap{min-height:calc(100vh - 44px);display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:30px;padding-top:60px;padding-bottom:60px}
-.hero h1{font:900 clamp(80px,13vw,190px)/.85 Nunito;letter-spacing:-.04em;text-transform:lowercase;text-shadow:0 10px 0 #46A302}
-.hero p{font-size:clamp(18px,1.8vw,23px);line-height:1.45;max-width:520px;margin:26px 0 30px;font-weight:700}
-.hero .stage{position:relative;aspect-ratio:1;display:flex;align-items:center;justify-content:center}
-.hero .stage::before{content:"";position:absolute;inset:6%;border-radius:50%;background:rgba(255,255,255,.18)}
-.hero .stage img{position:relative;width:86%;cursor:pointer;animation:bob 2.6s ease-in-out infinite;filter:drop-shadow(0 18px 0 rgba(0,0,0,.08))}
-.hero .bubble{position:absolute;top:6%;left:0;background:#fff;color:var(--ink);padding:14px 18px;border-radius:18px;font:800 17px/1.3 Nunito;box-shadow:0 4px 0 rgba(0,0,0,.12);max-width:240px}
-.hero .bubble::after{content:"";position:absolute;right:30px;bottom:-12px;border:12px solid transparent;border-top-color:#fff;border-bottom:0}
-.hero .hint{position:absolute;bottom:4%;right:4%;font:800 13px/1 Nunito;opacity:.85}
-@keyframes bob{50%{transform:translateY(-12px)}}
-@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr);min-height:0}.hero .stage{max-width:380px;width:100%;margin:0 auto}}
-
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.stat{background:#fff;border:2px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 4px 0 var(--line)}
-.stat b{display:block;font:900 clamp(40px,4.6vw,64px)/1 Nunito}
-.stat span{color:var(--muted);font-weight:700}
-.stat:nth-child(1) b{color:#58CC02}.stat:nth-child(2) b{color:#1CB0F6}.stat:nth-child(3) b{color:#CE82FF}.stat:nth-child(4) b{color:#FF9600}
-@media(max-width:820px){.stats{grid-template-columns:1fr 1fr}}
-
-.emo{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:10px}
-.emo button{overflow-wrap:anywhere;border:2px solid var(--line);background:#fff;border-radius:18px;padding:6px 4px 8px;box-shadow:0 4px 0 var(--line);cursor:pointer;transition:transform .15s;font:800 11px/1.2 Nunito;color:var(--muted)}
-.emo button:hover{transform:translateY(-4px) rotate(-3deg);border-color:#58CC02;color:#58CC02}
-.emo img{width:100%;aspect-ratio:1}
-@media(max-width:980px){.emo{grid-template-columns:repeat(6,minmax(0,1fr))}}
-@media(max-width:520px){.emo{grid-template-columns:repeat(4,minmax(0,1fr))}}
-
-.outfits{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
-.outfits figure{border-radius:24px;padding:12px 10px 14px;text-align:center;color:#fff;font:900 14px/1.2 Nunito;box-shadow:0 5px 0 rgba(0,0,0,.14)}
-.outfits img{width:100%;aspect-ratio:1;margin-bottom:6px;transition:transform .3s}
-.outfits figure:hover img{transform:scale(1.08) rotate(4deg)}
-@media(max-width:980px){.outfits{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(max-width:520px){.outfits{grid-template-columns:repeat(3,minmax(0,1fr))}}
-
-.cats{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
-.cats span{padding:12px 18px;border-radius:999px;color:#fff;font:900 15px/1 Nunito;box-shadow:0 4px 0 rgba(0,0,0,.15)}
-.phones .phone{border:2px solid var(--line);box-shadow:0 6px 0 var(--line)}
-.swatches .sw{color:#fff;box-shadow:0 5px 0 rgba(0,0,0,.14)}
-.swatches .sw b{font-family:Nunito;font-weight:900}
-.hero-emo{display:grid;place-items:center;width:100%;border:0;background:none;cursor:pointer}.emo button[aria-pressed="true"]{outline:3px solid var(--accent);outline-offset:1px}.emo .line{display:block;font:700 13px/1.3 var(--body);margin-top:4px}
+:root{--bg:#eff6e7;--ink:#172414;--muted:#41543f;--line:#c9dcc2;--accent:#27790c;--on-accent:#fff;--card:#fbfff9;--radius:22px;--display:Nunito,system-ui,sans-serif;--body:Nunito,system-ui,sans-serif;--frame:#fff;--lime:#65d923}
+.kursich{overflow:clip}.kr-hero{position:relative;background:radial-gradient(ellipse at 87% 68%,#ccf1a9 0,transparent 58%),#eff6e7;border-bottom:1px solid var(--line);isolation:isolate}
+.kr-hero::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background-image:radial-gradient(circle,#4c803330 1px,transparent 1px);background-size:22px 22px;mask-image:linear-gradient(90deg,transparent 24%,#000)}
+.kr-hero>.wrap{display:grid;grid-template-columns:1fr .94fr;gap:clamp(20px,4.7vw,72px);align-items:center;padding-block:clamp(32px,5vw,75px)}
+.kr-tag{display:block;color:#26651d;letter-spacing:.13em;text-transform:uppercase;font:900 12px/1.35 Nunito,system-ui,sans-serif}
+.kr-hero h1{font:1000 clamp(80px,11vw,168px)/.8 Nunito,system-ui,sans-serif;letter-spacing:-.065em;margin:12px 0 16px}
+.kr-intro{font:850 clamp(22px,3vw,34px)/1.07 Nunito,system-ui,sans-serif;max-width:23ch;letter-spacing:-.018em}
+.kr-text{color:#3e503b;font-size:clamp(16px,1.8vw,20px);line-height:1.55;max-width:48ch}
+.kr-hero .kr-text{margin-top:11px}
+.kr-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px 15px;margin-top:22px}
+.kr-cta,.kr-secondary{display:inline-flex;min-height:48px;align-items:center;justify-content:center;gap:12px;padding:10px 16px;border-radius:12px;font:900 15px/1.2 var(--body);cursor:pointer}
+.kr-cta{color:#162910;background:#7de149;border:1px solid #377f1b;box-shadow:0 4px 0 #377f1b}
+.kr-cta:hover{background:#a1ed76}.kr-cta:active{transform:translateY(3px);box-shadow:0 1px 0 #377f1b}
+.kr-secondary{color:#205b16;background:var(--card);border:1px solid #9bbd90}
+.kr-secondary:hover{background:#dff3d6}
+.kr-stage{isolation:isolate;position:relative;display:grid;justify-items:center;min-width:0;background:#6cdd27;background:linear-gradient(150deg,#98ed5f,#59c71b);border-radius:clamp(18px,3.8vw,40px);padding:16px;box-shadow:0 7px 0 #51a52a,0 30px 60px -38px #12310c}
+.kr-stage::before{content:"";position:absolute;inset:9% 8%;z-index:-1;border:1px solid #31731a65;border-radius:50%;background:#ffffff22}
+.kr-stage .kr-meta{justify-self:stretch;display:flex;justify-content:space-between;gap:6px;color:#234c17;font:900 11px/1.3 Nunito;letter-spacing:.09em;text-transform:uppercase}
+.kr-stage .hero-emo{display:grid;place-items:center;appearance:none;background:transparent;border:0;cursor:pointer;width:min(78%,340px);aspect-ratio:1;min-width:112px}
+.kr-stage .hero-emo img{width:100%;height:auto;filter:drop-shadow(0 11px 0 #28650b30)}
+.kr-stage .bubble{min-height:36px;padding:7px 12px;max-width:100%;text-align:center;background:#f8fff3;border:1px solid #58a43a;border-radius:11px;color:#193215;font-weight:850;font-size:15px;z-index:1}
+.kr-stage .hint{color:#1c4514;font-size:12px;font-weight:850;display:block;margin-top:7px}
+.kr-facts{padding-top:18px;padding-bottom:0}
+.kr-section{padding-block:clamp(39px,6.1vw,90px)}
+.kr-section h2{font:950 clamp(37px,5.7vw,78px)/.95 var(--display);letter-spacing:-.04em;margin:8px 0 14px;max-width:19ch}
+.kr-section h2 strong{color:var(--accent)}
+.kr-product{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-top:24px}
+.kr-product figure{background:var(--card);display:grid;justify-items:center;gap:12px;border:1px solid var(--line);border-radius:16px;padding:clamp(9px,1.8vw,20px);min-width:0}
+.kr-product img{width:min(192px,100%);height:auto;aspect-ratio:780/1688;border:1px solid #b6d2ad;border-radius:12px;object-fit:cover}
+.kr-product figcaption{width:100%;color:#41543f;font-size:14px;line-height:1.3}
+.kr-product figcaption strong{display:block;font:950 clamp(17px,2.4vw,27px)/1.08 var(--display);margin-bottom:4px;color:var(--ink)}
+.kr-detail{margin-top:14px;border:1px solid var(--line);border-radius:13px;background:#f8fcf5}
+.kr-detail summary{font-weight:850;min-height:47px;display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;padding:8px 12px;list-style:none;color:#214d19}
+.kr-detail summary::after{content:"+";font:850 23px/1 var(--body)}
+.kr-detail[open] summary::after{content:"−"}
+.kr-detail[open] .kr-product{margin:0;padding:0 9px 10px}
+.kr-lab{border-block:1px solid var(--line);background:#e5f2de}
+.kr-lab .wrap{padding-block:clamp(32px,5vw,68px)}
+.kr-lab .split{align-items:end}
+.kr-gallery{display:grid;gap:12px;margin-top:20px;align-items:start}
+.kr-reaction{min-height:108px;display:grid;grid-template-columns:80px minmax(0,1fr);align-items:center;padding:9px 12px;gap:10px;border:1px solid #a9cc99;background:#f8fff3;border-radius:17px}
+.kr-reaction img{width:100%;height:auto;aspect-ratio:1}.kr-reaction strong{font:900 clamp(18px,3vw,28px)/1.16 var(--body);letter-spacing:-.018em;display:block;color:#204818;margin-top:6px}
+.emo{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.emo button{appearance:none;display:grid;justify-items:center;align-content:space-between;gap:3px;min-width:0;min-height:60px;background:#f8fff4;color:#24431b;border:1px solid #a7c49b;cursor:pointer;font:850 13px/1.1 var(--body);padding:6px 4px 8px;border-radius:12px;text-align:center;overflow-wrap:anywhere}
+.emo button:hover{border-color:var(--accent);background:#e7fadf}.emo button[aria-pressed=true]{background:#d8f6c7;border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.emo img{width:min(100%,72px);aspect-ratio:1}
+.kr-detail .emo{padding:0 9px 9px}
+.outfits{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px;margin-top:20px}
+.outfits figure{min-width:0;display:grid;align-content:space-between;text-align:center;padding:8px;background:color-mix(in srgb,var(--costume),white 85%);border:1px solid color-mix(in srgb,var(--costume),white 54%);border-radius:13px}
+.outfits img{width:100%;aspect-ratio:1}.outfits figcaption{font-size:13px;overflow-wrap:anywhere;line-height:1.1;font-weight:850}
+.kr-result{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding:clamp(19px,4vw,44px);border:1px solid #aecda4;background:#e2f5d6;border-radius:24px}
+.kr-result h2{font-size:clamp(28px,4.2vw,53px);margin:7px 0 8px}.kr-result .kr-text{max-width:57ch}
+.kr-result .kr-cta{flex:none}
+.kursich :focus-visible{outline:2px solid #214815;outline-offset:3px}
+@media(max-width:770px){.kr-hero>.wrap{grid-template-columns:1fr;gap:24px}.kr-hero h1{font-size:clamp(65px,18vw,124px);margin:9px 0 12px}.kr-stage{padding:12px 10px}.kr-stage .hero-emo{width:min(67%,254px);max-height:254px}.kr-section h2{font-size:clamp(35px,8.5vw,55px)}.kr-product{gap:7px}.kr-product figure{padding:6px;gap:7px}.outfits{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:490px){.emo{grid-template-columns:repeat(3,minmax(0,1fr))}.kr-text{font-size:16px}.kr-product figcaption{font-size:12px}.outfits{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:350px){.kr-actions{gap:10px}.kr-secondary{padding-inline:9px}.kr-intro{font-size:24px}.kr-stage .hero-emo{width:58%}}
 </style>
-<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 </head>
 <body>
-<div class="pf"><a class="home" href="/"><i></i>tengizka</a><span class="crumb">Кейс 02 / 06 · КУРСИЧ</span><a href="/work/maplink/">Следующий →</a></div>
-
-<header class="hero">
-  <div class="wrap">
-    <div>
-      <h1>курсич</h1>
-      <p>Мини-приложение в Telegram: короткие уроки по пять минут, карта-путь, серии дней и кудрявый парень в очках, который проходит всё это вместе с тобой.</p>
-      <a class="btn3d white" href="https://t.me/kursich67bot?startapp" target="_blank" rel="noopener">Открыть в Telegram <svg viewBox="0 0 24 24" width=".8em" height=".8em" style="display:inline-block;vertical-align:-.04em" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="square"/></svg></a>
-    </div>
-    <div class="stage">
-      <div class="bubble" id="say">Привет! Нажми на меня</div>
-      <button type="button" class="hero-emo" aria-label="Показать следующую эмоцию Курсича"><img id="hero-m" src="mascot/m-happy.svg" alt="Курсич"></button>
-      <span class="hint">клик = новая эмоция</span>
-    </div>
+<nav class="pf" aria-label="Портфолио"><a class="home" href="/"><i aria-hidden="true"></i>tengizka</a><span class="crumb">Кейс 02 / 06 · Курсич</span><a href="/work/maplink/">Следующий →</a></nav>
+<main class="kursich">
+<header class="kr-hero">
+ <div class="wrap">
+  <div>
+   <span class="kr-tag">Персонаж и интерфейс · 2026</span>
+   <h1>курсич</h1>
+   <p class="kr-intro">Пять минут учёбы. И кто-то рядом.</p>
+   <p class="kr-text">Собрал мини-приложение с короткими уроками в Telegram. Вместо сухого «верно / неверно» на твой ответ реагирует кудрявый парень в очках.</p>
+   <div class="kr-actions"><a class="kr-cta" href="https://t.me/kursich67bot?startapp" target="_blank" rel="noopener">Открыть в Telegram <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a class="kr-secondary" href="#emotions">Проверить эмоции ↓</a></div>
   </div>
+  <div class="kr-stage">
+   <div class="kr-meta"><span>SVG / КУРСИЧ</span><span id="kr-hero-name">Радость</span></div>
+   <button type="button" class="hero-emo" aria-label="Показать следующую эмоцию Курсича"><img id="hero-m" src="mascot/m-happy.svg" width="300" height="300" alt="Курсич радуется" fetchpriority="high"></button>
+   <p class="bubble" id="say" role="status">Привет! Нажми на меня.</p>
+   <span class="hint">Нажми на Курсича, чтобы сменить эмоцию</span>
+  </div>
+ </div>
 </header>
-
-<section class="wrap">
-  <div class="facts reveal">
-    <div><small>Роль</small><b>Персонаж, интерфейс, сборка</b></div>
-    <div><small>Год</small><b>2026</b></div>
-    <div><small>Платформа</small><b>Telegram Mini App</b></div>
-    <div><small>Маскот</small><b>Чистый SVG, собирается кодом</b></div>
-  </div>
-  <div class="stats reveal" style="margin-top:28px">
-    <div class="stat"><b>30</b><span>эмоций</span></div>
-    <div class="stat"><b>12</b><span>образов</span></div>
-    <div class="stat"><b>26</b><span>курсов</span></div>
-    <div class="stat"><b>144</b><span>урока</span></div>
-  </div>
+<section class="wrap kr-facts" aria-label="О проекте">
+ <div class="facts">
+  <div><small>Моя роль</small><b>Персонаж, интерфейс, сборка</b></div>
+  <div><small>Формат</small><b>Telegram Mini App</b></div>
+  <div><small>Персонаж</small><b>30 эмоций · 12 образов</b></div>
+  <div><small>В приложении</small><b>26 курсов · 144 урока</b></div>
+ </div>
 </section>
-
-<section class="wrap">
+<nav class="case-index wrap" aria-label="В этом кейсе"><a href="#product">Экраны</a><a href="#emotions">Эмоции</a><a href="#outfits-section">Образы</a></nav>
+<section class="wrap kr-section" id="product">
+ <span class="kr-tag">01 / Как это работает</span>
+ <h2>Один урок, потом <strong>ещё один</strong></h2>
+ <p class="kr-text">Хотел, чтобы не надо было разбираться, с чего начать. Выбираешь тему, видишь ближайший шаг и возвращаешься ровно туда, где остановился.</p>
+ <div class="kr-product">
+  <figure><img src="img/catalog.webp" width="780" height="1688" alt="Каталог курсов: финансы, карьера, технологии и другие темы" loading="lazy"><figcaption><strong>01. Выбери тему</strong>Финансы, технологии, языки и не только.</figcaption></figure>
+  <figure><img src="img/path.webp" width="780" height="1688" alt="Карта последовательных уроков курса" loading="lazy"><figcaption><strong>02. Пройди урок</strong>На карте сразу видно, куда дальше.</figcaption></figure>
+  <figure><img src="img/profile.webp" width="780" height="1688" alt="Профиль с достижениями и коллекцией Курсичей" loading="lazy"><figcaption><strong>03. Забери образ</strong>Награды остаются в коллекции.</figcaption></figure>
+ </div>
+ <details class="kr-detail"><summary>Заставка и знакомство с Курсичем</summary><div class="kr-product">
+  <figure><img src="img/splash.webp" width="780" height="1688" alt="Зелёный экран запуска Курсича" loading="lazy"><figcaption><strong>Заставка</strong></figcaption></figure>
+  <figure><img src="img/k-1.webp" width="780" height="1688" alt="Курсич спрашивает имя" loading="lazy"><figcaption><strong>Имя</strong></figcaption></figure>
+  <figure><img src="img/k-2.webp" width="780" height="1688" alt="Приветствие персонажа" loading="lazy"><figcaption><strong>Привет</strong></figcaption></figure>
+  <figure><img src="img/k-3.webp" width="780" height="1688" alt="Курсич объясняет, как устроен урок" loading="lazy"><figcaption><strong>Как учимся</strong></figcaption></figure>
+  <figure><img src="img/k-4.webp" width="780" height="1688" alt="Курсич поддерживает, если ошибся" loading="lazy"><figcaption><strong>Можно ошибаться</strong></figcaption></figure>
+  <figure><img src="img/topic.webp" width="780" height="1688" alt="Тема курса с разделами" loading="lazy"><figcaption><strong>Разделы</strong></figcaption></figure>
+ </div></details>
+</section>
+<section class="kr-section kr-lab" id="emotions">
+ <div class="wrap">
   <div class="split">
-    <div class="reveal"><span class="kicker">Идея</span><h2 class="h2">Учиться легче, когда рядом <span style="color:var(--accent)">кто-то есть</span></h2></div>
-    <div class="reveal lead">
-      <p>Курсич реагирует на каждый шаг: радуется верному ответу, чешет затылок над сложным вопросом, грустит, когда серия прерывается, и празднует конец раздела.</p>
-      <p>Персонаж нарисован в SVG и собирается из частей. Эмоция — это набор глаз, бровей и рта, образ — это одежда и аксессуары поверх. Поэтому любую эмоцию можно надеть на любой образ.</p>
-    </div>
+   <div><span class="kr-tag">02 / Лаборатория персонажа</span><h2>Один Курсич, <strong>30 эмоций</strong></h2></div>
+   <p class="kr-text">Не рисовал 30 лиц с нуля. Разделил глаза, брови и рот на части SVG. Курсич может радоваться, задумываться и ошибаться, оставаясь узнаваемым.</p>
   </div>
-</section>
-
-<section class="wrap">
-  <span class="kicker reveal">Система эмоций</span>
-  <h2 class="h2 reveal" style="margin-bottom:36px">30 состояний одного лица</h2>
-  <div class="emo reveal" id="emo"></div>
-</section>
-
-<section class="wrap">
-  <span class="kicker reveal">Гардероб</span>
-  <h2 class="h2 reveal" style="margin-bottom:12px">12 образов под темы курсов</h2>
-  <p class="lead reveal" style="margin-bottom:36px">Образ открывается, когда проходишь курс. Прошёл «Инвестиции» — получил костюм финансиста.</p>
-  <div class="outfits reveal" id="outfits"></div>
-</section>
-
-<section>
-  <div class="wrap"><span class="kicker reveal">Интерфейс</span><h2 class="h2 reveal">Как Duolingo, только про жизнь</h2>
-  <p class="lead reveal" style="margin:16px 0 0">Онбординг, каталог по темам, карта-путь с уроками, профиль с наградами. Крупные кнопки с объёмом, которые хочется нажимать.</p>
-  <div class="cats reveal"><span style="background:#58CC02">Финансы</span><span style="background:#1CB0F6">Технологии</span><span style="background:#FF9600">Карьера</span><span style="background:#38BDF8">Языки</span><span style="background:#CE82FF">Творчество</span></div></div>
-  <div class="phones reveal" style="margin-top:40px">
-    <figure class="phone"><img src="img/splash.webp" alt="" loading="lazy"><figcaption>Заставка</figcaption></figure>
-    <figure class="phone"><img src="img/k-1.webp" alt="" loading="lazy"><figcaption>Знакомство</figcaption></figure>
-    <figure class="phone"><img src="img/k-2.webp" alt="" loading="lazy"><figcaption>Цель</figcaption></figure>
-    <figure class="phone"><img src="img/k-3.webp" alt="" loading="lazy"><figcaption>Темп</figcaption></figure>
-    <figure class="phone"><img src="img/k-4.webp" alt="" loading="lazy"><figcaption>Готово</figcaption></figure>
-    <figure class="phone"><img src="img/catalog.webp" alt="" loading="lazy"><figcaption>Каталог</figcaption></figure>
-    <figure class="phone"><img src="img/topic.webp" alt="" loading="lazy"><figcaption>Тема</figcaption></figure>
-    <figure class="phone"><img src="img/path.webp" alt="" loading="lazy"><figcaption>Карта-путь</figcaption></figure>
-    <figure class="phone"><img src="img/profile.webp" alt="" loading="lazy"><figcaption>Профиль</figcaption></figure>
+  <div class="kr-gallery">
+   <div class="kr-reaction"><img id="kr-face" src="mascot/m-happy.svg" width="80" height="80" alt="" loading="lazy"><div id="kr-live" role="status"><span class="kr-tag" id="kr-reaction-name">Радость</span><strong id="kr-reaction-line">Верно! Так держать.</strong></div></div>
+   <div class="emo" id="emo" role="group" aria-label="Шесть основных эмоций"></div>
+   <details class="kr-detail" id="kr-more"><summary>Показать ещё 24 эмоции</summary><div id="kr-all" class="emo" role="group" aria-label="Дополнительные эмоции"></div></details>
+   <noscript><p class="kr-text">Чтобы менять эмоции персонажа, включи JavaScript. Экраны и описание доступны и без него.</p></noscript>
   </div>
+ </div>
 </section>
-
-<section class="wrap">
-  <span class="kicker reveal">Цвет</span>
-  <h2 class="h2 reveal" style="margin-bottom:36px">У каждого курса свой цвет</h2>
-  <div class="swatches reveal">
-    <div class="sw" style="background:#58CC02"><b>#58CC02</b>Основной</div>
-    <div class="sw" style="background:#1CB0F6"><b>#1CB0F6</b>Синий</div>
-    <div class="sw" style="background:#CE82FF"><b>#CE82FF</b>Фиолетовый</div>
-    <div class="sw" style="background:#FF9600"><b>#FF9600</b>Огонь серии</div>
-    <div class="sw" style="background:#FF4B4B"><b>#FF4B4B</b>Сердечки</div>
-    <div class="sw" style="background:#FFC800;color:#263238"><b>#FFC800</b>Награды</div>
-  </div>
+<section class="wrap kr-section" id="outfits-section">
+ <span class="kr-tag">03 / Вторая половина персонажа</span>
+ <h2>Глаза те же, <strong>костюм другой</strong></h2>
+ <p class="kr-text">Одни и те же эмоции подходят к разным образам, потому что одежда и аксессуары рисуются отдельно. Прошёл курс по инвестициям? Курсич примеряет костюм финансиста.</p>
+ <div class="outfits" id="outfits"></div>
 </section>
-
+<section class="wrap kr-section" aria-label="Итог">
+ <div class="kr-result"><div><span class="kr-tag">Результат</span><h2>Маскот не просто для красоты.</h2><p class="kr-text">Один герой встречает, подсказывает и отмечает прогресс. Хочется пройти следующий шаг не ради ещё одной галочки.</p></div><a class="kr-cta" href="https://t.me/kursich67bot?startapp" target="_blank" rel="noopener">Посмотреть в Telegram <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+</section>
+</main>
 <a class="next wrap" href="/work/maplink/"><small>Следующий кейс</small><strong>MapLink <i>→</i></strong></a>
 <footer><div class="wrap"><span>© 2026 tengizka</span><a href="/#work">← Все работы</a><a href="https://t.me/teng1zka">Написать Тенгизу ↗</a></div></footer>
 <script>
-const EMO={idle:'спокоен',happy:'радость',think:'думает',celebrate:'праздник',sad:'грусть',oops:'упс',surprised:'удивлён',proud:'гордость',sleepy:'сонный',wink:'подмигивает',love:'влюблён',star:'звезда',laugh:'смех',cool:'крутой',dizzy:'голова кругом',worried:'волнуется',angry:'злится',shy:'смущён',money:'деньги',excited:'в восторге',cry:'плачет',determined:'решителен',confused:'не понял',amazed:'поражён',bored:'скучает',kiss:'поцелуй',party:'вечеринка',dreamy:'мечтает',genius:'гений',silly:'дурачится'};
-const OUT=[['financier','Финансист','#58CC02'],['detective','Детектив','#1CB0F6'],['builder','Строитель','#FF9600'],['cosmonaut','Космонавт','#3E5CE9'],['artist','Художник','#FF86D0'],['coder','Программист','#263238'],['seller','Продавец','#FF4B4B'],['traveler','Путешественник','#1CB0F6'],['blogger','Блогер','#CE82FF'],['hacker','Хакер','#2B3A2B'],['graduate','Выпускник','#58CC02'],['none','Без образа','#8A9BA5']];
-const LINES={happy:'Верно! Так держать',think:'Хм, дай подумать…',celebrate:'Раздел пройден!',sad:'Серия прервалась…',oops:'Упс, почти!',proud:'Я тобой горжусь',sleepy:'Пять минут, и спать',genius:'Это было гениально',money:'Подушка безопасности!',party:'Новая награда!',love:'Обожаю этот урок',cool:'Легко',confused:'Не понял вопрос',determined:'Ещё один урок!'};
-const keys=Object.keys(EMO),hero=document.getElementById('hero-m'),say=document.getElementById('say');
-function setEmo(k){hero.src='mascot/m-'+k+'.svg';say.textContent=LINES[k]||EMO[k][0].toUpperCase()+EMO[k].slice(1);if(!matchMedia('(prefers-reduced-motion:reduce)').matches)hero.animate([{transform:'scale(.9)'},{transform:'scale(1.04)'},{transform:'scale(1)'}],{duration:350})}
-let i=keys.indexOf('happy');document.querySelector('.hero-emo').addEventListener('click',()=>{i=(i+1)%keys.length;setEmo(keys[i])});
-const emo=document.getElementById('emo');
-keys.forEach(k=>{const b=document.createElement('button');b.innerHTML=`<img src="mascot/m-${k}.svg" alt="" loading="lazy">${EMO[k]}`;b.setAttribute('aria-pressed','false');b.onclick=()=>{setEmo(k);emo.querySelectorAll('[aria-pressed="true"]').forEach(old=>{old.setAttribute('aria-pressed','false');old.querySelector('.line')?.remove()});b.setAttribute('aria-pressed','true');const reply=document.createElement('span');reply.className='line';reply.textContent=say.textContent;b.append(reply)};emo.appendChild(b)});
-const of=document.getElementById('outfits');
-OUT.forEach(([k,n,c])=>{const f=document.createElement('figure');f.style.background=c;f.innerHTML=`<img src="mascot/o-${k}.svg" alt="" loading="lazy">${n}`;of.appendChild(f)});
-
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.1});document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+(()=>{
+ const EMO={idle:'спокоен',happy:'радость',think:'думает',celebrate:'праздник',sad:'грусть',oops:'упс',surprised:'удивлён',proud:'гордость',sleepy:'сонный',wink:'подмигивает',love:'влюблён',star:'звезда',laugh:'смех',cool:'крутой',dizzy:'голова кругом',worried:'волнуется',angry:'злится',shy:'смущён',money:'деньги',excited:'в восторге',cry:'плачет',determined:'решителен',confused:'не понял',amazed:'поражён',bored:'скучает',kiss:'поцелуй',party:'вечеринка',dreamy:'мечтает',genius:'гений',silly:'дурачится'};
+ const OUT=[['financier','Финансист','#58CC02'],['detective','Детектив','#1CB0F6'],['builder','Строитель','#FF9600'],['cosmonaut','Космонавт','#3E5CE9'],['artist','Художник','#FF86D0'],['coder','Программист','#263238'],['seller','Продавец','#FF4B4B'],['traveler','Путешественник','#1CB0F6'],['blogger','Блогер','#CE82FF'],['hacker','Хакер','#2B3A2B'],['graduate','Выпускник','#58CC02'],['none','Без образа','#8A9BA5']];
+ const LINES={happy:'Верно! Так держать.',think:'Хм, дай подумать…',celebrate:'Раздел пройден!',sad:'Серия прервалась…',oops:'Упс, почти!',proud:'Я тобой горжусь.',sleepy:'Пять минут, и спать.',genius:'Это было гениально.',money:'Подушка безопасности!',party:'Новая награда!',love:'Обожаю этот урок.',cool:'Легко!',confused:'Не понял вопрос.',determined:'Ещё один урок!'};
+ const featured=['happy','think','oops','celebrate','proud','sad'],extra=Object.keys(EMO).filter(k=>!featured.includes(k));
+ const keys=[...featured,...extra],$=id=>document.getElementById(id);
+ const hero=$('hero-m'),face=$('kr-face');
+ const label=k=>EMO[k][0].toUpperCase()+EMO[k].slice(1);
+ const src=k=>'mascot/m-'+k+'.svg';
+ let current='happy',moreLoaded=false;
+ function select(k,where='gallery'){
+  current=k;
+  $('say').setAttribute('aria-live',where==='hero'?'polite':'off');
+  $('kr-live').setAttribute('aria-live',where==='gallery'?'polite':'off');
+  const name=label(k),line=LINES[k]||name;
+  hero.src=face.src=src(k);hero.alt='Курсич: '+name.toLowerCase();
+  $('kr-hero-name').textContent=$('kr-reaction-name').textContent=name;
+  $('say').textContent=$('kr-reaction-line').textContent=line;
+  document.querySelectorAll('[data-emo]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.emo===k)));
+ }
+ function tiles(container,items){
+  for(const k of items){
+   const b=document.createElement('button');b.type='button';b.dataset.emo=k;b.setAttribute('aria-pressed',String(current===k));
+   const img=new Image(72,72);img.src=src(k);img.alt='';img.loading='lazy';b.append(img,label(k));b.onclick=()=>select(k);
+   container.append(b);
+  }
+ }
+ tiles($('emo'),featured);
+ $('kr-more').addEventListener('toggle',()=>{
+  if(!$('kr-more').open||moreLoaded)return;
+  moreLoaded=true;tiles($('kr-all'),extra);
+ });
+ document.querySelector('.hero-emo').onclick=()=>select(keys[(keys.indexOf(current)+1)%keys.length],'hero');
+ for(const [key,name,color] of OUT){
+  const fig=document.createElement('figure');fig.style.setProperty('--costume',color);
+  const img=new Image(90,90);img.src='mascot/o-'+key+'.svg';img.alt='';img.loading='lazy';
+  const cap=document.createElement('figcaption');cap.textContent=name;fig.append(img,cap);$('outfits').append(fig);
+ }
+})();
 </script>
 </body>
 </html>

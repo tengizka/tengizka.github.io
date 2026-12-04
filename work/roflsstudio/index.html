@@ -10,7 +10,7 @@
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/fonts.css">
-<link rel="stylesheet" href="/assets/case.css">
+<link rel="stylesheet" href="/assets/case.css?v=portfolio-20261204">
 <style>
 :root{--or:#FF9500;--blk:#1E1E1E;--bg:#FF9500;--ink:#FFFFFF;--muted:rgba(255,255,255,.82);--line:rgba(255,255,255,.35);--accent:#1E1E1E;--radius:24px;--display:Montserrat,system-ui,sans-serif;--body:Montserrat,system-ui,sans-serif}
 .h2{font-weight:900;letter-spacing:-.005em;font-variant-ligatures:none}
@@ -70,32 +70,90 @@
 
 @media(prefers-reduced-motion:reduce){.hero .spin,.poster .cr{animation:none}}
 @media(max-width:360px){.h2{font-size:26px}}
+/* Keep the orange of the studio, switch to paper when it's time to read. */
+:root{--ink:#221c18;--muted:#422d1e;--line:#63350555}
+.rf-hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,5vw,70px);align-items:center;padding-block:clamp(37px,7vw,100px)}
+.rf-hero .kicker{font:800 11px/1.3 Montserrat;text-transform:uppercase;letter-spacing:.13em}
+.rf-hero h1{font:950 clamp(39px,8.6vw,112px)/.87 Montserrat;letter-spacing:-.065em;overflow-wrap:normal}
+.rf-hero h1 span{display:block;color:#1e1e1e}
+.rf-hero h1 span+span{padding-left:0;color:#fff4e3}
+.rf-hero .lead{margin-top:19px;color:#271a11;max-width:33ch}
+.rf-hero .open,.rf-product .open{margin-top:19px;min-height:44px;padding:8px 14px;font:800 12px/1.2 Montserrat;text-transform:none;letter-spacing:0}
+.rf-key{background:#28211d;color:#fff7e7;border-radius:22px;position:relative;overflow:hidden;padding:clamp(16px,4vw,36px);min-height:clamp(186px,28vw,380px);display:grid;align-content:space-between;gap:14px;box-shadow:0 12px 0 #67390944}
+.rf-key .logo{margin-left:auto;--s:clamp(56px,11vw,122px)}
+.rf-key p{font:900 clamp(29px,6.2vw,81px)/.89 Montserrat;letter-spacing:-.075em;text-transform:uppercase}
+.rf-key p em{display:block;font-style:normal;color:var(--or)}
+.rf-key small{font:700 10px/1.3 Montserrat;letter-spacing:.11em}
+.rf-paper{background:#f8f2e7;--ink:#211c18;--muted:#4b4037;--line:#d5c6b7;color:var(--ink)}
+.rf-paper section{padding-block:clamp(42px,8vw,95px);border-bottom:1px solid var(--line)}
+.rf-paper .h2{max-width:20ch;line-height:1.04}
+.rf-paper .lead{margin-top:16px}
+.rf-paper .kicker{color:#8f4313}
+.rf-product{display:grid;grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr);gap:clamp(23px,6vw,71px);align-items:start}
+.rf-preview{background:#241e19;color:#fff8e9;overflow:hidden;border-radius:22px}
+.rf-preview header{display:flex;justify-content:space-between;gap:8px;padding:11px 14px;border-bottom:1px solid #fff3;font:700 11px/1.3 Montserrat}
+.rf-preview .rf-view{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:12px;padding:clamp(10px,2.1vw,20px)}
+.rf-meme{display:grid;align-content:space-between;background:#ff9500;color:#1e1e1e;min-width:0;min-height:185px;aspect-ratio:1/1;padding:13px;border-radius:8px;overflow:hidden;text-align:center}
+.rf-meme strong{font:950 clamp(10px,2.2vw,30px)/1 Montserrat;text-transform:uppercase;overflow-wrap:anywhere;letter-spacing:-.04em}
+.rf-meme b{font:950 clamp(32px,6vw,95px)/1 Montserrat;transform:rotate(-12deg)}
+.rf-steps{display:grid;gap:6px;align-content:center;list-style:none}
+.rf-steps li{border:1px solid #fff3;padding:6px 7px;border-radius:4px;font:720 clamp(9px,1.2vw,13px)/1.2 Montserrat;overflow-wrap:anywhere}
+.rf-steps li:last-child{background:#ff9500;color:#1e1e1e;border-color:#ff9500}
+.rf-preview figcaption{padding:10px 14px;color:#d9cbbb;font:500 11px/1.35 Montserrat}
+.rf-paper .logos,.rf-paper .posters{margin-top:23px}
+.rf-paper .logos .main{min-height:clamp(185px,28vw,320px)}
+.rf-paper .logos .vars{gap:9px}
+.rf-paper .posters{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.rf-paper .poster{min-height:0;padding:clamp(9px,2vw,24px);aspect-ratio:3/4.2;border:1px solid var(--line);border-radius:16px}
+.rf-paper .poster big,.rf-paper .poster .cr{font-size:clamp(16px,3.8vw,44px)}
+.rf-paper .poster small{font-size:clamp(8px,1.25vw,13px);line-height:1.2;letter-spacing:.05em}
+.rf-paper .poster .logo{width:clamp(28px,8vw,86px);height:clamp(28px,8vw,86px);font-size:clamp(6px,1.3vw,16px)}
+.rf-paper .poster .logo::after{font-size:clamp(3px,.6vw,9px)}
+.rf-paper .p1,.rf-paper .poster .cr{color:#a24500}
+.rf-paper .poster.p2 .cr{color:#ff9500}
+.rf-paper .facts small{color:#554b44}
+.rf-paper .next{margin-top:0}
+@media(max-width:730px){.rf-hero,.rf-product{grid-template-columns:minmax(0,1fr)}.rf-key{max-width:500px;min-height:172px}.rf-hero h1{font-size:clamp(52px,11vw,84px)}}
+@media(max-width:450px){.rf-paper .posters{grid-template-columns:repeat(2,minmax(0,1fr))}.rf-paper .poster .cr,.rf-paper .poster big{font-size:clamp(16px,5.1vw,25px)}.rf-meme{min-height:0}.rf-preview .rf-view{gap:7px}.rf-paper .logos .main{min-height:155px}.rf-paper .logos .vars .logo{--s:64px!important}}
 </style>
 <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 </head>
 <body>
-<div class="pf"><a class="home" href="/"><i></i>tengizka</a><span class="crumb">Кейс 05 / 06 · rofls studio</span><a href="/work/timetodie/">Следующий →</a></div>
-
-<header class="hero wrap">
-  <span class="kicker">Студия юмора и мемов · 2024</span>
-  <h1><span>rofls</span><span>studio</span></h1>
-  <p class="lead">Айдентика, сайт и реклама для студии, которая делает мемы. Оранжевый, чёрный и немного кринжа.</p>
-  <a class="open" href="/roflsstudio/" target="_blank" rel="noopener">Открыть сайт <svg viewBox="0 0 24 24" width=".8em" height=".8em" style="display:inline-block;vertical-align:-.04em" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="square"/></svg></a>
-  <span class="logo w spin" aria-hidden="true">rofls<br>studio</span>
+<nav class="pf" aria-label="Навигация по портфолио"><a class="home" href="/"><i></i>tengizka</a><span class="crumb">Кейс 05 / 06 · rofls studio</span><a href="/work/timetodie/">Следующий →</a></nav>
+<main>
+<header class="wrap rf-hero">
+ <div>
+  <span class="kicker">Айдентика, реклама и сайт · 2024</span>
+  <h1 aria-label="rofls studio"><span>rofls</span><span>studio</span></h1>
+  <p class="lead">Мем-студия, которая вместо обычной витрины предлагает сделать свой кринж и забрать его в PNG.</p>
+  <a class="open" href="/roflsstudio/" target="_blank" rel="noopener">Открыть генератор мемов ↗︎</a>
+ </div>
+ <figure class="rf-key" aria-label="Пример фирменной рекламы rofls studio">
+  <span class="logo w" aria-hidden="true">rofls<br>studio</span><p>You bored? <em>Make cringe.</em></p><small>Плакат · rofls studio</small>
+ </figure>
 </header>
-
-<section class="wrap" style="padding-top:0">
+<div class="rf-paper">
+<div class="wrap">
   <div class="facts reveal">
     <div><small>Роль</small><b>Айдентика, сайт, реклама</b></div>
     <div><small>Год</small><b>2024</b></div>
     <div><small>Шрифт</small><b>Montserrat</b></div>
     <div><small>Носители</small><b>Визитки, постеры, сайт</b></div>
   </div>
-</section>
+</div>
 
-<section class="wrap" style="padding-top:30px">
-  <span class="kicker reveal">Логотип</span>
-  <h2 class="h2 reveal" style="margin-bottom:36px">Круг, надпись и точка</h2>
+<section class="wrap rf-product" id="generator">
+ <div><span class="kicker">01 / Сайт вместо витрины</span><h2 class="h2">Смех не надо объяснять.</h2><p class="lead">Сайт студии мог бы просто рассказывать о мемах. Вместо этого я сделал генератор: вводишь свою подпись, собираешь мем и забираешь PNG. Сайт работает на русском и английском.</p><a class="open" href="/roflsstudio/" target="_blank" rel="noopener">Сделать мем на сайте ↗︎</a></div>
+ <figure class="rf-preview">
+  <header><span>rofls studio</span><span>RU / EN</span></header>
+  <div class="rf-view"><div class="rf-meme" aria-label="Вымышленный мем для примера"><strong>Когда пришёл просто посмотреть</strong><b aria-hidden="true">:D</b><strong>А ушёл с PNG</strong></div><ol class="rf-steps"><li>01 / Добавить подпись</li><li>02 / Собрать мем</li><li>03 / Скачать PNG</li></ol></div>
+  <figcaption>Схема сценария с примером подписи, не скриншот сайта.</figcaption>
+ </figure>
+</section>
+<section class="wrap" id="identity">
+  <span class="kicker">02 / Айдентика</span>
+  <h2 class="h2">Один знак, разные носители.</h2>
+  <p class="lead">Круг похож на наклейку, короткая надпись держится и на визитке, и на постере. Оранжевый оставил главным голосом, чёрный и белый дают ему контраст.</p>
   <div class="logos reveal">
     <div class="card main"><span class="logo" style="--s:min(260px,60vw)">rofls<br>studio</span></div>
     <div class="vars">
@@ -107,7 +165,7 @@
   </div>
 </section>
 
-<section class="wrap" style="padding-top:20px">
+<section class="wrap">
   <span class="kicker reveal">Цвета и шрифт</span>
   <div class="sys reveal">
     <div style="background:var(--blk)"><b>#1E1E1E</b>Чёрный</div>
@@ -117,7 +175,7 @@
   </div>
 </section>
 
-<section class="wrap" style="padding-top:20px">
+<section class="wrap">
   <span class="kicker reveal">Визитки</span>
   <div class="biz reveal">
     <div class="bc"><span class="logo w" style="--s:96px">rofls<br>studio</span><span style="font:900 18px/1.1 Montserrat;text-transform:uppercase;text-align:right">Make<br>cringe!</span></div>
@@ -125,16 +183,10 @@
   </div>
 </section>
 
-<section class="wrap" style="padding-top:20px">
-  <span class="kicker reveal">Сайт</span>
-  <h2 class="h2 reveal" style="margin-bottom:16px">Сайт, <span>который работает</span></h2>
-  <p class="lead reveal" style="margin-bottom:4px">Внутри настоящий генератор мемов. Создавай кринж и забирай его в PNG. Два языка: английский и русский.</p>
-  <a class="open reveal" href="/roflsstudio/" target="_blank" rel="noopener">Открыть сайт <svg viewBox="0 0 24 24" width=".8em" height=".8em" style="display:inline-block;vertical-align:-.04em" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="square"/></svg></a>
-</section>
-
-<section class="wrap" style="padding-top:20px">
-  <span class="kicker reveal">Реклама</span>
-  <h2 class="h2 reveal" style="margin-bottom:36px">You bored? Make cringe!</h2>
+<section class="wrap">
+  <span class="kicker">03 / Кампания</span>
+  <h2 class="h2">You bored? Make cringe!</h2>
+  <p class="lead">Не делал для рекламы отдельный голос. Фраза с плаката зовёт туда же, куда ведёт сайт: попробуй сделать что-нибудь смешное сам.</p>
   <div class="posters reveal">
     <div class="poster p1"><big>You bored?<br>You tired?</big><small>Time to energize<br>just look down</small><span class="logo" style="--s:110px">rofls<br>studio</span></div>
     <div class="poster p2"><span class="logo" style="--s:96px">rofls<br>studio</span><big>Relax<br>and...</big><span class="cr">Make<br>cringe!</span></div>
@@ -143,7 +195,9 @@
 </section>
 
 <a class="next wrap" href="/work/timetodie/"><small>Следующий кейс</small><strong>Time to die <i>→</i></strong></a>
-<footer><div class="wrap"><span>© 2026 tengizka</span><a href="/#work">← Все работы</a><a href="https://t.me/teng1zka">Написать Тенгизу ↗</a></div></footer>
+</div>
+</main>
+<footer class="rf-paper"><div class="wrap"><span>© 2026 tengizka</span><a href="/#work">← Все работы</a><a href="https://t.me/teng1zka">Написать Тенгизу ↗︎</a></div></footer>
 <script>
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.1});document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 </script>
