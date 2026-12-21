@@ -81,5 +81,59 @@
       }
     ],
     "imageAlt": "Руки водителя на руле"
+  },
+  {
+    "title": "Часы Gambling Table Silver",
+    "note": "Серебристые, 42 мм.",
+    "links": [
+      {
+        "label": "Яндекс Маркет",
+        "url": "https://market.yandex.ru/card/chasy-naruchnyye-mekhanicheskiye-muzhskiye-iz-nerzhaveyushchey-stali-42-mm/5928772663",
+        "price": 6793
+      }
+    ],
+    "id": "wristwatch-42mm",
+    "image": "./watch-gambling-table-photo.webp",
+    "imageAlt": "Иллюстрация серебристых часов Gambling Table"
+  },
+  {
+    "title": "Яйцеварка Kitfort КТ‑6936",
+    "links": [
+      {
+        "label": "Яндекс Маркет",
+        "url": "https://market.yandex.ru/card/yaytsevarka-kitfort-kt-6936/4373029239",
+        "group": "new",
+        "price": 1690
+      },
+      {
+        "label": "Ozon",
+        "url": "https://www.ozon.ru/product/yaytsevarka-elektricheskaya-kitfort-kt-6936-6-yaits-400-vt-razbornaya-konstruktsiya-2138398366/",
+        "price": 1690,
+        "group": "new"
+      }
+    ],
+    "id": "kitfort-kt-6936",
+    "note": "На 6 яиц, 400 Вт.",
+    "image": "./kitfort-kt-6936-photo.webp",
+    "imageAlt": "Иллюстрация яйцеварки Kitfort КТ‑6936"
+  },
+  {
+    "title": "Шапка-ушанка Skully Trapper",
+    "note": "Серая, LFM‑168 Grey.",
+    "links": [
+      {
+        "label": "Яндекс Маркет",
+        "url": "https://market.yandex.ru/card/shapka-ushanka-skully-trapper-lfm-168-grey/103759062338"
+      },
+      {
+        "label": "Aktive Sport",
+        "url": "https://www.aktivesport.ru/collection/shapki-ushanki-shapki-s-ushami/product/shapka-ushanka-skully-trapper-lfm-168-grey",
+        "price": 1280,
+        "group": "new"
+      }
+    ],
+    "id": "skully-trapper-168-grey",
+    "image": "./skully-trapper-photo.webp",
+    "imageAlt": "Иллюстрация серой ушанки Skully Trapper"
   }
 ]
