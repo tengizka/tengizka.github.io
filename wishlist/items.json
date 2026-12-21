@@ -767,5 +767,24 @@
     "image": "./mega-chips-extremum-232387066-photo.webp",
     "imageAlt": "Иллюстрация упаковки картофельных пластинок Mega Chips Extremum «Тайский перец»",
     "category": "food"
+  },
+  {
+    "id": "classic-cap-102821893878",
+    "title": "Бейсболка BRR «BlackRebel»",
+    "note": "да, третья кепка. и что",
+    "links": [
+      {
+        "label": "Яндекс Маркет · 57–58 см",
+        "url": "https://market.yandex.ru/card/beysbolka-klassicheskaya/102821893878?do-waremd5=egcfAWCs1VK4Ag4rB-hnlw",
+        "price": 635,
+        "group": "new"
+      }
+    ],
+    "avitoSearch": {
+      "query": "BRR BlackRebel бежевая коричневая бейсболка череп"
+    },
+    "image": "./classic-cap-102821893878-photo.webp",
+    "imageAlt": "Иллюстрация бежево-коричневой бейсболки BRR «BlackRebel»",
+    "category": "wear"
   }
 ]
