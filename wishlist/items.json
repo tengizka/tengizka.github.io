@@ -4,11 +4,13 @@
     "links": [
       {
         "label": "Air · AppleGeeks",
-        "url": "https://applegeeks.ru/apple-ipad-air-11-2024-256gb-wi-fi-cellular-space-gray/"
+        "url": "https://applegeeks.ru/apple-ipad-air-11-2024-256gb-wi-fi-cellular-space-gray/",
+        "price": 62670
       },
       {
-        "label": "Pro · Moscow iShop",
-        "url": "https://moscow-ishop.ru/apple-ipad-pro-11-m4-2024-256-gb-wi-fi-cellular-chernij-kosmos-space-black"
+        "label": "Pro · i‑Space",
+        "url": "https://i-space.ru/ipad/ipad-pro-11-m4-2024/apple-ipad-pro-11-2024-256-gb-wi-fi-cellular-chernyy-kosmos/",
+        "price": 89790
       }
     ],
     "id": "ipad",

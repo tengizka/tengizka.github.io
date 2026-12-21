@@ -6,6 +6,7 @@ const el = (tag, cls, value) => {
   if (value !== undefined) node.textContent=value; return node;
 };
 const string = value => typeof value==='string' ? value.trim() : '';
+const money=new Intl.NumberFormat('ru-RU',{style:'currency',currency:'RUB',maximumFractionDigits:0});
 function safeURL(value, local=false) {
   if (!string(value)) return null;
   try {
@@ -105,7 +106,7 @@ function control({id,title}, badge) {
     box.setAttribute('aria-label',prompt);
     box.append(el('p','confirm-title',prompt));
     const actions=el('div','confirm-tools');
-    const accept=button(pending?'Подожди…':'Подтвердить','btn-primary',()=>void submit(release));
+    const accept=button(pending?'Подтверждаю…':'Подтвердить','btn-primary',()=>void submit(release));
     const cancel=button('Отмена','btn-secondary',cancelConfirm);
     accept.disabled=pending; cancel.disabled=pending;
     actions.append(accept,cancel); box.append(actions); panel.append(box);
@@ -167,7 +168,7 @@ function card(item) {
   const badge=el('span','badge',done?'Подарили':''); if (done||canBook) main.append(badge);
   main.append(el(done?'h3':'h2','',item.title));
   if (string(item.note)) main.append(el('p','card-note',item.note));
-  if (Number.isFinite(item.price)&&item.price>0) main.append(el('p','card-note',new Intl.NumberFormat('ru-RU',{style:'currency',currency:'RUB',maximumFractionDigits:0}).format(item.price)));
+  if (Number.isFinite(item.price)&&item.price>0) main.append(el('p','card-note',money.format(item.price)));
   if (canBook) main.append(control(item,badge));
   if (!done) {
     const group=el('div','item-links'); group.setAttribute('role','group');group.setAttribute('aria-label','Где купить: '+item.title);
@@ -179,8 +180,10 @@ function card(item) {
       const href=safeURL(link.url);
       if (!href || seen.has(href)) continue;
       seen.add(href);
-      const a=el('a','item-link',link.label.trim());
+      const a=el('a','item-link');
       a.href=href;
+      a.append(el('span','store-name',link.label.trim()));
+      if (Number.isFinite(link.price)&&link.price>0) a.append(el('span','store-price',money.format(link.price)));
       a.append(glyph('M6 18 18 6M8 6h10v10'));
       group.append(a);
     }

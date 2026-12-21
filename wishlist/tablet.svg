@@ -5,8 +5,6 @@
   <linearGradient id="ribbon" x1="138" y1="104" x2="349" y2="268" gradientUnits="userSpaceOnUse"><stop stop-color="#eae0ff"/><stop offset=".54" stop-color="#a383ff"/><stop offset="1" stop-color="#6c3aff"/></linearGradient>
   <clipPath id="screenClip"><rect x="123" y="87" width="274" height="198" rx="13"/></clipPath>
 </defs>
-<path d="M56 96v28m-14-14h28m364 137v20m-10-10h20M408 93v14m-7-7h14" stroke="#6746c5" stroke-width="2.6" stroke-linecap="round"/>
-<circle cx="87" cy="263" r="3" fill="#795ce0"/><circle cx="464" cy="144" r="3" fill="#795ce0"/>
 <g transform="rotate(-9 260 186)">
   <rect x="120" y="96" width="303" height="227" rx="27" fill="#67509a" opacity=".24"/>
   <rect x="111" y="75" width="298" height="222" rx="22" fill="url(#frame)" stroke="#33284c" stroke-width="3"/>
