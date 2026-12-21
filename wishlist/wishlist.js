@@ -257,7 +257,19 @@ function card(item) {
     }
     const usedNote=string(item.usedPriceNote);
     if (groups.has('used')&&usedNote) groups.get('used').append(el('p','shop-source',usedNote));
-    if (group.childElementCount) main.append(group);
+    if (group.childElementCount) {
+      const details=el('details','store-details');const summary=el('summary');
+      summary.append(el('span','',string(item.linksLabel)?'Автошколы':'Где купить'));
+      const valid=links.filter(link=>link&&string(link.label)&&safeURL(link.url));
+      const newPrices=valid.filter(link=>link.group!=='used'&&Number.isFinite(link.price)&&link.price>0).map(link=>link.price);
+      if (newPrices.length) {
+        const amount=money.format(Math.min(...newPrices));
+        const prefix=newPrices.length>1?'от ':'';
+        summary.append(el('span','summary-price',prefix+amount));
+      }
+      summary.append(glyph('m6 9 6 6 6-6'));
+      details.append(summary,group);main.append(details);
+    }
   }
   article.append(main);
   return article;
