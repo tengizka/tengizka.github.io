@@ -38,3 +38,17 @@ h1,h2,h3,p{margin:0}h1{font:830 clamp(42px,8vw,101px)/1 var(--display);letter-sp
  .card:hover img{transform:translateY(-5px)}
 }
 .card picture{display:contents}
+
+.flip-device{display:block;width:min(100%,520px);border:0;border-radius:20px;padding:0;background:none;color:inherit;cursor:pointer;perspective:920px;-webkit-perspective:920px;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.flip-inner{position:relative;display:block;width:100%;aspect-ratio:520 / 375;transform-style:preserve-3d;-webkit-transform-style:preserve-3d}
+.flip-face{position:absolute;inset:0;display:grid;place-items:center;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.flip-front{transform:translateZ(.75px)}.flip-back{transform:rotateY(180deg) translateZ(.75px)}
+.card .flip-face img{width:100%;height:auto;max-height:none;max-width:100%;user-select:none;pointer-events:none}
+.flip-device[aria-pressed=true] .flip-inner{transform:rotateY(180deg)}
+@media(max-width:650px){.flip-device{width:min(100%,calc(clamp(181px,58vw,247px) * 1.386667))}}
+@media(prefers-reduced-motion:no-preference){
+ .flip-inner{transition:transform 650ms cubic-bezier(.2,.72,.24,1)}
+ .flip-device.is-spinning .flip-inner{transition:none;animation:tablet-roll 12s linear infinite}
+ .flip-device.is-spinning.is-paused .flip-inner{animation-play-state:paused}
+}
+@keyframes tablet-roll{from{transform:rotateY(0deg)}to{transform:rotateY(360deg)}}

@@ -153,10 +153,52 @@ function control({id,title}, badge) {
   draw(); refreshers.push(refresh); void refresh();
   return region;
 }
+function deviceSide(src,still) {
+  const img=el('img');img.alt='';img.decoding='async';img.width=520;img.height=375;
+  if (!still) { img.src=src;return img; }
+  const picture=el('picture');const source=el('source');
+  source.media='(prefers-reduced-motion: reduce)';source.srcset=still;
+  picture.append(source,img);img.src=src;return picture;
+}
+function flipDevice(item,src,back) {
+  const button=el('button','flip-device');button.type='button';
+  const inner=el('span','flip-inner');
+  const front=el('span','flip-face flip-front');
+  const rear=el('span','flip-face flip-back');
+  front.setAttribute('aria-hidden','true');rear.setAttribute('aria-hidden','true');
+  front.append(deviceSide(src,safeURL(item.stillImage,true)));rear.append(deviceSide(back));
+  inner.append(front,rear);button.append(inner);
+
+  const mobile=matchMedia('(hover: none) and (pointer: coarse) and (prefers-reduced-motion: no-preference)');
+  let rearShown=false, paused=false;
+  function paint() {
+    button.classList.toggle('is-spinning',mobile.matches);
+    button.classList.toggle('is-paused',mobile.matches&&paused);
+    if (mobile.matches) {
+      button.removeAttribute('aria-pressed');
+      button.setAttribute('aria-label',(paused?'Продолжить вращение ':'Остановить вращение ')+item.title);
+    } else {
+      button.setAttribute('aria-pressed',String(rearShown));
+      button.setAttribute('aria-label','Показать заднюю сторону '+item.title);
+    }
+  }
+  button.addEventListener('click',()=>{
+    if (mobile.matches) paused=!paused;
+    else rearShown=!rearShown;
+    paint();
+  });
+  mobile.addEventListener('change',paint);
+  paint();
+  return button;
+}
 function card(item) {
   const article=el('article','card');
   const src=safeURL(item.image,true);
-  if (src) {
+  const back=safeURL(item.backImage,true);
+  if (src&&back) {
+    const figure=el('figure','flip-figure');
+    figure.append(flipDevice(item,src,back));article.append(figure);
+  } else if (src) {
     const figure=el('figure'); const img=el('img');
     img.alt=string(item.imageAlt); img.decoding='async'; img.width=520; img.height=375;
     img.addEventListener('error',()=>figure.remove(),{once:true});
