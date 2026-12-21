@@ -353,5 +353,28 @@
     },
     "image": "./ray-ban-meta-wayfarer-gen2-photo.webp",
     "imageAlt": "Иллюстрация Ray-Ban Meta Gen 2 Wayfarer RW4012 601ST3, размер M"
+  },
+  {
+    "id": "dji-osmo-pocket-4p-black",
+    "title": "DJI Osmo Pocket 4P",
+    "note": "так, теперь осталось реально начать снимать",
+    "links": [
+      {
+        "label": "Яндекс Маркет · Black",
+        "url": "https://market.yandex.ru/card/dji-osmo-pocket-4p-chernyy-pocket-4p-black/5946846854?do-waremd5=TayOrtjtn_WkAbJq-Cr0dQ",
+        "group": "new"
+      },
+      {
+        "label": "DJISTOR · Black",
+        "url": "https://djistor.ru/dji-osmo-pocket-4p-black/",
+        "price": 59990,
+        "group": "new"
+      }
+    ],
+    "avitoSearch": {
+      "query": "DJI Osmo Pocket 4P Black"
+    },
+    "image": "./dji-osmo-pocket-4p-black-photo.webp",
+    "imageAlt": "Иллюстрация двухобъективной камеры DJI Osmo Pocket 4P Black"
   }
 ]
