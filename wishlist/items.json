@@ -574,5 +574,29 @@
     },
     "image": "./ozon-folding-phone-stand-2923468514-photo.webp",
     "imageAlt": "Иллюстрация чёрно-серой складной подставки для телефона Сима-ленд"
+  },
+  {
+    "id": "xiaomi-bhr9738gl-powerbank",
+    "title": "Пауэрбанк Xiaomi, 20 000 мА·ч",
+    "note": "мой телефон на 1% живёт дольше чем я думал, но хватит рисковать",
+    "links": [
+      {
+        "label": "Ozon · BHR9738GL, светло-серый",
+        "url": "https://www.ozon.ru/product/xiaomi-bhr9738gl-20000-mah-vneshniy-akkumulyator-seryy-integrated-cable-2559873950/",
+        "price": 1890,
+        "group": "new"
+      },
+      {
+        "label": "Ситилинк",
+        "url": "https://www.citilink.ru/product/mobilnyi-akkumulyator-xiaomi-bhr9738gl-20000mah-22-5w-3a-svetlo-seryi-2131058/",
+        "price": 1890,
+        "group": "new"
+      }
+    ],
+    "avitoSearch": {
+      "query": "Xiaomi BHR9738GL"
+    },
+    "image": "./xiaomi-bhr9738gl-powerbank-photo.webp",
+    "imageAlt": "Иллюстрация серого пауэрбанка Xiaomi BHR9738GL со встроенным кабелем"
   }
 ]
