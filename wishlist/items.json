@@ -786,5 +786,22 @@
     "image": "./classic-cap-102821893878-photo.webp",
     "imageAlt": "Иллюстрация бежево-коричневой бейсболки BRR «BlackRebel»",
     "category": "wear"
+  },
+  {
+    "id": "black-sports-headband-102527769571",
+    "title": "Чёрная спортивная повязка Hoth",
+    "note": "чтоб кудри не лезли в глаза, хотя бы иногда",
+    "links": [
+      {
+        "label": "Яндекс Маркет · 54–60 · 295 ₽ с Яндекс Пэй",
+        "url": "https://market.yandex.ru/card/povyazka-na-golovu-sportivnaya-chernaya/102527769571?do-waremd5=1CLZcM5vTVd_5_OebnLJMA"
+      }
+    ],
+    "avitoSearch": {
+      "query": "Hoth чёрная спортивная повязка на голову 54 60"
+    },
+    "image": "./black-sports-headband-102527769571-photo.webp",
+    "imageAlt": "Иллюстрация чёрной спортивной повязки на голову Hoth",
+    "category": "wear"
   }
 ]
