@@ -223,5 +223,28 @@
     "id": "lunnen-ground-15-ll5fawl03",
     "image": "./lunnen-ground15-photo.webp",
     "imageAlt": "Иллюстрация ноутбука Lunnen Ground 15 в цвете Silver Sea"
+  },
+  {
+    "title": "Кепка Bordshop1 Hello",
+    "links": [
+      {
+        "label": "Смотреть на Маркете",
+        "url": "https://market.yandex.ru/card/kepka-bordshop1-hello-krasnyy/102052641936"
+      }
+    ],
+    "id": "bordshop1-hello-red",
+    "image": "./cap-placeholder.svg",
+    "imageAlt": "Условный значок кепки, не фото товара"
+  },
+  {
+    "id": "sport-socks-10-pairs",
+    "title": "Высокие спортивные носки",
+    "note": "Белые, 10 пар, размер 43–45. 863 ₽ с Яндекс Пэй.",
+    "links": [
+      {
+        "label": "Яндекс Маркет",
+        "url": "https://market.yandex.ru/card/noski-muzhskiye-nabor-10-par-vysokiye-odnotonnyye-sportivnyye/5976573970?do-waremd5=F3ipkCzAs8ToGBGShXWyZQ"
+      }
+    ]
   }
 ]
