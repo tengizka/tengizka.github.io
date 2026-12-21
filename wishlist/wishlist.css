@@ -13,7 +13,7 @@ h1,h2,h3,p{margin:0}h1{font:830 clamp(39px,6vw,72px)/1 var(--display);letter-spa
 .list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 20px;align-items:start}
 .card{display:flex;flex-direction:column;min-width:0;overflow-wrap:anywhere}
 .card figure{margin:0;display:grid;place-items:center;min-width:0;aspect-ratio:520 / 375}
-.card img{width:100%;height:auto;object-fit:contain;display:block}
+.card img{width:100%;height:auto;object-fit:contain;display:block;border-radius:8px}
 .card-body{min-width:0;display:flex;flex-direction:column;padding:8px 0 4px}
 .card h2,.card h3{order:-2;margin:0 0 4px;font:760 clamp(18px,2.25vw,25px)/1.14 var(--display);letter-spacing:-.055em;min-block-size:2.28em}
 .card-note{color:var(--muted);font-size:13px;line-height:1.45;margin-bottom:3px;min-block-size:2.9em}
