@@ -132,6 +132,8 @@
         "group": "new"
       }
     ],
-    "id": "skully-trapper-168-grey"
+    "id": "skully-trapper-168-grey",
+    "image": "./skully-trapper-photo.webp",
+    "imageAlt": "Иллюстрация серой ушанки Skully Trapper"
   }
 ]
