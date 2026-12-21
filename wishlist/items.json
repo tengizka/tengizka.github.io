@@ -694,5 +694,23 @@
     "image": "./camelion-rgb-strip-20m-photo.webp",
     "imageAlt": "Иллюстрация катушки Camelion из предложения на Яндекс Маркете",
     "category": "home"
+  },
+  {
+    "id": "glitch-smile-cap-102052637117",
+    "title": "Кепка «Глитч-смайл»",
+    "note": "на случай если настроение глючит даже снаружи",
+    "links": [
+      {
+        "label": "Яндекс Маркет · 55–61 см · 1 123 ₽ с Яндекс Пэй",
+        "url": "https://market.yandex.ru/card/kepka-muzhskaya-zhenskaya-beysbolka-uniseks-glitch-smayl/102052637117?do-waremd5=nxxI3rSeiX9GPki0NZuhvg"
+      }
+    ],
+    "avitoSearch": {
+      "query": "БОРДШОП#1 Глитч-смайл кепка фиолетовая жёлтая вышивка"
+    },
+    "image": "./glitch-smile-cap-102052637117-photo.webp",
+    "imageAlt": "Иллюстрация фиолетовой бейсболки «Глитч-смайл» с жёлтой вышивкой",
+    "category": "wear",
+    "reservable": false
   }
 ]
