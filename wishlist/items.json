@@ -22,6 +22,62 @@
     "image": "./tablet.svg",
     "note": "Хочу iPad для заметок, идей и работы в дороге.",
     "stillImage": "./tablet.svg#still",
-    "backImage": "./tablet-back.svg"
+    "backImage": "./tablet-back.svg",
+    "shopLabels": {
+      "new": "Новое · Wi‑Fi",
+      "used": "Б/у на Авито"
+    },
+    "usedPriceNote": "Ориентир по двум предложениям продавца."
+  },
+  {
+    "id": "dji-mic-3",
+    "title": "DJI Mic 3",
+    "note": "Беспроводной микрофон для видео.",
+    "links": [
+      {
+        "label": "UPSTORE24 · 1 TX + RX",
+        "url": "https://upstore24.ru/product/dji-mic3-1tx",
+        "price": 19890,
+        "group": "new"
+      },
+      {
+        "label": "Sergeev · 2 TX + RX + кейс",
+        "url": "https://sergeev-electronics.ru/tekhnika-dji/besprovodnoy-mikrofon-dji-mic-3-2-peredatchika-priemnik-zaryadnyy-futlyar",
+        "price": 23090,
+        "group": "new"
+      },
+      {
+        "label": "Поиск на Авито",
+        "url": "https://www.avito.ru/moskva/audio_i_video?q=DJI%20Mic%203%20%D0%B1%2F%D1%83",
+        "group": "used"
+      }
+    ],
+    "shopLabels": {
+      "used": "Б/у на Авито"
+    },
+    "image": "./dji-mic-3.svg"
+  },
+  {
+    "title": "Военный билет",
+    "note": "Это шутка.",
+    "image": "./red-booklet.svg"
+  },
+  {
+    "title": "Водительские права",
+    "note": "Обучение на категорию B в Мытищах.",
+    "image": "./driving.svg",
+    "linksLabel": "Где учиться на категорию B",
+    "links": [
+      {
+        "label": "Автоформула",
+        "price": 42900,
+        "url": "https://avtoformula-school.ru/"
+      },
+      {
+        "label": "ДОСААФ",
+        "price": 57000,
+        "url": "https://mytischi-dosaaf.ru/obuchenie/kategoriya-b"
+      }
+    ]
   }
 ]
