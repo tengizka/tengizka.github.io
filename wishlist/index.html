@@ -12,8 +12,8 @@
   <meta property="og:url" content="https://tengizka.fun/wishlist/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/fonts.css">
-  <link rel="stylesheet" href="./wishlist.css?v=11">
-  <script defer src="./wishlist.js?v=12"></script>
+  <link rel="stylesheet" href="./wishlist.css?v=12">
+  <script defer src="./wishlist.js?v=13"></script>
 </head>
 <body>
   <a class="skip" href="#main">К списку</a>
@@ -28,11 +28,15 @@
     <p class="notice" id="status" role="status">Загружаю список…</p>
     <div id="catalog-tools" class="catalog-tools" hidden>
       <div id="category-chips" class="category-chips" role="group" aria-label="Категории вишлиста"></div>
-      <select id="catalog-sort" class="catalog-sort" aria-label="Сортировка подарков" aria-controls="list">
-        <option value="newest">Сначала новые</option>
-        <option value="cheap">Сначала дешевле</option>
-        <option value="expensive">Сначала дороже</option>
-      </select>
+      <div class="catalog-sort-wrap">
+        <select id="catalog-sort" class="catalog-sort" aria-label="Сортировка подарков" aria-controls="list">
+          <option value="list">По списку</option>
+          <option value="newest">Сначала новые</option>
+          <option value="cheap">Сначала дешевле</option>
+          <option value="expensive">Сначала дороже</option>
+        </select>
+        <svg class="catalog-sort-icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4 4 4-4"/></svg>
+      </div>
       <p id="catalog-result" class="visually-hidden" role="status" aria-atomic="true"></p>
     </div>
     <p id="catalog-empty" class="notice" hidden>В этой категории пока ничего нет.</p>

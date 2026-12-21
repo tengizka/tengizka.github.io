@@ -30,7 +30,8 @@
     "avitoSearch": {
       "url": "https://www.avito.ru/moskva/planshety_i_elektronnye_knigi?q=iPad+11+%D0%B1%2F%D1%83"
     },
-    "category": "tech"
+    "category": "tech",
+    "listPin": 1
   },
   {
     "id": "dji-mic-3",
@@ -70,7 +71,8 @@
     "image": "./red-booklet-photo.webp",
     "imageAlt": "Закрытая бордовая книжка без надписей",
     "note": "ну это если повезёт ахахаха",
-    "category": "other"
+    "category": "other",
+    "listPin": 2
   },
   {
     "title": "Водительские права",
