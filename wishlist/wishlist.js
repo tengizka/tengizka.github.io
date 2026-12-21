@@ -305,6 +305,111 @@ function card(item) {
   article.append(main);
   return article;
 }
+const categories = [
+  ['all', 'Все'],
+  ['tech', 'Техника'],
+  ['studio', 'Съёмка и звук'],
+  ['wear', 'Одежда и аксессуары'],
+  ['home', 'Дом и кухня'],
+  ['care', 'Парфюм и уход'],
+  ['food', 'Еда и напитки'],
+  ['toys', 'Игрушки'],
+  ['other', 'Разное']
+];
+const categoryKeys = new Set(categories.slice(1).map(([key]) => key));
+function categoryOf(item) {
+  return categoryKeys.has(item.category) ? item.category : 'other';
+}
+function confirmedPrice(item) {
+  // A numeric retailer price represents a verified ordinary price of this item.
+  // Used estimates, bank-only prices and alternative products are never used.
+  const priced = (Array.isArray(item.links) ? item.links : []).filter(link => link
+    && link.group !== 'used' && link.sortable !== false
+    && (link.priceKind === undefined || link.priceKind === 'ordinary')
+    && Number.isFinite(link.price) && link.price > 0 && safeURL(link.url));
+  return priced.length ? Math.min(...priced.map(link => link.price)) : null;
+}
+function mountCatalog(items) {
+  const toolbar = $('catalog-tools');
+  const chips = $('category-chips');
+  const sort = $('catalog-sort');
+  const results = $('catalog-result');
+  const empty = $('catalog-empty');
+  const list = $('list');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const playing = new Map();
+  const entries = items.map((item, index) => {
+    const node = card(item);
+    const kind = categoryOf(item);
+    node.dataset.category = kind;
+    return {node, kind, index, price:confirmedPrice(item)};
+  });
+  const present = new Set(entries.map(entry => entry.kind));
+  const controls = new Map();
+  let active = 'all';
+  sort.value = 'newest';
+  function stopMotion() {
+    for (const animation of playing.values()) animation.cancel();
+    playing.clear();
+  }
+  reduced.addEventListener?.('change', () => { if (reduced.matches) stopMotion(); });
+  function compare(a, b) {
+    const order = sort.value;
+    if (order === 'newest') return b.index - a.index;
+    if (a.price === null || b.price === null) {
+      if (a.price === b.price) return b.index - a.index;
+      return a.price === null ? 1 : -1;
+    }
+    const diff = order === 'expensive' ? b.price - a.price : a.price - b.price;
+    return diff || b.index - a.index;
+  }
+  function render(animate) {
+    const ordered = [...entries].sort(compare);
+    for (const [key, button] of controls) button.setAttribute('aria-pressed', String(active === key));
+    stopMotion();
+    let shown = 0;
+    for (const [index, entry] of ordered.entries()) {
+      const current = list.children[index] ?? null;
+      if (current !== entry.node) {
+        if (typeof list.moveBefore === 'function' && entry.node.parentNode === list) list.moveBefore(entry.node, current);
+        else list.insertBefore(entry.node, current);
+      }
+      entry.node.hidden = active !== 'all' && entry.kind !== active;
+      if (!entry.node.hidden) ++shown;
+    }
+    list.hidden = !shown;
+    empty.hidden = Boolean(shown);
+    results.textContent = 'Показано: ' + shown;
+    if (!animate || reduced.matches || typeof list.animate !== 'function') return;
+    for (const {node} of ordered) {
+      if (node.hidden) continue;
+      const bounds = node.getBoundingClientRect();
+      if (bounds.bottom <= 0 || bounds.top >= window.innerHeight) continue;
+      const animation = node.animate(
+        [{opacity:.74, transform:'translateY(4px)'}, {opacity:1, transform:'translateY(0)'}],
+        {duration:185, easing:'cubic-bezier(.2,.7,.25,1)'}
+      );
+      playing.set(node, animation);
+      animation.onfinish = () => { if (playing.get(node) === animation) playing.delete(node); };
+    }
+  }
+  for (const [key, title] of categories) {
+    if (key !== 'all' && !present.has(key)) continue;
+    const button = el('button', 'catalog-chip', title);
+    button.type = 'button';
+    button.setAttribute('aria-controls', 'list');
+    button.addEventListener('click', () => {
+      if (active === key) return;
+      active = key;
+      render(true);
+    });
+    controls.set(key, button);
+    chips.append(button);
+  }
+  sort.addEventListener('change', () => render(true));
+  toolbar.hidden = false;
+  render(false);
+}
 async function load() {
   const status=$('status');
   try {
@@ -312,7 +417,7 @@ async function load() {
     const rows=await response.json(); if (!Array.isArray(rows)) throw new Error();
     const items=rows.filter(i=>i&&string(i.title));
     const open=items.filter(i=>i.received!==true); const done=items.filter(i=>i.received===true);
-    $('list').append(...open.map(card)); $('list').hidden=!open.length;
+    if (open.length) mountCatalog(open);
     $('received-list').append(...done.map(card)); $('received').hidden=!done.length;
     if (open.length) status.hidden=true;
     else status.textContent=done.length?'Пока новых желаний нет.':'Пока ничего не добавил.';

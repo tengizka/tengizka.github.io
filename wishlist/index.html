@@ -12,8 +12,8 @@
   <meta property="og:url" content="https://tengizka.fun/wishlist/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/fonts.css">
-  <link rel="stylesheet" href="./wishlist.css?v=10">
-  <script defer src="./wishlist.js?v=11"></script>
+  <link rel="stylesheet" href="./wishlist.css?v=11">
+  <script defer src="./wishlist.js?v=12"></script>
 </head>
 <body>
   <a class="skip" href="#main">К списку</a>
@@ -26,6 +26,16 @@
   <main id="main" class="wrap">
     <div class="page-head"><h1>Вишлист<span class="dot" aria-hidden="true"></span></h1></div>
     <p class="notice" id="status" role="status">Загружаю список…</p>
+    <div id="catalog-tools" class="catalog-tools" hidden>
+      <div id="category-chips" class="category-chips" role="group" aria-label="Категории вишлиста"></div>
+      <select id="catalog-sort" class="catalog-sort" aria-label="Сортировка подарков" aria-controls="list">
+        <option value="newest">Сначала новые</option>
+        <option value="cheap">Сначала дешевле</option>
+        <option value="expensive">Сначала дороже</option>
+      </select>
+      <p id="catalog-result" class="visually-hidden" role="status" aria-atomic="true"></p>
+    </div>
+    <p id="catalog-empty" class="notice" hidden>В этой категории пока ничего нет.</p>
     <div id="list" class="list" hidden></div>
     <section id="received" class="received" aria-labelledby="received-title" hidden>
       <h2 id="received-title">Уже подарили</h2><div id="received-list" class="list"></div>

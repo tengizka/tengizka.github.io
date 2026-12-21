@@ -29,7 +29,8 @@
     "usedPriceNote": "Ориентир по двум предложениям продавца. Б/у Wi‑Fi: 128 ГБ 34 990 ₽, 256 ГБ 39 990 ₽.",
     "avitoSearch": {
       "url": "https://www.avito.ru/moskva/planshety_i_elektronnye_knigi?q=iPad+11+%D0%B1%2F%D1%83"
-    }
+    },
+    "category": "tech"
   },
   {
     "id": "dji-mic-3",
@@ -61,13 +62,15 @@
     "imageAlt": "Иллюстрация микрофона и приёмника DJI Mic 3",
     "avitoSearch": {
       "url": "https://www.avito.ru/moskva/audio_i_video?q=DJI%20Mic%203%20%D0%B1%2F%D1%83"
-    }
+    },
+    "category": "studio"
   },
   {
     "title": "Военный билет",
     "image": "./red-booklet-photo.webp",
     "imageAlt": "Закрытая бордовая книжка без надписей",
-    "note": "ну это если повезёт ахахаха"
+    "note": "ну это если повезёт ахахаха",
+    "category": "other"
   },
   {
     "title": "Водительские права",
@@ -87,7 +90,8 @@
       }
     ],
     "imageAlt": "Руки водителя на руле",
-    "id": "driving-school-category-b"
+    "id": "driving-school-category-b",
+    "category": "other"
   },
   {
     "title": "Часы Gambling Table Silver",
@@ -104,7 +108,8 @@
     "imageAlt": "Иллюстрация серебристых часов Gambling Table",
     "avitoSearch": {
       "query": "Gambling Table Silver 42 мм часы"
-    }
+    },
+    "category": "wear"
   },
   {
     "title": "Яйцеварка Kitfort КТ‑6936",
@@ -128,7 +133,8 @@
     "imageAlt": "Иллюстрация яйцеварки Kitfort КТ‑6936",
     "avitoSearch": {
       "query": "Kitfort КТ-6936 яйцеварка"
-    }
+    },
+    "category": "home"
   },
   {
     "title": "Шапка-ушанка Skully Trapper",
@@ -150,7 +156,8 @@
     "imageAlt": "Иллюстрация серой ушанки Skully Trapper",
     "avitoSearch": {
       "query": "Skully Trapper LFM-168 Grey"
-    }
+    },
+    "category": "wear"
   },
   {
     "title": "Behringer U‑PHORIA Studio",
@@ -173,7 +180,8 @@
     "imageAlt": "Иллюстрация комплекта для звукозаписи Behringer U‑PHORIA Studio",
     "avitoSearch": {
       "query": "Behringer U-PHORIA STUDIO UM2"
-    }
+    },
+    "category": "studio"
   },
   {
     "title": "Акустический экран",
@@ -190,7 +198,8 @@
     "imageAlt": "Иллюстрация трёхсекционного акустического экрана на стойке",
     "avitoSearch": {
       "query": "акустический экран для микрофона 3 секции напольная стойка"
-    }
+    },
+    "category": "studio"
   },
   {
     "title": "Наушники COMMO Immersive",
@@ -213,7 +222,8 @@
     "imageAlt": "Иллюстрация наушников COMMO Immersive в молочном цвете",
     "avitoSearch": {
       "query": "COMMO Immersive ANC молочные"
-    }
+    },
+    "category": "tech"
   },
   {
     "title": "Сковорода для яиц",
@@ -230,7 +240,8 @@
     "imageAlt": "Иллюстрация трёхсекционной антипригарной сковороды",
     "avitoSearch": {
       "query": "сковорода для яиц 3 секции деревянная ручка"
-    }
+    },
+    "category": "home"
   },
   {
     "title": "Lunnen Ground 15",
@@ -253,7 +264,8 @@
     "imageAlt": "Иллюстрация ноутбука Lunnen Ground 15 в цвете Silver Sea",
     "avitoSearch": {
       "query": "Lunnen Ground 15 LL5FAWL03"
-    }
+    },
+    "category": "tech"
   },
   {
     "title": "Кепка Bordshop1 Hello",
@@ -269,7 +281,8 @@
     "note": "когда кудри меня нахуй не слушаются",
     "avitoSearch": {
       "query": "Бордшоп1 Hello my name is кепка чёрная"
-    }
+    },
+    "category": "wear"
   },
   {
     "id": "sport-socks-10-pairs",
@@ -285,7 +298,8 @@
     "imageAlt": "Иллюстрация комплекта белых высоких носков",
     "avitoSearch": {
       "query": "Новомосковский трикотаж носки белые 43–45 10 пар"
-    }
+    },
+    "category": "wear"
   },
   {
     "id": "yoshiro-yaf-f9014",
@@ -302,7 +316,8 @@
     "imageAlt": "Иллюстрация чёрного аэрогриля Yoshiro YAF-F9014",
     "avitoSearch": {
       "query": "Yoshiro YAF-F9014"
-    }
+    },
+    "category": "home"
   },
   {
     "id": "canon-powershot-sx510-hs",
@@ -329,7 +344,8 @@
     "imageAlt": "Иллюстрация чёрного фотоаппарата Canon PowerShot SX510 HS",
     "avitoSearch": {
       "url": "https://www.avito.ru/moskva?q=Canon%20PowerShot%20SX510%20HS"
-    }
+    },
+    "category": "studio"
   },
   {
     "id": "ray-ban-meta-wayfarer-gen2-graphite",
@@ -352,7 +368,8 @@
       "url": "https://www.avito.ru/moskva?q=Ray-Ban%20RW4012%20601ST3%2050"
     },
     "image": "./ray-ban-meta-wayfarer-gen2-photo.webp",
-    "imageAlt": "Иллюстрация Ray-Ban Meta Gen 2 Wayfarer RW4012 601ST3, размер M"
+    "imageAlt": "Иллюстрация Ray-Ban Meta Gen 2 Wayfarer RW4012 601ST3, размер M",
+    "category": "tech"
   },
   {
     "id": "dji-osmo-pocket-4p-black",
@@ -375,7 +392,8 @@
       "query": "DJI Osmo Pocket 4P Black"
     },
     "image": "./dji-osmo-pocket-4p-black-photo.webp",
-    "imageAlt": "Иллюстрация двухобъективной камеры DJI Osmo Pocket 4P Black"
+    "imageAlt": "Иллюстрация двухобъективной камеры DJI Osmo Pocket 4P Black",
+    "category": "studio"
   },
   {
     "id": "soyuz-023-malfa",
@@ -400,7 +418,8 @@
       "url": "https://www.avito.ru/moskva?q=%D0%A1%D0%BE%D1%8E%D0%B7%20023%20Malfa"
     },
     "image": "./soyuz-023-malfa-photo.webp",
-    "imageAlt": "Иллюстрация конденсаторного студийного микрофона Союз 023 Malfa"
+    "imageAlt": "Иллюстрация конденсаторного студийного микрофона Союз 023 Malfa",
+    "category": "studio"
   },
   {
     "id": "exile-the-five-senses",
@@ -419,7 +438,8 @@
       "sealedOnly": true
     },
     "image": "./exile-the-five-senses-photo.webp",
-    "imageAlt": "Иллюстрация духов The Five Senses by Exile"
+    "imageAlt": "Иллюстрация духов The Five Senses by Exile",
+    "category": "care"
   },
   {
     "id": "exile-body-care",
@@ -438,7 +458,8 @@
       "sealedOnly": true
     },
     "image": "./exile-body-care-photo.webp",
-    "imageAlt": "Иллюстрация набора Body Care by Exile"
+    "imageAlt": "Иллюстрация набора Body Care by Exile",
+    "category": "care"
   },
   {
     "id": "meme-print-socks",
@@ -455,7 +476,8 @@
       "sealedOnly": true
     },
     "image": "./meme-print-socks-photo.webp",
-    "imageAlt": "Иллюстрация носков MySocks с принтом"
+    "imageAlt": "Иллюстрация носков MySocks с принтом",
+    "category": "wear"
   },
   {
     "id": "javrick-buddha-silver-ring",
@@ -471,7 +493,8 @@
       "query": "Javrick кольцо Будда 17 мм"
     },
     "image": "./javrick-buddha-silver-ring-photo.webp",
-    "imageAlt": "Иллюстрация кольца Javrick «Будда» серебристого цвета"
+    "imageAlt": "Иллюстрация кольца Javrick «Будда» серебристого цвета",
+    "category": "wear"
   },
   {
     "id": "bunker-ryzen7500f-rtx5070",
@@ -491,7 +514,8 @@
       "query": "готовый ПК BUNKER Ryzen 5 7500F RTX 5070 DDR5 32 ГБ SSD 1 ТБ"
     },
     "image": "./bunker-ryzen7500f-rtx5070-photo.webp",
-    "imageAlt": "Иллюстрация игрового ПК BUNKER в чёрном корпусе Iron Pride INVADER Q3S"
+    "imageAlt": "Иллюстрация игрового ПК BUNKER в чёрном корпусе Iron Pride INVADER Q3S",
+    "category": "tech"
   },
   {
     "id": "tumbly-teddy-sweater",
@@ -509,7 +533,8 @@
       "query": "Tumbly мишка Тедди чёрный свитер 26 см"
     },
     "image": "./tumbly-teddy-sweater-photo.webp",
-    "imageAlt": "Иллюстрация медово-коричневого мишки Tumbly в чёрном свитере"
+    "imageAlt": "Иллюстрация медово-коричневого мишки Tumbly в чёрном свитере",
+    "category": "toys"
   },
   {
     "id": "don-veneziani-hoodie-6452733047",
@@ -525,7 +550,8 @@
       "query": "DON VENEZIANI VIVRE LA VE 54-56 светло-серое худи"
     },
     "image": "./don-veneziani-hoodie-6452733047-photo.webp",
-    "imageAlt": "Иллюстрация светло-серого худи DON VENEZIANI с бордовым принтом"
+    "imageAlt": "Иллюстрация светло-серого худи DON VENEZIANI с бордовым принтом",
+    "category": "wear"
   },
   {
     "id": "lorrolab-wide-trousers-5489864857",
@@ -541,7 +567,8 @@
       "query": "LORROLAB 1101 чёрные широкие брюки 52 2XL"
     },
     "image": "./lorrolab-wide-trousers-5489864857-photo.webp",
-    "imageAlt": "Иллюстрация чёрных широких брюк LORROLAB 1101"
+    "imageAlt": "Иллюстрация чёрных широких брюк LORROLAB 1101",
+    "category": "wear"
   },
   {
     "id": "urban-legend-y2k-tee-5122924715",
@@ -557,7 +584,8 @@
       "query": "Urban Legend Style чёрная футболка Y2K готический собор oversize"
     },
     "image": "./urban-legend-y2k-tee-5122924715-photo.webp",
-    "imageAlt": "Иллюстрация чёрной футболки Urban Legend Style с белым готическим собором"
+    "imageAlt": "Иллюстрация чёрной футболки Urban Legend Style с белым готическим собором",
+    "category": "wear"
   },
   {
     "id": "ozon-folding-phone-stand-2923468514",
@@ -573,7 +601,8 @@
       "query": "Сима-ленд подставка для смартфона чёрно-серая складная 2923468514"
     },
     "image": "./ozon-folding-phone-stand-2923468514-photo.webp",
-    "imageAlt": "Иллюстрация чёрно-серой складной подставки для телефона Сима-ленд"
+    "imageAlt": "Иллюстрация чёрно-серой складной подставки для телефона Сима-ленд",
+    "category": "tech"
   },
   {
     "id": "xiaomi-bhr9738gl-powerbank",
@@ -597,7 +626,8 @@
       "query": "Xiaomi BHR9738GL"
     },
     "image": "./xiaomi-bhr9738gl-powerbank-photo.webp",
-    "imageAlt": "Иллюстрация серого пауэрбанка Xiaomi BHR9738GL со встроенным кабелем"
+    "imageAlt": "Иллюстрация серого пауэрбанка Xiaomi BHR9738GL со встроенным кабелем",
+    "category": "tech"
   },
   {
     "id": "kotost-mega-toys-21",
@@ -619,7 +649,8 @@
       "query": "Котость Мега Тойс мягкая игрушка 21 см 1335511885"
     },
     "image": "./kotost-mega-toys-21-photo.webp",
-    "imageAlt": "Иллюстрация круглой трёхцветной мягкой игрушки «Котость», 21 см"
+    "imageAlt": "Иллюстрация круглой трёхцветной мягкой игрушки «Котость», 21 см",
+    "category": "toys"
   },
   {
     "id": "lit-feijoa-12x330",
@@ -638,7 +669,8 @@
       "sealedOnly": true
     },
     "image": "./lit-feijoa-12x330-photo.webp",
-    "imageAlt": "Банка лимонада LIT с фейхоа, в коробке 12 банок по 0,33 л"
+    "imageAlt": "Банка лимонада LIT с фейхоа, в коробке 12 банок по 0,33 л",
+    "category": "food"
   },
   {
     "id": "camelion-rgb-strip-20m",
@@ -658,6 +690,7 @@
       "query": "Camelion DSL-006 15684 20 м RGB"
     },
     "image": "./camelion-rgb-strip-20m-photo.webp",
-    "imageAlt": "Иллюстрация катушки Camelion из предложения на Яндекс Маркете"
+    "imageAlt": "Иллюстрация катушки Camelion из предложения на Яндекс Маркете",
+    "category": "home"
   }
 ]
