@@ -7,6 +7,15 @@ const el = (tag, cls, value) => {
 };
 const string = value => typeof value==='string' ? value.trim() : '';
 const money=new Intl.NumberFormat('ru-RU',{style:'currency',currency:'RUB',maximumFractionDigits:0});
+const number=new Intl.NumberFormat('ru-RU',{maximumFractionDigits:0});
+function linkPrice(link) {
+  if (Number.isFinite(link.price)&&link.price>0) return money.format(link.price);
+  const range=link.priceRange;
+  if (!Array.isArray(range)||range.length!==2) return '';
+  const [min,max]=range;
+  if (!Number.isFinite(min)||!Number.isFinite(max)||min<=0||min>=max) return '';
+  return number.format(min)+'–'+money.format(max);
+}
 function safeURL(value, local=false) {
   if (!string(value)) return null;
   try {
@@ -224,7 +233,7 @@ function card(item) {
     const links=defaultLink.concat(Array.isArray(item.links)?item.links:[]);
     const seen=new Set();
     const groups=new Map();
-    const headings={new:'Новое · Wi‑Fi',used:'Б/у на Авито · Wi‑Fi'};
+    const headings={new:'Новое · Wi‑Fi',used:'Б/у на Авито'};
     for (const link of links) {
       if (!link || !string(link.label)) continue;
       const href=safeURL(link.url);
@@ -233,7 +242,8 @@ function card(item) {
       const a=el('a','item-link');
       a.href=href;
       a.append(el('span','store-name',link.label.trim()));
-      if (Number.isFinite(link.price)&&link.price>0) a.append(el('span','store-price',money.format(link.price)));
+      const price=linkPrice(link);
+      if (price) a.append(el('span','store-price',price));
       a.append(glyph('M6 18 18 6M8 6h10v10'));
       const key=link.group==='new'||link.group==='used' ? link.group : '';
       if (!key) { group.append(a); continue; }
@@ -245,7 +255,7 @@ function card(item) {
       }
       groups.get(key).append(a);
     }
-    if (groups.has('used')) groups.get('used').append(el('p','shop-source','Цены б/у по данным продавца.'));
+    if (groups.has('used')) groups.get('used').append(el('p','shop-source','Ориентир по двум предложениям продавца.'));
     if (group.childElementCount) main.append(group);
   }
   article.append(main);

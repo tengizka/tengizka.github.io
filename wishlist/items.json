@@ -9,15 +9,12 @@
         "group": "new"
       },
       {
-        "label": "Авито · 128 ГБ",
-        "url": "https://www.avito.ru/items/8627024312",
-        "price": 34990,
-        "group": "used"
-      },
-      {
-        "label": "Авито · 256 ГБ",
-        "url": "https://www.avito.ru/items/8547067087",
-        "price": 39990,
+        "label": "Поиск на Авито",
+        "url": "https://www.avito.ru/moskva/planshety_i_elektronnye_knigi?q=iPad+11+%D0%B1%2F%D1%83",
+        "priceRange": [
+          34990,
+          39990
+        ],
         "group": "used"
       }
     ],
