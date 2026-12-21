@@ -228,7 +228,7 @@ function flipDevice(item,src,back) {
   paint();
   return button;
 }
-function card(item) {
+function card(item,onReceived) {
   const article=el('article','card');
   const src=safeURL(item.image,true);
   const back=safeURL(item.backImage,true);
@@ -251,7 +251,8 @@ function card(item) {
   const done=item.received===true;
   const canBook=/^[a-z0-9][a-z0-9-]{0,40}$/.test(string(item.id))&&!done&&item.reservable!==false;
   const badge=el('span','badge',done?'Подарили':''); if (done||canBook) main.append(badge);
-  main.append(el(done?'h3':'h2','',item.title));
+  const heading=el(done?'h3':'h2','',item.title);
+  main.append(heading);
   if (string(item.note)) main.append(el('p','card-note',item.note));
   if (Number.isFinite(item.price)&&item.price>0) main.append(el('p','card-note',money.format(item.price)));
   if (canBook) main.append(control(item,badge,()=>{
@@ -260,6 +261,8 @@ function card(item) {
     const focused=[shops,avito].some(node=>node?.contains(document.activeElement));
     shops?.remove();
     avito?.remove();
+    heading.replaceWith(el('h3','',item.title));
+    onReceived(article);
     if (focused) badge.focus();
   }));
   if (!done) {
@@ -352,7 +355,7 @@ function confirmedPrice(item) {
     && Number.isFinite(link.price) && link.price > 0 && safeURL(link.url));
   return priced.length ? Math.min(...priced.map(link => link.price)) : null;
 }
-function mountCatalog(items) {
+function mountCatalog(items, addReceived) {
   const toolbar = $('catalog-tools');
   const chips = $('category-chips');
   const sort = $('catalog-sort');
@@ -362,7 +365,13 @@ function mountCatalog(items) {
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   const playing = new Map();
   const entries = items.map((item, index) => {
-    const node = card(item);
+    const node = card(item, moved => {
+      const current = entries.findIndex(entry => entry.node === moved);
+      if (current === -1) return;
+      entries.splice(current, 1);
+      addReceived(item,moved);
+      render(false);
+    });
     const kind = categoryOf(item);
     node.dataset.category = kind;
     const pin = Number.isSafeInteger(item.listPin) && item.listPin > 0 ? item.listPin : Number.MAX_SAFE_INTEGER;
@@ -390,7 +399,20 @@ function mountCatalog(items) {
   }
   function render(animate) {
     const ordered = [...entries].sort(compare);
-    for (const [key, button] of controls) button.setAttribute('aria-pressed', String(active === key));
+    const remaining = new Set(entries.map(entry => entry.kind));
+    if (active !== 'all' && !remaining.has(active)) active = 'all';
+    const focusInToolbar = toolbar.contains(document.activeElement);
+    for (const [key, button] of controls) {
+      button.hidden = key !== 'all' && !remaining.has(key);
+      button.setAttribute('aria-pressed', String(active === key));
+      if (button.hidden && button === document.activeElement) controls.get('all')?.focus();
+    }
+    toolbar.hidden = !entries.length;
+    if (toolbar.hidden && focusInToolbar) {
+      const target = $('received-title');
+      target.tabIndex = -1;
+      target.focus();
+    }
     stopMotion();
     let shown = 0;
     for (const [index, entry] of ordered.entries()) {
@@ -404,6 +426,7 @@ function mountCatalog(items) {
     }
     list.hidden = !shown;
     empty.hidden = Boolean(shown);
+    if (!entries.length) empty.textContent = 'Пока новых желаний нет.';
     results.textContent = 'Показано: ' + shown;
     if (!animate || reduced.matches || typeof list.animate !== 'function') return;
     for (const {node} of ordered) {
@@ -432,7 +455,6 @@ function mountCatalog(items) {
     chips.append(button);
   }
   sort.addEventListener('change', () => render(true));
-  toolbar.hidden = false;
   render(false);
 }
 async function load() {
@@ -442,8 +464,18 @@ async function load() {
     const rows=await response.json(); if (!Array.isArray(rows)) throw new Error();
     const items=rows.filter(i=>i&&string(i.title));
     const open=items.filter(i=>i.received!==true); const done=items.filter(i=>i.received===true);
-    if (open.length) mountCatalog(open);
-    $('received-list').append(...done.map(card)); $('received').hidden=!done.length;
+    const receivedList=$('received-list');
+    const order=new Map(items.map((item,index)=>[item,index]));
+    const moved=new Map();
+    function addReceived(item,node) {
+      const index=order.get(item);
+      const before=[...receivedList.children].find(entry=>moved.get(entry)>index);
+      moved.set(node,index);
+      receivedList.insertBefore(node,before??null);
+      $('received').hidden=false;
+    }
+    for (const item of done) addReceived(item,card(item));
+    if (open.length) mountCatalog(open,addReceived);
     if (open.length) status.hidden=true;
     else status.textContent=done.length?'Пока новых желаний нет.':'Пока ничего не добавил.';
   } catch { status.textContent='Не получилось загрузить список. Попробуй обновить страницу.'; }
