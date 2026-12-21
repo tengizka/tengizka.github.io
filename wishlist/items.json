@@ -803,5 +803,22 @@
     "image": "./black-sports-headband-102527769571-photo.webp",
     "imageAlt": "Иллюстрация чёрной спортивной повязки на голову Hoth",
     "category": "wear"
+  },
+  {
+    "id": "bossin-oversize-pants-6095931942",
+    "title": "Штаны BOSSIN оверсайз",
+    "note": "если танцевать не научусь, хоть штаны будут красивые",
+    "links": [
+      {
+        "label": "Яндекс Маркет · 54 RU · 2 202 ₽ с Яндекс Пэй",
+        "url": "https://market.yandex.ru/card/shtany-bossin-100-khlopok-oversayz-dlya-trenirovok-i-tantsev/6095931942?do-waremd5=D2qVyY-zqbeCTA98BkKN4w"
+      }
+    ],
+    "avitoSearch": {
+      "query": "BOSSIN чёрные штаны оверсайз 54 для танцев"
+    },
+    "image": "./bossin-oversize-pants-6095931942-photo.webp",
+    "imageAlt": "Иллюстрация широких чёрных брюк BOSSIN с завязками на поясе",
+    "category": "wear"
   }
 ]
