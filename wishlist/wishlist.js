@@ -265,7 +265,10 @@ function card(item) {
       if (newPrices.length) {
         const amount=money.format(Math.min(...newPrices));
         const prefix=newPrices.length>1?'от ':'';
-        summary.append(el('span','summary-price',prefix+amount));
+        const price=el('span','summary-price');
+        if (valid.some(link=>link.group==='new'&&Number.isFinite(link.price)&&link.price>0)) price.append(el('span','summary-tag','Новый'));
+        price.append(el('span','summary-amount',prefix+amount));
+        summary.append(price);
       }
       summary.append(glyph('m6 9 6 6 6-6'));
       details.append(summary,group);main.append(details);
