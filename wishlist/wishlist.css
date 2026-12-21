@@ -52,3 +52,6 @@ h1,h2,h3,p{margin:0}h1{font:830 clamp(42px,8vw,101px)/1 var(--display);letter-sp
  .flip-device.is-spinning.is-paused .flip-inner{animation-play-state:paused}
 }
 @keyframes tablet-roll{from{transform:rotateY(0deg)}to{transform:rotateY(360deg)}}
+
+.shop-group+.shop-group{margin-top:7px}.shop-heading{color:var(--ink);font-size:12px;font-weight:780}.shop-source{color:var(--muted);font-size:11px;margin-top:-3px}
+.shop-group .item-link{min-height:36px}

@@ -1,7 +1,32 @@
 [
   {
     "title": "iPad 11″",
-    "links": [],
+    "links": [
+      {
+        "label": "Onliners · 128 ГБ",
+        "url": "https://onliners.ru/plansheti/planshety-apple-ipad/ipad/ipad-11/planshet-apple-ipad-11-2025-wi-fi-128-gb-silver-serebristyy/",
+        "price": 41880,
+        "group": "new"
+      },
+      {
+        "label": "Kriks · 128 ГБ",
+        "url": "https://kriks.store/planshet-apple-ipad-11-128-gb-a16-2025-wi-fi-serebristyy-silver",
+        "price": 43990,
+        "group": "new"
+      },
+      {
+        "label": "Авито · 128 ГБ",
+        "url": "https://www.avito.ru/items/8627024312",
+        "price": 34990,
+        "group": "used"
+      },
+      {
+        "label": "Авито · 256 ГБ",
+        "url": "https://www.avito.ru/items/8547067087",
+        "price": 39990,
+        "group": "used"
+      }
+    ],
     "id": "ipad",
     "image": "./tablet.svg",
     "note": "Хочу iPad для заметок, идей и работы в дороге.",

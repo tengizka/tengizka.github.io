@@ -223,6 +223,8 @@ function card(item) {
     const defaultLink=item.url ? [{label:'Посмотреть',url:item.url}] : [];
     const links=defaultLink.concat(Array.isArray(item.links)?item.links:[]);
     const seen=new Set();
+    const groups=new Map();
+    const headings={new:'Новое · Wi‑Fi',used:'Б/у на Авито · Wi‑Fi'};
     for (const link of links) {
       if (!link || !string(link.label)) continue;
       const href=safeURL(link.url);
@@ -233,8 +235,17 @@ function card(item) {
       a.append(el('span','store-name',link.label.trim()));
       if (Number.isFinite(link.price)&&link.price>0) a.append(el('span','store-price',money.format(link.price)));
       a.append(glyph('M6 18 18 6M8 6h10v10'));
-      group.append(a);
+      const key=link.group==='new'||link.group==='used' ? link.group : '';
+      if (!key) { group.append(a); continue; }
+      if (!groups.has(key)) {
+        const section=el('div','shop-group');
+        section.setAttribute('role','group');section.setAttribute('aria-label',headings[key]);
+        section.append(el('p','shop-heading',headings[key]));
+        group.append(section);groups.set(key,section);
+      }
+      groups.get(key).append(a);
     }
+    if (groups.has('used')) groups.get('used').append(el('p','shop-source','Цены б/у по данным продавца.'));
     if (group.childElementCount) main.append(group);
   }
   article.append(main);
