@@ -620,5 +620,24 @@
     },
     "image": "./kotost-mega-toys-21-photo.webp",
     "imageAlt": "Иллюстрация круглой трёхцветной мягкой игрушки «Котость», 21 см"
+  },
+  {
+    "id": "lit-feijoa-12x330",
+    "title": "Лимонад LIT с фейхоа, 12×0,33 л",
+    "note": "да, именно фейхоа. нет, не надо брать другой вкус",
+    "links": [
+      {
+        "label": "Яндекс Маркет · коробка 12 банок",
+        "url": "https://market.yandex.ru/card/limonad-lit-energy-lit-enerdzhi-feijoa-feykhoa-033-l-kh-12-banok/4487014004?do-waremd5=VF-88o6LM7Y8VgaY3DBFsA",
+        "price": 1315,
+        "group": "new"
+      }
+    ],
+    "avitoSearch": {
+      "query": "LIT Energy Feijoa фейхоа 12 0.33 запечатанная коробка",
+      "sealedOnly": true
+    },
+    "image": "./lit-feijoa-12x330-photo.webp",
+    "imageAlt": "Банка лимонада LIT с фейхоа, в коробке 12 банок по 0,33 л"
   }
 ]
