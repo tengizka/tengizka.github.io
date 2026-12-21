@@ -730,5 +730,22 @@
     "image": "./black-knit-scarf-6102968334-photo.webp",
     "imageAlt": "Иллюстрация длинного чёрного шарфа SELA, вязаного в рубчик",
     "category": "wear"
+  },
+  {
+    "id": "berserk-brand-pendant-1459241028",
+    "title": "Кулон «Берсерк: Клеймо жертвы»",
+    "note": "будто мне в жизни без клейма приключений не хватало",
+    "links": [
+      {
+        "label": "Цена на Ozon",
+        "url": "https://www.ozon.ru/product/kulon-berserk-kleymo-zhertvy-1459241028/?is_apparel_size_selected=true"
+      }
+    ],
+    "avitoSearch": {
+      "query": "Берсерк Клеймо жертвы кулон"
+    },
+    "image": "./berserk-brand-pendant-1459241028-photo.webp",
+    "imageAlt": "Иллюстрация кулона «Берсерк: Клеймо жертвы»",
+    "category": "wear"
   }
 ]
