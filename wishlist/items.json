@@ -376,5 +376,30 @@
     },
     "image": "./dji-osmo-pocket-4p-black-photo.webp",
     "imageAlt": "Иллюстрация двухобъективной камеры DJI Osmo Pocket 4P Black"
+  },
+  {
+    "id": "soyuz-023-malfa",
+    "title": "Микрофон Союз 023 Malfa",
+    "note": "пора писать не только войсы блять",
+    "links": [
+      {
+        "label": "Яндекс Маркет",
+        "url": "https://market.yandex.ru/card/mikrofon-studiynyy-kondensatornyy-soyuz-023-malfa/5956822621?do-waremd5=8Vk-xW3OkmUryL5sJPXxrw"
+      },
+      {
+        "label": "Muzrum · 023 Malfa",
+        "url": "https://www.muzrum.ru/catalog/pro_audio/mikrofony/studiynye/studiynyy_mikrofon_soyuz_023_malfa_soyuz/",
+        "price": 149990
+      },
+      {
+        "label": "Производитель · 023 Malfa",
+        "url": "https://soyuzmicrophones.com/ru/023-series"
+      }
+    ],
+    "avitoSearch": {
+      "url": "https://www.avito.ru/moskva?q=%D0%A1%D0%BE%D1%8E%D0%B7%20023%20Malfa"
+    },
+    "image": "./soyuz-023-malfa-photo.webp",
+    "imageAlt": "Иллюстрация конденсаторного студийного микрофона Союз 023 Malfa"
   }
 ]
