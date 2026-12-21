@@ -264,5 +264,29 @@
     ],
     "image": "./yoshiro-air-fryer-photo.webp",
     "imageAlt": "Иллюстрация чёрного аэрогриля Yoshiro YAF-F9014"
+  },
+  {
+    "id": "canon-powershot-sx510-hs",
+    "title": "Canon PowerShot SX510 HS",
+    "note": "хочу фотик, а то айфон заебался за двоих работать",
+    "links": [
+      {
+        "label": "Яндекс Маркет · уточнить состояние",
+        "url": "https://market.yandex.ru/card/canon-powershot-sx510-hs-black-tsifrovoy-kompaktnyy-fotoapparat/4618875111?do-waremd5=1YXoBJZIKGr9ubUWA6lCxg",
+        "price": 30902
+      },
+      {
+        "label": "BmFoto · уточнить состояние",
+        "url": "https://bmfoto.ru/canon-powershot-sx510-is/",
+        "price": 17990
+      },
+      {
+        "label": "Найти б/у на Авито",
+        "url": "https://www.avito.ru/moskva?q=Canon%20PowerShot%20SX510%20HS",
+        "group": "used"
+      }
+    ],
+    "image": "./canon-powershot-sx510-hs-photo.webp",
+    "imageAlt": "Иллюстрация чёрного фотоаппарата Canon PowerShot SX510 HS"
   }
 ]
