@@ -19,10 +19,9 @@
       }
     ],
     "id": "ipad",
-    "image": "./tablet.svg",
+    "image": "./ipad-front.webp",
     "note": "Хочу iPad для заметок, идей и работы в дороге.",
-    "stillImage": "./tablet.svg#still",
-    "backImage": "./tablet-back.svg",
+    "backImage": "./ipad-back.webp",
     "shopLabels": {
       "new": "Новое · Wi‑Fi",
       "used": "Б/у на Авито"
@@ -55,7 +54,8 @@
     "shopLabels": {
       "used": "Б/у на Авито"
     },
-    "image": "./dji-mic-3.svg"
+    "image": "./dji-mic-3-photo.webp",
+    "imageAlt": "Иллюстрация микрофона и приёмника DJI Mic 3"
   },
   {
     "title": "Военный билет",
