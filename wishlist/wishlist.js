@@ -291,9 +291,10 @@ function card(item) {
     }
     if (avitoHref) {
       const row=el('div','avito-row');
-      const search=el('a','avito-search','Найти б/у на Авито');
+      const searchLabel=avito.sealedOnly===true?'Найти запечатанное на Авито':'Найти б/у на Авито';
+      const search=el('a','avito-search',searchLabel);
       search.href=avitoHref;search.target='_blank';search.rel='noopener noreferrer';
-      search.setAttribute('aria-label','Найти б/у на Авито: '+item.title);
+      search.setAttribute('aria-label',searchLabel+': '+item.title);
       search.append(glyph('M6 18 18 6M8 6h10v10'));
       row.append(search);
       const price=linkPrice(avito);
