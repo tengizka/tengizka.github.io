@@ -820,5 +820,22 @@
     "image": "./bossin-oversize-pants-6095931942-photo.webp",
     "imageAlt": "Иллюстрация широких чёрных брюк BOSSIN с завязками на поясе",
     "category": "wear"
+  },
+  {
+    "id": "baseus-mvp2-lightning-1m-4711191885",
+    "title": "Кабель Baseus MVP 2, USB‑C → Lightning",
+    "note": "чтоб заряжать айфон и не ломать провод об руку",
+    "links": [
+      {
+        "label": "Яндекс Маркет · 1 м, 20 Вт · 543 ₽ с Яндекс Пэй",
+        "url": "https://market.yandex.ru/card/kabel-dlya-ayfona-baseus-mvp-2-elbow-shaped-type-c-to-lightning-1-metra-20-vt---black/4711191885?do-waremd5=6TpuR_ZiyAWOmNToZtCCqg"
+      }
+    ],
+    "avitoSearch": {
+      "query": "Baseus MVP 2 Elbow USB-C Lightning 1 м 20 Вт чёрный"
+    },
+    "image": "./baseus-mvp2-lightning-1m-4711191885-photo.webp",
+    "imageAlt": "Иллюстрация чёрного кабеля Baseus MVP 2 USB‑C → Lightning с угловым коннектором",
+    "category": "tech"
   }
 ]
