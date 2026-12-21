@@ -96,7 +96,7 @@ function control({id,title}, badge, markReceived) {
   }
   function showReceived() {
     const focused=region.contains(document.activeElement);
-    mode='received'; confirming=false; pending=false;
+    mode='received'; confirming=false; pending=false; ++revision;
     clearToken(id);
     draw();
     message.textContent='';
@@ -107,9 +107,11 @@ function control({id,title}, badge, markReceived) {
     if (pending || mode==='received') return;
     const seq=++revision;
     const next=await getMode().catch(()=>'unavailable');
-    if (seq!==revision || pending || mode==='received') return;
+    if (mode==='received') return;
+    // The terminal state is monotonic, even if an older request reports it later.
     if (next==='received') { showReceived(); return; }
-    if (!confirming && mode!==next) { mode=next; draw(); }
+    if (seq!==revision || pending || confirming) return;
+    if (mode!==next) { mode=next; draw(); }
   }
   function button(text, cls, fire) {
     const node=el('button','btn '+cls,text); node.type='button';
@@ -175,8 +177,10 @@ function control({id,title}, badge, markReceived) {
         }
       }
     } catch { /* Verify the persisted result before offering another try. */ }
+    if (mode==='received') return;
     if (!result) {
       result=await getMode().catch(()=>'unavailable');
+      if (mode==='received') return;
       if (!release&&result==='mine') note='Готово, бронь на 30 дней.';
       else if (release&&result==='available') note='Бронь снята.';
       else note='Не получилось. Попробуй ещё раз.';
