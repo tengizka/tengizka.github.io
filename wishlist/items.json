@@ -15,6 +15,7 @@
     ],
     "id": "ipad",
     "image": "./tablet.svg",
-    "note": "Хочу iPad для заметок, идей и работы в дороге."
+    "note": "Хочу iPad для заметок, идей и работы в дороге.",
+    "stillImage": "./tablet.svg#still"
   }
 ]

@@ -29,3 +29,12 @@ h1,h2,h3,p{margin:0}h1{font:830 clamp(42px,8vw,101px)/1 var(--display);letter-sp
 .received{margin-top:42px}.received>h2{font:720 clamp(24px,3.8vw,42px)/1.15 var(--display);margin-bottom:13px}
 @media(max-width:850px){.wrap{width:calc(100% - 48px)}}
 @media(max-width:650px){.wrap{width:calc(100% - 38px)}.bar{min-height:57px}.back{font-size:12px}.card{grid-template-columns:1fr;gap:0}.card figure{margin-inline:-6px}.card img{width:min(100%,375px);max-height:clamp(181px,58vw,247px);height:auto}.card-body{padding:0 0 12px}.item-links{margin-top:10px}.item-link{min-height:42px}}
+
+@media (prefers-reduced-motion:no-preference){
+ .card img{transition:transform 240ms cubic-bezier(.2,.8,.2,1)}
+ .card:focus-within img{transform:translateY(-5px)}
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+ .card:hover img{transform:translateY(-5px)}
+}
+.card picture{display:contents}

@@ -160,7 +160,13 @@ function card(item) {
     const figure=el('figure'); const img=el('img');
     img.alt=string(item.imageAlt); img.decoding='async'; img.width=520; img.height=375;
     img.addEventListener('error',()=>figure.remove(),{once:true});
-    img.src=src; figure.append(img); article.append(figure);
+    const still=safeURL(item.stillImage,true);
+    if (still) {
+      const picture=el('picture'); const source=el('source');
+      source.media='(prefers-reduced-motion: reduce)'; source.srcset=still;
+      picture.append(source,img); figure.append(picture);
+    } else figure.append(img);
+    img.src=src; article.append(figure);
   }
   const main=el('div','card-body');
   const done=item.received===true;
