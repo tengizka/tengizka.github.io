@@ -60,12 +60,13 @@
   {
     "title": "Военный билет",
     "note": "Это шутка.",
-    "image": "./red-booklet.svg"
+    "image": "./red-booklet-photo.webp",
+    "imageAlt": "Закрытая бордовая книжка без надписей"
   },
   {
     "title": "Водительские права",
     "note": "Обучение на категорию B в Мытищах.",
-    "image": "./driving.svg",
+    "image": "./driving-photo.webp",
     "linksLabel": "Где учиться на категорию B",
     "links": [
       {
@@ -78,6 +79,7 @@
         "price": 57000,
         "url": "https://mytischi-dosaaf.ru/obuchenie/kategoriya-b"
       }
-    ]
+    ],
+    "imageAlt": "Руки водителя на руле"
   }
 ]
