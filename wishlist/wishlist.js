@@ -17,7 +17,7 @@ function safeURL(value, local=false) {
   } catch { return null; }
 }
 
-const API='/wishlist/api/reservations/';
+const API='https://tengiz-wishlist-reservations.cakashkinkakashka.workers.dev/wishlist/api/reservations/';
 const refreshers=[];
 async function request(path, init={}) {
   const controller=new AbortController();
