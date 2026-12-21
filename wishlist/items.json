@@ -837,5 +837,21 @@
     "image": "./baseus-mvp2-lightning-1m-4711191885-photo.webp",
     "imageAlt": "Иллюстрация чёрного кабеля Baseus MVP 2 USB‑C → Lightning с угловым коннектором",
     "category": "tech"
+  },
+  {
+    "id": "unilatex-ultra-thin-144-102196843517",
+    "title": "Unilatex Ultra Thin, 144 шт.",
+    "note": "да, 144. цена за коробку, не за штуку",
+    "links": [
+      {
+        "label": "Яндекс Маркет · коробка 144 шт.",
+        "url": "https://market.yandex.ru/card/unilatex-prezervativy-unilatex-ultra-thin-144-sht-ultratonkiye/102196843517?do-waremd5=O9azuXx3y2hKpmbrB7FfcQ",
+        "group": "new",
+        "price": 2423
+      }
+    ],
+    "image": "./unilatex-ultra-thin-144-102196843517-photo.webp",
+    "imageAlt": "Иллюстрация закрытой коробки Unilatex Ultra Thin, 144 шт.",
+    "category": "care"
   }
 ]
