@@ -510,5 +510,37 @@
     },
     "image": "./tumbly-teddy-sweater-photo.webp",
     "imageAlt": "Иллюстрация медово-коричневого мишки Tumbly в чёрном свитере"
+  },
+  {
+    "id": "don-veneziani-hoodie-6452733047",
+    "title": "Худи DON VENEZIANI, L",
+    "note": "ещё одна худи, будто у меня есть место в шкафу",
+    "links": [
+      {
+        "label": "Цена на Ozon · светло-серое, L / 54–56",
+        "url": "https://www.ozon.ru/product/hudi-don-veneziani-6452733047/"
+      }
+    ],
+    "avitoSearch": {
+      "query": "DON VENEZIANI VIVRE LA VE 54-56 светло-серое худи"
+    },
+    "image": "./don-veneziani-hoodie-6452733047-photo.webp",
+    "imageAlt": "Иллюстрация светло-серого худи DON VENEZIANI с бордовым принтом"
+  },
+  {
+    "id": "lorrolab-wide-trousers-5489864857",
+    "title": "Широкие брюки LORROLAB, 52",
+    "note": "наконец-то штаны в которых можно нормально сесть",
+    "links": [
+      {
+        "label": "Цена на Ozon · чёрные 1101, RU 52 / 2XL",
+        "url": "https://www.ozon.ru/product/bryuki-shirokie-lorrolab-5489864857/"
+      }
+    ],
+    "avitoSearch": {
+      "query": "LORROLAB 1101 чёрные широкие брюки 52 2XL"
+    },
+    "image": "./lorrolab-wide-trousers-5489864857-photo.webp",
+    "imageAlt": "Иллюстрация чёрных широких брюк LORROLAB 1101"
   }
 ]
