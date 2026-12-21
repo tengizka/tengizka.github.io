@@ -70,7 +70,7 @@ function glyph(shape) {
   path.setAttribute('d',shape);
   svg.append(path); return svg;
 }
-function control({id,title}, badge) {
+function control({id,title}, badge, markReceived) {
   const region=el('div','action');
   const panel=el('div');
   const message=el('p','action-message'); message.setAttribute('role','status');
@@ -80,7 +80,7 @@ function control({id,title}, badge) {
   const path=API+encodeURIComponent(id);
   const label={
     loading:'Проверяю бронь…', unavailable:'Статус недоступен',
-    available:'Свободно', mine:'Твоя бронь', reserved:'Забронировано'
+    available:'Свободно', mine:'Твоя бронь', reserved:'Забронировано', received:'Подарили'
   };
   badge.setAttribute('role','status');
   badge.tabIndex=-1;
@@ -91,14 +91,25 @@ function control({id,title}, badge) {
     if (!response.ok) throw new Error('status');
     const data=await response.json();
     if (typeof data.reserved!=='boolean') throw new Error('payload');
+    if (data.received===true) return 'received';
     return data.reserved ? (token&&data.mine===true ? 'mine' : 'reserved') : 'available';
   }
+  function showReceived() {
+    const focused=region.contains(document.activeElement);
+    mode='received'; confirming=false; pending=false;
+    clearToken(id);
+    draw();
+    message.textContent='';
+    markReceived();
+    if (focused) badge.focus();
+  }
   async function refresh() {
-    if (pending || confirming) return;
+    if (pending || mode==='received') return;
     const seq=++revision;
     const next=await getMode().catch(()=>'unavailable');
-    if (seq!==revision || pending || confirming) return;
-    if (mode!==next) { mode=next; draw(); }
+    if (seq!==revision || pending || mode==='received') return;
+    if (next==='received') { showReceived(); return; }
+    if (!confirming && mode!==next) { mode=next; draw(); }
   }
   function button(text, cls, fire) {
     const node=el('button','btn '+cls,text); node.type='button';
@@ -113,7 +124,7 @@ function control({id,title}, badge) {
       mainButton=button('Проверить ещё раз','btn-secondary',()=>{mode='loading';draw();void refresh();});
       panel.append(mainButton); return;
     }
-    if (['reserved','loading'].includes(mode)) return;
+    if (['reserved','loading','received'].includes(mode)) return;
     const release=mode==='mine';
     if (!confirming) {
       mainButton=button(release?'Снять бронь':'Забронировать',release?'btn-secondary':'btn-primary',()=>{
@@ -123,7 +134,7 @@ function control({id,title}, badge) {
       panel.append(mainButton); return;
     }
     const box=el('div','confirm'); box.setAttribute('role','group');
-    const prompt=release?'Снять бронь с '+title+'?':'Забронировать '+title+'?';
+    const prompt=release?'Снять бронь с '+title+'?':'Забронировать '+title+' на 30 дней?';
     box.setAttribute('aria-label',prompt);
     box.append(el('p','confirm-title',prompt));
     const actions=el('div','confirm-tools');
@@ -137,7 +148,7 @@ function control({id,title}, badge) {
     confirming=false; draw(); mainButton?.focus();
   }
   async function submit(release) {
-    if (pending) return;
+    if (pending || mode==='received') return;
     let token=tokenFor(id);
     if (!token && !release) {
       try { token=createToken(id); } catch {
@@ -155,17 +166,22 @@ function control({id,title}, badge) {
       });
       if (response.ok) {
         result=release?'available':'mine';
-        note=release?'Бронь снята.':'Готово, подарок за тобой.';
-      } else if (response.status===409 && !release) {
-        result='reserved'; note='Этот подарок уже забронировали.';
+        note=release?'Бронь снята.':'Готово, бронь на 30 дней.';
+      } else if (response.status===409) {
+        const conflict=await response.json().catch(()=>null);
+        if (conflict?.received===true) result='received';
+        else if (!release) {
+          result='reserved'; note='Этот подарок уже забронировали.';
+        }
       }
     } catch { /* Verify the persisted result before offering another try. */ }
     if (!result) {
       result=await getMode().catch(()=>'unavailable');
-      if (!release&&result==='mine') note='Готово, подарок за тобой.';
+      if (!release&&result==='mine') note='Готово, бронь на 30 дней.';
       else if (release&&result==='available') note='Бронь снята.';
       else note='Не получилось. Попробуй ещё раз.';
     }
+    if (result==='received') { showReceived(); badge.focus(); return; }
     if (release&&result==='available') clearToken(id);
     mode=result; confirming=false; pending=false; draw(); message.textContent=note;
     (mainButton||badge).focus();
@@ -238,7 +254,14 @@ function card(item) {
   main.append(el(done?'h3':'h2','',item.title));
   if (string(item.note)) main.append(el('p','card-note',item.note));
   if (Number.isFinite(item.price)&&item.price>0) main.append(el('p','card-note',money.format(item.price)));
-  if (canBook) main.append(control(item,badge));
+  if (canBook) main.append(control(item,badge,()=>{
+    const shops=main.querySelector('.store-details');
+    const avito=main.querySelector('.avito-row');
+    const focused=[shops,avito].some(node=>node?.contains(document.activeElement));
+    shops?.remove();
+    avito?.remove();
+    if (focused) badge.focus();
+  }));
   if (!done) {
     const group=el('div','item-links'); group.setAttribute('role','group');group.setAttribute('aria-label',string(item.linksLabel)||'Где купить: '+item.title);
     const defaultLink=item.url ? [{label:'Посмотреть',url:item.url}] : [];
