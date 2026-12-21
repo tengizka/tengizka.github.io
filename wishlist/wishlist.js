@@ -153,10 +153,52 @@ function control({id,title}, badge) {
   draw(); refreshers.push(refresh); void refresh();
   return region;
 }
+function deviceSide(src,still) {
+  const img=el('img');img.alt='';img.decoding='async';img.width=520;img.height=375;
+  if (!still) { img.src=src;return img; }
+  const picture=el('picture');const source=el('source');
+  source.media='(prefers-reduced-motion: reduce)';source.srcset=still;
+  picture.append(source,img);img.src=src;return picture;
+}
+function flipDevice(item,src,back) {
+  const button=el('button','flip-device');button.type='button';
+  const inner=el('span','flip-inner');
+  const front=el('span','flip-face flip-front');
+  const rear=el('span','flip-face flip-back');
+  front.setAttribute('aria-hidden','true');rear.setAttribute('aria-hidden','true');
+  front.append(deviceSide(src,safeURL(item.stillImage,true)));rear.append(deviceSide(back));
+  inner.append(front,rear);button.append(inner);
+
+  const mobile=matchMedia('(hover: none) and (pointer: coarse) and (prefers-reduced-motion: no-preference)');
+  let rearShown=false, paused=false;
+  function paint() {
+    button.classList.toggle('is-spinning',mobile.matches);
+    button.classList.toggle('is-paused',mobile.matches&&paused);
+    if (mobile.matches) {
+      button.removeAttribute('aria-pressed');
+      button.setAttribute('aria-label',(paused?'Продолжить вращение ':'Остановить вращение ')+item.title);
+    } else {
+      button.setAttribute('aria-pressed',String(rearShown));
+      button.setAttribute('aria-label','Показать заднюю сторону '+item.title);
+    }
+  }
+  button.addEventListener('click',()=>{
+    if (mobile.matches) paused=!paused;
+    else rearShown=!rearShown;
+    paint();
+  });
+  mobile.addEventListener('change',paint);
+  paint();
+  return button;
+}
 function card(item) {
   const article=el('article','card');
   const src=safeURL(item.image,true);
-  if (src) {
+  const back=safeURL(item.backImage,true);
+  if (src&&back) {
+    const figure=el('figure','flip-figure');
+    figure.append(flipDevice(item,src,back));article.append(figure);
+  } else if (src) {
     const figure=el('figure'); const img=el('img');
     img.alt=string(item.imageAlt); img.decoding='async'; img.width=520; img.height=375;
     img.addEventListener('error',()=>figure.remove(),{once:true});
@@ -181,6 +223,8 @@ function card(item) {
     const defaultLink=item.url ? [{label:'Посмотреть',url:item.url}] : [];
     const links=defaultLink.concat(Array.isArray(item.links)?item.links:[]);
     const seen=new Set();
+    const groups=new Map();
+    const headings={new:'Новое · Wi‑Fi',used:'Б/у на Авито · Wi‑Fi'};
     for (const link of links) {
       if (!link || !string(link.label)) continue;
       const href=safeURL(link.url);
@@ -191,8 +235,17 @@ function card(item) {
       a.append(el('span','store-name',link.label.trim()));
       if (Number.isFinite(link.price)&&link.price>0) a.append(el('span','store-price',money.format(link.price)));
       a.append(glyph('M6 18 18 6M8 6h10v10'));
-      group.append(a);
+      const key=link.group==='new'||link.group==='used' ? link.group : '';
+      if (!key) { group.append(a); continue; }
+      if (!groups.has(key)) {
+        const section=el('div','shop-group');
+        section.setAttribute('role','group');section.setAttribute('aria-label',headings[key]);
+        section.append(el('p','shop-heading',headings[key]));
+        group.append(section);groups.set(key,section);
+      }
+      groups.get(key).append(a);
     }
+    if (groups.has('used')) groups.get('used').append(el('p','shop-source','Цены б/у по данным продавца.'));
     if (group.childElementCount) main.append(group);
   }
   article.append(main);

@@ -1,21 +1,30 @@
 [
   {
-    "title": "iPad",
+    "title": "iPad 11″",
     "links": [
       {
-        "label": "Air · AppleGeeks",
-        "url": "https://applegeeks.ru/apple-ipad-air-11-2024-256gb-wi-fi-cellular-space-gray/",
-        "price": 62670
+        "label": "a:store · 128 ГБ",
+        "url": "https://astoredirect.ru/catalog/product/ipad-11-a16-128gb-silver-wi-fi",
+        "price": 39800,
+        "group": "new"
       },
       {
-        "label": "Pro · i‑Space",
-        "url": "https://i-space.ru/ipad/ipad-pro-11-m4-2024/apple-ipad-pro-11-2024-256-gb-wi-fi-cellular-chernyy-kosmos/",
-        "price": 89790
+        "label": "Авито · 128 ГБ",
+        "url": "https://www.avito.ru/items/8627024312",
+        "price": 34990,
+        "group": "used"
+      },
+      {
+        "label": "Авито · 256 ГБ",
+        "url": "https://www.avito.ru/items/8547067087",
+        "price": 39990,
+        "group": "used"
       }
     ],
     "id": "ipad",
     "image": "./tablet.svg",
     "note": "Хочу iPad для заметок, идей и работы в дороге.",
-    "stillImage": "./tablet.svg#still"
+    "stillImage": "./tablet.svg#still",
+    "backImage": "./tablet-back.svg"
   }
 ]
