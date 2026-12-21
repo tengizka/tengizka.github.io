@@ -342,12 +342,13 @@ function mountCatalog(items) {
     const node = card(item);
     const kind = categoryOf(item);
     node.dataset.category = kind;
-    return {node, kind, index, price:confirmedPrice(item)};
+    const pin = Number.isSafeInteger(item.listPin) && item.listPin > 0 ? item.listPin : Number.MAX_SAFE_INTEGER;
+    return {node, kind, index, pin, price:confirmedPrice(item)};
   });
   const present = new Set(entries.map(entry => entry.kind));
   const controls = new Map();
   let active = 'all';
-  sort.value = 'newest';
+  sort.value = 'list';
   function stopMotion() {
     for (const animation of playing.values()) animation.cancel();
     playing.clear();
@@ -355,6 +356,7 @@ function mountCatalog(items) {
   reduced.addEventListener?.('change', () => { if (reduced.matches) stopMotion(); });
   function compare(a, b) {
     const order = sort.value;
+    if (order === 'list') return a.pin - b.pin || a.index - b.index;
     if (order === 'newest') return b.index - a.index;
     if (a.price === null || b.price === null) {
       if (a.price === b.price) return b.index - a.index;
