@@ -26,7 +26,10 @@
       "new": "Новое · Wi‑Fi",
       "used": "Б/у на Авито"
     },
-    "usedPriceNote": "Ориентир по двум предложениям продавца."
+    "usedPriceNote": "Ориентир по двум предложениям продавца.",
+    "avitoSearch": {
+      "url": "https://www.avito.ru/moskva/planshety_i_elektronnye_knigi?q=iPad+11+%D0%B1%2F%D1%83"
+    }
   },
   {
     "id": "dji-mic-3",
@@ -55,7 +58,10 @@
       "used": "Б/у на Авито"
     },
     "image": "./dji-mic-3-photo.webp",
-    "imageAlt": "Иллюстрация микрофона и приёмника DJI Mic 3"
+    "imageAlt": "Иллюстрация микрофона и приёмника DJI Mic 3",
+    "avitoSearch": {
+      "url": "https://www.avito.ru/moskva/audio_i_video?q=DJI%20Mic%203%20%D0%B1%2F%D1%83"
+    }
   },
   {
     "title": "Военный билет",
@@ -95,7 +101,10 @@
     ],
     "id": "wristwatch-42mm",
     "image": "./watch-gambling-table-photo.webp",
-    "imageAlt": "Иллюстрация серебристых часов Gambling Table"
+    "imageAlt": "Иллюстрация серебристых часов Gambling Table",
+    "avitoSearch": {
+      "query": "Gambling Table Silver 42 мм часы"
+    }
   },
   {
     "title": "Яйцеварка Kitfort КТ‑6936",
@@ -116,7 +125,10 @@
     "id": "kitfort-kt-6936",
     "note": "каждый раз гуглю сколько варить яйца, заебало",
     "image": "./kitfort-kt-6936-photo.webp",
-    "imageAlt": "Иллюстрация яйцеварки Kitfort КТ‑6936"
+    "imageAlt": "Иллюстрация яйцеварки Kitfort КТ‑6936",
+    "avitoSearch": {
+      "query": "Kitfort КТ-6936 яйцеварка"
+    }
   },
   {
     "title": "Шапка-ушанка Skully Trapper",
@@ -135,7 +147,10 @@
     ],
     "id": "skully-trapper-168-grey",
     "image": "./skully-trapper-photo.webp",
-    "imageAlt": "Иллюстрация серой ушанки Skully Trapper"
+    "imageAlt": "Иллюстрация серой ушанки Skully Trapper",
+    "avitoSearch": {
+      "query": "Skully Trapper LFM-168 Grey"
+    }
   },
   {
     "title": "Behringer U‑PHORIA Studio",
@@ -155,7 +170,10 @@
     ],
     "id": "behringer-u-phoria-studio",
     "image": "./behringer-u-phoria-photo.webp",
-    "imageAlt": "Иллюстрация комплекта для звукозаписи Behringer U‑PHORIA Studio"
+    "imageAlt": "Иллюстрация комплекта для звукозаписи Behringer U‑PHORIA Studio",
+    "avitoSearch": {
+      "query": "Behringer U-PHORIA STUDIO UM2"
+    }
   },
   {
     "title": "Акустический экран",
@@ -169,7 +187,10 @@
     ],
     "id": "acoustic-screen-3-panel",
     "image": "./acoustic-screen-photo.webp",
-    "imageAlt": "Иллюстрация трёхсекционного акустического экрана на стойке"
+    "imageAlt": "Иллюстрация трёхсекционного акустического экрана на стойке",
+    "avitoSearch": {
+      "query": "акустический экран для микрофона 3 секции напольная стойка"
+    }
   },
   {
     "title": "Наушники COMMO Immersive",
@@ -189,7 +210,10 @@
     ],
     "id": "commo-immersive-milky",
     "image": "./commo-immersive-photo.webp",
-    "imageAlt": "Иллюстрация наушников COMMO Immersive в молочном цвете"
+    "imageAlt": "Иллюстрация наушников COMMO Immersive в молочном цвете",
+    "avitoSearch": {
+      "query": "COMMO Immersive ANC молочные"
+    }
   },
   {
     "title": "Сковорода для яиц",
@@ -203,7 +227,10 @@
     ],
     "id": "egg-pan-3-section",
     "image": "./egg-pan-photo.webp",
-    "imageAlt": "Иллюстрация трёхсекционной антипригарной сковороды"
+    "imageAlt": "Иллюстрация трёхсекционной антипригарной сковороды",
+    "avitoSearch": {
+      "query": "сковорода для яиц 3 секции деревянная ручка"
+    }
   },
   {
     "title": "Lunnen Ground 15",
@@ -223,7 +250,10 @@
     ],
     "id": "lunnen-ground-15-ll5fawl03",
     "image": "./lunnen-ground15-photo.webp",
-    "imageAlt": "Иллюстрация ноутбука Lunnen Ground 15 в цвете Silver Sea"
+    "imageAlt": "Иллюстрация ноутбука Lunnen Ground 15 в цвете Silver Sea",
+    "avitoSearch": {
+      "query": "Lunnen Ground 15 LL5FAWL03"
+    }
   },
   {
     "title": "Кепка Bordshop1 Hello",
@@ -236,7 +266,10 @@
     "id": "bordshop1-hello-red",
     "image": "./cap-placeholder.svg",
     "imageAlt": "Условный значок кепки, не фото товара",
-    "note": "когда кудри меня нахуй не слушаются"
+    "note": "когда кудри меня нахуй не слушаются",
+    "avitoSearch": {
+      "query": "Бордшоп1 Hello my name is кепка чёрная"
+    }
   },
   {
     "id": "sport-socks-10-pairs",
@@ -249,7 +282,10 @@
       }
     ],
     "image": "./white-crew-socks-photo.webp",
-    "imageAlt": "Иллюстрация комплекта белых высоких носков"
+    "imageAlt": "Иллюстрация комплекта белых высоких носков",
+    "avitoSearch": {
+      "query": "Новомосковский трикотаж носки белые 43–45 10 пар"
+    }
   },
   {
     "id": "yoshiro-yaf-f9014",
@@ -263,7 +299,10 @@
       }
     ],
     "image": "./yoshiro-air-fryer-photo.webp",
-    "imageAlt": "Иллюстрация чёрного аэрогриля Yoshiro YAF-F9014"
+    "imageAlt": "Иллюстрация чёрного аэрогриля Yoshiro YAF-F9014",
+    "avitoSearch": {
+      "query": "Yoshiro YAF-F9014"
+    }
   },
   {
     "id": "canon-powershot-sx510-hs",
@@ -287,6 +326,9 @@
       }
     ],
     "image": "./canon-powershot-sx510-hs-photo.webp",
-    "imageAlt": "Иллюстрация чёрного фотоаппарата Canon PowerShot SX510 HS"
+    "imageAlt": "Иллюстрация чёрного фотоаппарата Canon PowerShot SX510 HS",
+    "avitoSearch": {
+      "url": "https://www.avito.ru/moskva?q=Canon%20PowerShot%20SX510%20HS"
+    }
   }
 ]
