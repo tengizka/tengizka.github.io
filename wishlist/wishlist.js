@@ -30,6 +30,22 @@ function card(item) {
     const a=el('a','item-link','Посмотреть ↗'); a.href=href; a.setAttribute('aria-label','Посмотреть: '+item.title);
     article.append(a);
   }
+  if (item.received!==true && Array.isArray(item.links)) {
+    const group=el('div','item-links');
+    group.setAttribute('role','group');
+    group.setAttribute('aria-label','Где купить: '+item.title);
+    const seen=new Set(href ? [href] : []);
+    for (const link of item.links) {
+      if (!link || typeof link.label!=='string' || !link.label.trim()) continue;
+      const linkHref=safeURL(link.url);
+      if (!linkHref || seen.has(linkHref)) continue;
+      seen.add(linkHref);
+      const a=el('a','item-link',link.label.trim());
+      a.href=linkHref;
+      const row=el('div'); row.append(a); group.append(row);
+    }
+    if (group.childElementCount) article.append(group);
+  }
   return article;
 }
 async function load() {

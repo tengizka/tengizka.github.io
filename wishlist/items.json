@@ -1,3 +1,15 @@
 [
-  {"title":"iPad"}
+  {
+    "title": "iPad",
+    "links": [
+      {
+        "label": "Air · AppleGeeks",
+        "url": "https://applegeeks.ru/apple-ipad-air-11-2024-256gb-wi-fi-cellular-space-gray/"
+      },
+      {
+        "label": "Pro · Moscow iShop",
+        "url": "https://moscow-ishop.ru/apple-ipad-pro-11-m4-2024-256-gb-wi-fi-cellular-chernij-kosmos-space-black"
+      }
+    ]
+  }
 ]
