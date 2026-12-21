@@ -401,5 +401,43 @@
     },
     "image": "./soyuz-023-malfa-photo.webp",
     "imageAlt": "Иллюстрация конденсаторного студийного микрофона Союз 023 Malfa"
+  },
+  {
+    "id": "exile-the-five-senses",
+    "title": "The Five Senses by Exile, 5×9 мл",
+    "note": "хочу пахнуть так, чтоб спросили чем, а не почему",
+    "links": [
+      {
+        "label": "Яндекс Маркет",
+        "url": "https://market.yandex.ru/card/dukhi-the-five-senses-by-exile/228856139176640512?do-waremd5=NRDdpa85bCLLQNQ9879_dg",
+        "price": 3800,
+        "group": "new"
+      }
+    ],
+    "avitoSearch": {
+      "query": "The Five Senses by Exile духи запечатанный",
+      "sealedOnly": true
+    },
+    "image": "./exile-the-five-senses-photo.webp",
+    "imageAlt": "Иллюстрация духов The Five Senses by Exile"
+  },
+  {
+    "id": "exile-body-care",
+    "title": "Body Care by Exile, 3 средства",
+    "note": "надо же иногда ухаживать за собой, а не только за кудрями",
+    "links": [
+      {
+        "label": "Яндекс Маркет",
+        "url": "https://market.yandex.ru/card/kosmeticheskiy-nabor-body-care-by-exile/228852086388310016?do-waremd5=bfaJ61nXKEZNogGrOiGVMA",
+        "price": 1830,
+        "group": "new"
+      }
+    ],
+    "avitoSearch": {
+      "query": "Body Care by Exile набор запечатанный",
+      "sealedOnly": true
+    },
+    "image": "./exile-body-care-photo.webp",
+    "imageAlt": "Иллюстрация набора Body Care by Exile"
   }
 ]
