@@ -83,7 +83,7 @@
     "imageAlt": "Руки водителя на руле"
   },
   {
-    "title": "Часы LAWE Gambling Table",
+    "title": "Часы Gambling Table Silver",
     "note": "Серебристые, 42 мм.",
     "links": [
       {
@@ -96,6 +96,21 @@
   },
   {
     "title": "Яйцеварка Kitfort КТ‑6936",
-    "links": []
+    "links": [
+      {
+        "label": "Яндекс Маркет",
+        "url": "https://market.yandex.ru/card/yaytsevarka-kitfort-kt-6936/4373029239"
+      }
+    ]
+  },
+  {
+    "title": "Шапка-ушанка Skully Trapper",
+    "note": "Серая, LFM‑168 Grey.",
+    "links": [
+      {
+        "label": "Яндекс Маркет",
+        "url": "https://market.yandex.ru/card/shapka-ushanka-skully-trapper-lfm-168-grey/103759062338"
+      }
+    ]
   }
 ]
