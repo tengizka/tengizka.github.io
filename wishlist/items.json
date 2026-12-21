@@ -26,7 +26,7 @@
       "new": "Новое · Wi‑Fi",
       "used": "Б/у на Авито"
     },
-    "usedPriceNote": "Ориентир по двум предложениям продавца.",
+    "usedPriceNote": "Ориентир по двум предложениям продавца. Б/у Wi‑Fi: 128 ГБ 34 990 ₽, 256 ГБ 39 990 ₽.",
     "avitoSearch": {
       "url": "https://www.avito.ru/moskva/planshety_i_elektronnye_knigi?q=iPad+11+%D0%B1%2F%D1%83"
     }
@@ -259,13 +259,13 @@
     "title": "Кепка Bordshop1 Hello",
     "links": [
       {
-        "label": "Смотреть на Маркете",
+        "label": "Яндекс Маркет · 1 306 ₽ с Яндекс Пэй",
         "url": "https://market.yandex.ru/card/kepka-bordshop1-hello-krasnyy/102052641936"
       }
     ],
     "id": "bordshop1-hello-red",
-    "image": "./cap-placeholder.svg",
-    "imageAlt": "Условный значок кепки, не фото товара",
+    "image": "./bordshop1-hello-cap-photo.webp",
+    "imageAlt": "Иллюстрация чёрной кепки Бордшоп1 Hello с красно-белой нашивкой",
     "note": "когда кудри меня нахуй не слушаются",
     "avitoSearch": {
       "query": "Бордшоп1 Hello my name is кепка чёрная"
@@ -330,5 +330,28 @@
     "avitoSearch": {
       "url": "https://www.avito.ru/moskva?q=Canon%20PowerShot%20SX510%20HS"
     }
+  },
+  {
+    "id": "ray-ban-meta-wayfarer-gen2-graphite",
+    "title": "Ray-Ban Meta Gen 2 Wayfarer",
+    "note": "ну всё, кудри с очками теперь ещё и умные",
+    "links": [
+      {
+        "label": "Яндекс Маркет · M, 50–22",
+        "url": "https://market.yandex.ru/card/umnyye-ochki-ray-ban-meta-gen-2-wayfarer-m-razmer-50-22-150-polyarizatsionnyye-linzy-polar-gradient-graphite-oprava-matte-black-ot-ofitsialnogo-resellera-capslocks/5754904193?do-waremd5=HPrYtfaogdAiqaaYvWX8TA",
+        "group": "new"
+      },
+      {
+        "label": "App-World · M, 50–22",
+        "url": "https://msk.app-world.ru/ray-ban/umnye-ochki-rayban-meta-wayfarer/gen-2/razmer---m/umnye-ochki-ray-ban-meta-wayfarer-gen-2-matte-black-polyarizacionnye-linzy-polar-gradient-graphite-rw4012-razmer-m",
+        "price": 48289,
+        "group": "new"
+      }
+    ],
+    "avitoSearch": {
+      "url": "https://www.avito.ru/moskva?q=Ray-Ban%20RW4012%20601ST3%2050"
+    },
+    "image": "./ray-ban-meta-wayfarer-gen2-photo.webp",
+    "imageAlt": "Иллюстрация Ray-Ban Meta Gen 2 Wayfarer RW4012 601ST3, размер M"
   }
 ]
