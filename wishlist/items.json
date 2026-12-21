@@ -92,7 +92,9 @@
         "price": 6793
       }
     ],
-    "id": "wristwatch-42mm"
+    "id": "wristwatch-42mm",
+    "image": "./watch-gambling-table-photo.webp",
+    "imageAlt": "Иллюстрация серебристых часов Gambling Table"
   },
   {
     "title": "Яйцеварка Kitfort КТ‑6936",
@@ -111,7 +113,9 @@
       }
     ],
     "id": "kitfort-kt-6936",
-    "note": "На 6 яиц, 400 Вт."
+    "note": "На 6 яиц, 400 Вт.",
+    "image": "./kitfort-kt-6936-photo.webp",
+    "imageAlt": "Иллюстрация яйцеварки Kitfort КТ‑6936"
   },
   {
     "title": "Шапка-ушанка Skully Trapper",
