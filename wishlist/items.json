@@ -79,7 +79,8 @@
         "url": "https://mytischi-dosaaf.ru/obuchenie/kategoriya-b"
       }
     ],
-    "imageAlt": "Руки водителя на руле"
+    "imageAlt": "Руки водителя на руле",
+    "id": "driving-school-category-b"
   },
   {
     "title": "Часы Gambling Table Silver",
@@ -219,6 +220,8 @@
         "group": "new"
       }
     ],
-    "id": "lunnen-ground-15-ll5fawl03"
+    "id": "lunnen-ground-15-ll5fawl03",
+    "image": "./lunnen-ground15-photo.webp",
+    "imageAlt": "Иллюстрация ноутбука Lunnen Ground 15 в цвете Silver Sea"
   }
 ]
