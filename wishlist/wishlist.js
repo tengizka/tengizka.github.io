@@ -221,19 +221,19 @@ function card(item) {
   }
   const main=el('div','card-body');
   const done=item.received===true;
-  const canBook=/^[a-z0-9][a-z0-9-]{0,40}$/.test(string(item.id))&&!done;
+  const canBook=/^[a-z0-9][a-z0-9-]{0,40}$/.test(string(item.id))&&!done&&item.reservable!==false;
   const badge=el('span','badge',done?'Подарили':''); if (done||canBook) main.append(badge);
   main.append(el(done?'h3':'h2','',item.title));
   if (string(item.note)) main.append(el('p','card-note',item.note));
   if (Number.isFinite(item.price)&&item.price>0) main.append(el('p','card-note',money.format(item.price)));
   if (canBook) main.append(control(item,badge));
   if (!done) {
-    const group=el('div','item-links'); group.setAttribute('role','group');group.setAttribute('aria-label','Где купить: '+item.title);
+    const group=el('div','item-links'); group.setAttribute('role','group');group.setAttribute('aria-label',string(item.linksLabel)||'Где купить: '+item.title);
     const defaultLink=item.url ? [{label:'Посмотреть',url:item.url}] : [];
     const links=defaultLink.concat(Array.isArray(item.links)?item.links:[]);
     const seen=new Set();
     const groups=new Map();
-    const headings={new:'Новое · Wi‑Fi',used:'Б/у на Авито'};
+    const headings={new:string(item.shopLabels?.new)||'Новое',used:string(item.shopLabels?.used)||'Б/у'};
     for (const link of links) {
       if (!link || !string(link.label)) continue;
       const href=safeURL(link.url);
@@ -255,7 +255,8 @@ function card(item) {
       }
       groups.get(key).append(a);
     }
-    if (groups.has('used')) groups.get('used').append(el('p','shop-source','Ориентир по двум предложениям продавца.'));
+    const usedNote=string(item.usedPriceNote);
+    if (groups.has('used')&&usedNote) groups.get('used').append(el('p','shop-source',usedNote));
     if (group.childElementCount) main.append(group);
   }
   article.append(main);

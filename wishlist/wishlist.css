@@ -55,3 +55,5 @@ h1,h2,h3,p{margin:0}h1{font:830 clamp(42px,8vw,101px)/1 var(--display);letter-sp
 
 .shop-group+.shop-group{margin-top:7px}.shop-heading{color:var(--ink);font-size:12px;font-weight:780}.shop-source{color:var(--muted);font-size:11px;margin-top:-3px}
 .shop-group .item-link{min-height:36px}
+
+body{background-image:url("./ambient.svg");background-repeat:no-repeat;background-position:center top;background-size:max(100%,740px) auto}
