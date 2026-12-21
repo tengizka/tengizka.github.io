@@ -39,7 +39,7 @@ h1,h2,h3,p{margin:0}h1{font:830 clamp(39px,6vw,72px)/1 var(--display);letter-spa
 .flip-inner{position:relative;display:block;width:100%;aspect-ratio:520 / 375;transform-style:preserve-3d;-webkit-transform-style:preserve-3d}
 .flip-face{position:absolute;inset:0;display:grid;place-items:center;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .flip-front{transform:translateZ(.75px)}.flip-back{transform:rotateY(180deg) translateZ(.75px)}
-.card .flip-face img{width:100%;height:auto;max-height:none;max-width:100%;user-select:none;pointer-events:none}
+.card .flip-face img{width:100%;height:auto;max-height:none;max-width:100%;user-select:none;pointer-events:none;transform:scale(var(--device-scale,1))}
 .flip-device[aria-pressed=true] .flip-inner{transform:rotateY(180deg)}
 .card picture{display:contents}
 @media(min-width:621px){.list{row-gap:32px}}
@@ -50,6 +50,7 @@ h1,h2,h3,p{margin:0}h1{font:830 clamp(39px,6vw,72px)/1 var(--display);letter-spa
  .card{display:grid;grid-template-columns:clamp(78px,27vw,140px) minmax(0,1fr);column-gap:12px;align-items:start}
  .card:not(:has(figure)){grid-template-columns:1fr}
  .card figure{width:100%;align-self:start;margin-top:8px}
+ .flip-device{--device-scale:1.24}
  .card-body{padding:6px 0 0}
  .card h2,.card h3{font-size:clamp(18px,5.2vw,24px);min-block-size:0}
  .card-note{font-size:12px;min-block-size:0}
@@ -58,11 +59,11 @@ h1,h2,h3,p{margin:0}h1{font:830 clamp(39px,6vw,72px)/1 var(--display);letter-spa
 }
 @media(prefers-reduced-motion:no-preference){
  .card img{transition:transform 240ms cubic-bezier(.2,.8,.2,1)}
- .flip-device:focus-visible img{transform:translateY(-3px)}
+ .flip-device:focus-visible img{transform:translateY(-3px) scale(var(--device-scale,1))}
  .flip-inner{transition:transform 650ms cubic-bezier(.2,.72,.24,1)}
  .flip-device.is-spinning .flip-inner{transition:none;animation:tablet-roll 12s linear infinite}
  .flip-device.is-spinning.is-paused .flip-inner{animation-play-state:paused}
 }
-@media(hover:hover) and (prefers-reduced-motion:no-preference){.flip-device:hover img{transform:translateY(-3px)}}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.flip-device:hover img{transform:translateY(-3px) scale(var(--device-scale,1))}}
 @keyframes tablet-roll{from{transform:rotateY(0deg)}to{transform:rotateY(360deg)}}
 @media(max-width:345px){.summary-price{display:grid;gap:0;line-height:1.16;text-align:right}.summary-tag{font-size:9px}}
