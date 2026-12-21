@@ -26,6 +26,18 @@ function safeURL(value, local=false) {
   } catch { return null; }
 }
 
+function avitoURL(offer) {
+  if (!offer || typeof offer!=='object') return null;
+  const href=safeURL(offer.url);
+  if (href) {
+    const url=new URL(href);
+    if (url.protocol==='https:' && url.origin==='https://www.avito.ru'
+      && /^\/moskva(?:\/|$)/.test(url.pathname) && string(url.searchParams.get('q'))) return url.href;
+  }
+  const query=string(offer.query);
+  return query ? 'https://www.avito.ru/moskva?q='+encodeURIComponent(query) : null;
+}
+
 const API='https://tengiz-wishlist-reservations.cakashkinkakashka.workers.dev/wishlist/api/reservations/';
 const refreshers=[];
 async function request(path, init={}) {
@@ -231,6 +243,8 @@ function card(item) {
     const group=el('div','item-links'); group.setAttribute('role','group');group.setAttribute('aria-label',string(item.linksLabel)||'Где купить: '+item.title);
     const defaultLink=item.url ? [{label:'Посмотреть',url:item.url}] : [];
     const links=defaultLink.concat(Array.isArray(item.links)?item.links:[]);
+    const avito=item.avitoSearch;
+    const avitoHref=avitoURL(avito);
     const seen=new Set();
     const groups=new Map();
     const headings={new:string(item.shopLabels?.new)||'Новое',used:string(item.shopLabels?.used)||'Б/у'};
@@ -239,12 +253,14 @@ function card(item) {
       const href=safeURL(link.url);
       if (!href || seen.has(href)) continue;
       seen.add(href);
-      const a=el('a','item-link');
-      a.href=href;
-      a.append(el('span','store-name',link.label.trim()));
       const price=linkPrice(link);
+      const isStandalone=href===avitoHref;
+      if (isStandalone&&!price) continue;
+      const a=el(isStandalone?'div':'a','item-link');
+      if (!isStandalone) a.href=href;
+      a.append(el('span','store-name',isStandalone?'Ориентир':link.label.trim()));
       if (price) a.append(el('span','store-price',price));
-      a.append(glyph('M6 18 18 6M8 6h10v10'));
+      if (!isStandalone) a.append(glyph('M6 18 18 6M8 6h10v10'));
       const key=link.group==='new'||link.group==='used' ? link.group : '';
       if (!key) { group.append(a); continue; }
       if (!groups.has(key)) {
@@ -272,6 +288,17 @@ function card(item) {
       }
       summary.append(glyph('m6 9 6 6 6-6'));
       details.append(summary,group);main.append(details);
+    }
+    if (avitoHref) {
+      const row=el('div','avito-row');
+      const search=el('a','avito-search','Найти б/у на Авито');
+      search.href=avitoHref;search.target='_blank';search.rel='noopener noreferrer';
+      search.setAttribute('aria-label','Найти б/у на Авито: '+item.title);
+      search.append(glyph('M6 18 18 6M8 6h10v10'));
+      row.append(search);
+      const price=linkPrice(avito);
+      if (price) row.append(el('span','avito-price','Ориентир: '+price));
+      main.append(row);
     }
   }
   article.append(main);
