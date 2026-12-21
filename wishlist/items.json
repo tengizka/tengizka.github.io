@@ -711,5 +711,24 @@
     "image": "./glitch-smile-cap-102052637117-photo.webp",
     "imageAlt": "Иллюстрация фиолетовой бейсболки «Глитч-смайл» с жёлтой вышивкой",
     "category": "wear"
+  },
+  {
+    "id": "black-knit-scarf-6102968334",
+    "title": "Чёрный вязаный шарф SELA",
+    "note": "если что это шарф, а не ещё одно одеяло",
+    "links": [
+      {
+        "label": "Яндекс Маркет · 160×22 см",
+        "url": "https://market.yandex.ru/card/vyazanyy-sharf-obyemnyy-dlinnyy-chernyy/6102968334?do-waremd5=UXhgaFtEQEsSSqq1ZVxqkw",
+        "price": 1039,
+        "group": "new"
+      }
+    ],
+    "avitoSearch": {
+      "query": "SELA local чёрный вязаный шарф 160 22"
+    },
+    "image": "./black-knit-scarf-6102968334-photo.webp",
+    "imageAlt": "Иллюстрация длинного чёрного шарфа SELA, вязаного в рубчик",
+    "category": "wear"
   }
 ]
