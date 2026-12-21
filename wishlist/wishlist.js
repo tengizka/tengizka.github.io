@@ -1,65 +1,212 @@
 'use strict';
-// items.json is the source of truth. No client-side publishing or third-party requests.
-const id = value => document.getElementById(value);
-function safeURL(value, image=false) {
-  if (typeof value !== 'string' || !value.trim()) return null;
-  try {
-    const url = new URL(value, document.baseURI);
-    if (!['http:', 'https:'].includes(url.protocol) || url.username || url.password) return null;
-    if (image && url.origin !== location.origin) return null;
-    return url.href;
-  } catch { return null; }
-}
+
+const $ = id => document.getElementById(id);
 const el = (tag, cls, value) => {
   const node=document.createElement(tag); if (cls) node.className=cls;
   if (value !== undefined) node.textContent=value; return node;
 };
+const string = value => typeof value==='string' ? value.trim() : '';
+function safeURL(value, local=false) {
+  if (!string(value)) return null;
+  try {
+    const url=new URL(value,document.baseURI);
+    if (!['http:','https:'].includes(url.protocol) || url.username || url.password) return null;
+    if (local && url.origin!==location.origin) return null;
+    return url.href;
+  } catch { return null; }
+}
+
+const API='/wishlist/api/reservations/';
+const refreshers=[];
+async function request(path, init={}) {
+  const controller=new AbortController();
+  const timeout=setTimeout(()=>controller.abort(),7000);
+  try {
+    return await fetch(path,{cache:'no-store',...init,signal:controller.signal});
+  } finally { clearTimeout(timeout); }
+}
+function tokenFor(id) {
+  try {
+    const token=localStorage.getItem('wishlist.reservation.'+id);
+    return /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(token||'') ? token : null;
+  } catch { return null; }
+}
+function createToken(id) {
+  const token=crypto.randomUUID();
+  localStorage.setItem('wishlist.reservation.'+id,token);
+  return token;
+}
+function clearToken(id) {
+  try { localStorage.removeItem('wishlist.reservation.'+id); } catch { /* Optional after release. */ }
+}
+function glyph(shape) {
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  svg.setAttribute('viewBox','0 0 24 24'); svg.setAttribute('aria-hidden','true');
+  svg.setAttribute('fill','none'); svg.setAttribute('stroke','currentColor');
+  svg.setAttribute('stroke-width','2'); svg.setAttribute('stroke-linecap','round'); svg.setAttribute('stroke-linejoin','round');
+  const path=document.createElementNS('http://www.w3.org/2000/svg','path');
+  path.setAttribute('d',shape);
+  svg.append(path); return svg;
+}
+function control({id,title}, badge) {
+  const region=el('div','action');
+  const panel=el('div');
+  const message=el('p','action-message'); message.setAttribute('role','status');
+  region.append(panel,message);
+  let mode='loading', confirming=false, pending=false, revision=0;
+  let mainButton;
+  const path=API+encodeURIComponent(id);
+  const label={
+    loading:'Проверяю бронь…', unavailable:'Статус недоступен',
+    available:'Свободно', mine:'Твоя бронь', reserved:'Забронировано'
+  };
+  badge.setAttribute('role','status');
+  badge.tabIndex=-1;
+  async function getMode() {
+    const token=tokenFor(id);
+    const headers=token ? {Accept:'application/json',Authorization:'Bearer '+token} : {Accept:'application/json'};
+    const response=await request(path,{headers});
+    if (!response.ok) throw new Error('status');
+    const data=await response.json();
+    if (typeof data.reserved!=='boolean') throw new Error('payload');
+    return data.reserved ? (token&&data.mine===true ? 'mine' : 'reserved') : 'available';
+  }
+  async function refresh() {
+    if (pending || confirming) return;
+    const seq=++revision;
+    const next=await getMode().catch(()=>'unavailable');
+    if (seq!==revision || pending || confirming) return;
+    if (mode!==next) { mode=next; draw(); }
+  }
+  function button(text, cls, fire) {
+    const node=el('button','btn '+cls,text); node.type='button';
+    node.addEventListener('click',fire); return node;
+  }
+  function draw() {
+    if (badge.textContent!==label[mode]) badge.textContent=label[mode];
+    badge.dataset.kind=mode;
+    mainButton=null;
+    panel.replaceChildren();
+    if (mode==='unavailable') {
+      mainButton=button('Проверить ещё раз','btn-secondary',()=>{mode='loading';draw();void refresh();});
+      panel.append(mainButton); return;
+    }
+    if (['reserved','loading'].includes(mode)) return;
+    const release=mode==='mine';
+    if (!confirming) {
+      mainButton=button(release?'Снять бронь':'Забронировать',release?'btn-secondary':'btn-primary',()=>{
+        confirming=true; message.textContent=''; draw(); panel.querySelector('button').focus();
+      });
+      if (!release) mainButton.prepend(glyph('M7 10V7a5 5 0 0 1 10 0v3M5 10h14v11H5z'));
+      panel.append(mainButton); return;
+    }
+    const box=el('div','confirm'); box.setAttribute('role','group');
+    const prompt=release?'Снять бронь с '+title+'?':'Забронировать '+title+'?';
+    box.setAttribute('aria-label',prompt);
+    box.append(el('p','confirm-title',prompt));
+    const actions=el('div','confirm-tools');
+    const accept=button(pending?'Подожди…':'Подтвердить','btn-primary',()=>void submit(release));
+    const cancel=button('Отмена','btn-secondary',cancelConfirm);
+    accept.disabled=pending; cancel.disabled=pending;
+    actions.append(accept,cancel); box.append(actions); panel.append(box);
+  }
+  function cancelConfirm() {
+    if (!confirming||pending) return;
+    confirming=false; draw(); mainButton?.focus();
+  }
+  async function submit(release) {
+    if (pending) return;
+    let token=tokenFor(id);
+    if (!token && !release) {
+      try { token=createToken(id); } catch {
+        message.textContent='Не получается сохранить бронь в этом браузере.';
+        return;
+      }
+    }
+    if (!token) { confirming=false; void refresh(); return; }
+    pending=true; ++revision; draw();
+    let result=null, note='';
+    try {
+      const response=await request(path,{
+        method:release?'DELETE':'POST',
+        headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({token})
+      });
+      if (response.ok) {
+        result=release?'available':'mine';
+        note=release?'Бронь снята.':'Готово, подарок за тобой.';
+      } else if (response.status===409 && !release) {
+        result='reserved'; note='Этот подарок уже забронировали.';
+      }
+    } catch { /* Verify the persisted result before offering another try. */ }
+    if (!result) {
+      result=await getMode().catch(()=>'unavailable');
+      if (!release&&result==='mine') note='Готово, подарок за тобой.';
+      else if (release&&result==='available') note='Бронь снята.';
+      else note='Не получилось. Попробуй ещё раз.';
+    }
+    if (release&&result==='available') clearToken(id);
+    mode=result; confirming=false; pending=false; draw(); message.textContent=note;
+    (mainButton||badge).focus();
+  }
+  region.addEventListener('keydown',event=>{ if (event.key==='Escape') cancelConfirm(); });
+  draw(); refreshers.push(refresh); void refresh();
+  return region;
+}
 function card(item) {
   const article=el('article','card');
   const src=safeURL(item.image,true);
   if (src) {
-    const figure=el('figure'); const img=el('img'); img.alt=''; img.loading='lazy';
+    const figure=el('figure'); const img=el('img');
+    img.alt=string(item.imageAlt); img.decoding='async'; img.width=520; img.height=375;
     img.addEventListener('error',()=>figure.remove(),{once:true});
     img.src=src; figure.append(img); article.append(figure);
   }
-  article.append(el('h3','',item.title));
-  if (typeof item.note==='string' && item.note.trim()) article.append(el('p','',item.note));
-  if (Number.isFinite(item.price) && item.price>0) article.append(el('span','price',new Intl.NumberFormat('ru-RU',{style:'currency',currency:'RUB',maximumFractionDigits:0}).format(item.price)));
-  const href=safeURL(item.url);
-  if (href && item.received!==true) {
-    const a=el('a','item-link','Посмотреть ↗'); a.href=href; a.setAttribute('aria-label','Посмотреть: '+item.title);
-    article.append(a);
-  }
-  if (item.received!==true && Array.isArray(item.links)) {
-    const group=el('div','item-links');
-    group.setAttribute('role','group');
-    group.setAttribute('aria-label','Где купить: '+item.title);
-    const seen=new Set(href ? [href] : []);
-    for (const link of item.links) {
-      if (!link || typeof link.label!=='string' || !link.label.trim()) continue;
-      const linkHref=safeURL(link.url);
-      if (!linkHref || seen.has(linkHref)) continue;
-      seen.add(linkHref);
+  const main=el('div','card-body');
+  const done=item.received===true;
+  const canBook=/^[a-z0-9][a-z0-9-]{0,40}$/.test(string(item.id))&&!done;
+  const badge=el('span','badge',done?'Подарили':''); if (done||canBook) main.append(badge);
+  main.append(el(done?'h3':'h2','',item.title));
+  if (string(item.note)) main.append(el('p','card-note',item.note));
+  if (Number.isFinite(item.price)&&item.price>0) main.append(el('p','card-note',new Intl.NumberFormat('ru-RU',{style:'currency',currency:'RUB',maximumFractionDigits:0}).format(item.price)));
+  if (canBook) main.append(control(item,badge));
+  if (!done) {
+    const group=el('div','item-links'); group.setAttribute('role','group');group.setAttribute('aria-label','Где купить: '+item.title);
+    const defaultLink=item.url ? [{label:'Посмотреть',url:item.url}] : [];
+    const links=defaultLink.concat(Array.isArray(item.links)?item.links:[]);
+    const seen=new Set();
+    for (const link of links) {
+      if (!link || !string(link.label)) continue;
+      const href=safeURL(link.url);
+      if (!href || seen.has(href)) continue;
+      seen.add(href);
       const a=el('a','item-link',link.label.trim());
-      a.href=linkHref;
-      const row=el('div'); row.append(a); group.append(row);
+      a.href=href;
+      a.append(glyph('M6 18 18 6M8 6h10v10'));
+      group.append(a);
     }
-    if (group.childElementCount) article.append(group);
+    if (group.childElementCount) main.append(group);
   }
+  article.append(main);
   return article;
 }
 async function load() {
-  const state=id('status');
+  const status=$('status');
   try {
-    const response=await fetch('./items.json',{cache:'no-cache'}); if (!response.ok) throw new Error();
+    const response=await request('./items.json'); if (!response.ok) throw new Error();
     const rows=await response.json(); if (!Array.isArray(rows)) throw new Error();
-    const items=rows.filter(i=>i&&typeof i.title==='string'&&i.title.trim());
-    const wishes=items.filter(i=>i.received!==true); const done=items.filter(i=>i.received===true);
-    id('counter').textContent=String(wishes.length).padStart(2,'0'); id('counter').hidden=false;
-    id('list').append(...wishes.map(card)); id('list').hidden=!wishes.length;
-    id('received-list').append(...done.map(card)); id('received').hidden=!done.length;
-    if (!wishes.length) state.textContent=done.length?'Пока новых желаний нет.':'Пока ничего не добавил. Как найду что-то классное, оставлю здесь.';
-    else state.hidden=true;
-  } catch { state.textContent='Не получилось загрузить список. Попробуй обновить страницу.'; }
+    const items=rows.filter(i=>i&&string(i.title));
+    const open=items.filter(i=>i.received!==true); const done=items.filter(i=>i.received===true);
+    $('list').append(...open.map(card)); $('list').hidden=!open.length;
+    $('received-list').append(...done.map(card)); $('received').hidden=!done.length;
+    if (open.length) status.hidden=true;
+    else status.textContent=done.length?'Пока новых желаний нет.':'Пока ничего не добавил.';
+  } catch { status.textContent='Не получилось загрузить список. Попробуй обновить страницу.'; }
 }
-load();
+function updateVisible() {
+  if (!document.hidden) refreshers.forEach(refresh=>void refresh());
+}
+document.addEventListener('visibilitychange',updateVisible);
+window.addEventListener('focus',updateVisible);
+window.addEventListener('storage',event=>{ if (event.key?.startsWith('wishlist.reservation.')) updateVisible(); });
+setInterval(updateVisible,60000);
+void load();

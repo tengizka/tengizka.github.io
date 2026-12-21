@@ -10,6 +10,8 @@
         "label": "Pro · Moscow iShop",
         "url": "https://moscow-ishop.ru/apple-ipad-pro-11-m4-2024-256-gb-wi-fi-cellular-chernij-kosmos-space-black"
       }
-    ]
+    ],
+    "id": "ipad",
+    "image": "./tablet.svg"
   }
 ]
