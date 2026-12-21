@@ -639,5 +639,25 @@
     },
     "image": "./lit-feijoa-12x330-photo.webp",
     "imageAlt": "Банка лимонада LIT с фейхоа, в коробке 12 банок по 0,33 л"
+  },
+  {
+    "id": "camelion-rgb-strip-20m",
+    "title": "RGB-лента Camelion, 20 м",
+    "note": "хочу чтобы дома было уютно а не как в поликлинике",
+    "links": [
+      {
+        "label": "Яндекс Маркет · уточнить длину",
+        "url": "https://market.yandex.ru/card/svetodiodnaya-lenta-camelion-rgb-dlina-20-m-12-v-18-led-na-metr/4706756047?do-waremd5=_hacaUcUIyGXyoiEdiIBzQ"
+      },
+      {
+        "label": "Эльдорадо · 20 м (DSL-006), 641 ₽",
+        "url": "https://www.eldorado.ru/products/400484767"
+      }
+    ],
+    "avitoSearch": {
+      "query": "Camelion DSL-006 15684 20 м RGB"
+    },
+    "image": "./camelion-rgb-strip-20m-photo.webp",
+    "imageAlt": "Иллюстрация катушки Camelion из предложения на Яндекс Маркете"
   }
 ]
