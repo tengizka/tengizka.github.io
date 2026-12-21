@@ -471,6 +471,7 @@ async function load() {
       const index=order.get(item);
       const before=[...receivedList.children].find(entry=>moved.get(entry)>index);
       moved.set(node,index);
+      node.hidden=false;
       receivedList.insertBefore(node,before??null);
       $('received').hidden=false;
     }
