@@ -747,5 +747,25 @@
     "image": "./berserk-brand-pendant-1459241028-photo.webp",
     "imageAlt": "Иллюстрация кулона «Берсерк: Клеймо жертвы»",
     "category": "wear"
+  },
+  {
+    "id": "mega-chips-extremum-232387066",
+    "title": "Mega Chips Extremum «Тайский перец»",
+    "note": "хочу чтобы от пачки аж уши горели",
+    "links": [
+      {
+        "label": "Wildberries · 4×100 г",
+        "url": "https://www.wildberries.ru/catalog/232387066/detail.aspx?size=366608922",
+        "price": 540,
+        "group": "new"
+      }
+    ],
+    "avitoSearch": {
+      "query": "Mega Chips Extremum Тайский перец 4x100 г запечатанные",
+      "sealedOnly": true
+    },
+    "image": "./mega-chips-extremum-232387066-photo.webp",
+    "imageAlt": "Иллюстрация упаковки картофельных пластинок Mega Chips Extremum «Тайский перец»",
+    "category": "food"
   }
 ]
