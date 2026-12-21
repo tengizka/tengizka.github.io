@@ -472,5 +472,43 @@
     },
     "image": "./javrick-buddha-silver-ring-photo.webp",
     "imageAlt": "Иллюстрация кольца Javrick «Будда» серебристого цвета"
+  },
+  {
+    "id": "bunker-ryzen7500f-rtx5070",
+    "title": "Игровой ПК BUNKER · Ryzen 5 / RTX 5070",
+    "note": "всё, теперь лаги будут только в моей голове",
+    "links": [
+      {
+        "label": "Яндекс Маркет · 655 800 ₽ с Яндекс Пэй",
+        "url": "https://market.yandex.ru/card/moshchnyy-igrovoy-pk-ryzen-7500f-rtx-5070-12gb-ddr5-32gb-1tb-ssd-m2-bunker/4597044277?do-waremd5=W2ewBPlz5upcdJsoIY8HWQ"
+      },
+      {
+        "label": "Похожая сборка ARENA · 221 320 ₽",
+        "url": "https://pc-arena.ru/catalog/igrovoy-pk-arena-30633-amd-ryzen-5-7500f-32-gb-ddr5-nvidia-geforce-rtx-5070-12-gb-m2-1-tb-ssd-window.html"
+      }
+    ],
+    "avitoSearch": {
+      "query": "готовый ПК BUNKER Ryzen 5 7500F RTX 5070 DDR5 32 ГБ SSD 1 ТБ"
+    },
+    "image": "./bunker-ryzen7500f-rtx5070-photo.webp",
+    "imageAlt": "Иллюстрация игрового ПК BUNKER в чёрном корпусе Iron Pride INVADER Q3S"
+  },
+  {
+    "id": "tumbly-teddy-sweater",
+    "title": "Мишка Tumbly Тедди, 26 см",
+    "note": "у него свитер лучше моего блять",
+    "links": [
+      {
+        "label": "Яндекс Маркет",
+        "url": "https://market.yandex.ru/card/mishka-tumbly-teddi-v-svitere/5001500795?do-waremd5=6nrNSk5P6VXwW1cFwvLevQ",
+        "price": 2400,
+        "group": "new"
+      }
+    ],
+    "avitoSearch": {
+      "query": "Tumbly мишка Тедди чёрный свитер 26 см"
+    },
+    "image": "./tumbly-teddy-sweater-photo.webp",
+    "imageAlt": "Иллюстрация медово-коричневого мишки Tumbly в чёрном свитере"
   }
 ]
