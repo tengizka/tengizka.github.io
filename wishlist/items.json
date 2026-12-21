@@ -598,5 +598,27 @@
     },
     "image": "./xiaomi-bhr9738gl-powerbank-photo.webp",
     "imageAlt": "Иллюстрация серого пауэрбанка Xiaomi BHR9738GL со встроенным кабелем"
+  },
+  {
+    "id": "kotost-mega-toys-21",
+    "title": "Мягкая игрушка «Котость», 21 см",
+    "note": "это я когда опять говорю что больше ничего не надо",
+    "links": [
+      {
+        "label": "Цена на Wildberries · Мега Тойс",
+        "url": "https://www.wildberries.ru/catalog/1335511885/detail.aspx"
+      },
+      {
+        "label": "Яндекс Маркет · Мега Тойс",
+        "url": "https://market.yandex.ru/card/antistress-igrushka-kotost-dlya-detey-mega-toys-mem-21-sm/6118600219",
+        "price": 553,
+        "group": "new"
+      }
+    ],
+    "avitoSearch": {
+      "query": "Котость Мега Тойс мягкая игрушка 21 см 1335511885"
+    },
+    "image": "./kotost-mega-toys-21-photo.webp",
+    "imageAlt": "Иллюстрация круглой трёхцветной мягкой игрушки «Котость», 21 см"
   }
 ]
