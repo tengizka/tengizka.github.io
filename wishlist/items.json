@@ -20,7 +20,7 @@
     ],
     "id": "ipad",
     "image": "./ipad-front.webp",
-    "note": "Хочу iPad для заметок, идей и работы в дороге.",
+    "note": "да бля просто айпад хочу",
     "backImage": "./ipad-back.webp",
     "shopLabels": {
       "new": "Новое · Wi‑Fi",
@@ -31,7 +31,7 @@
   {
     "id": "dji-mic-3",
     "title": "DJI Mic 3",
-    "note": "Беспроводной микрофон для видео.",
+    "note": "чтоб наконец было слышно меня, а не весь подъезд",
     "links": [
       {
         "label": "UPSTORE24 · 1 TX + RX",
@@ -60,11 +60,12 @@
   {
     "title": "Военный билет",
     "image": "./red-booklet-photo.webp",
-    "imageAlt": "Закрытая бордовая книжка без надписей"
+    "imageAlt": "Закрытая бордовая книжка без надписей",
+    "note": "ну это если повезёт ахахаха"
   },
   {
     "title": "Водительские права",
-    "note": "Обучение на категорию B в Мытищах.",
+    "note": "в автошколу хочу, хватит водить в гта",
     "image": "./driving-photo.webp",
     "linksLabel": "Где учиться на категорию B",
     "links": [
@@ -84,7 +85,7 @@
   },
   {
     "title": "Часы Gambling Table Silver",
-    "note": "Серебристые, 42 мм.",
+    "note": "время похуй, гляньте на циферблат",
     "links": [
       {
         "label": "Яндекс Маркет",
@@ -113,13 +114,13 @@
       }
     ],
     "id": "kitfort-kt-6936",
-    "note": "На 6 яиц, 400 Вт.",
+    "note": "каждый раз гуглю сколько варить яйца, заебало",
     "image": "./kitfort-kt-6936-photo.webp",
     "imageAlt": "Иллюстрация яйцеварки Kitfort КТ‑6936"
   },
   {
     "title": "Шапка-ушанка Skully Trapper",
-    "note": "Серая, LFM‑168 Grey.",
+    "note": "мне холодно блять",
     "links": [
       {
         "label": "Яндекс Маркет",
@@ -138,7 +139,7 @@
   },
   {
     "title": "Behringer U‑PHORIA Studio",
-    "note": "Звуковая карта UM2, микрофон C‑1 и наушники HPS5000.",
+    "note": "буду писать треки дома, держитесь соседи",
     "links": [
       {
         "label": "Яндекс Маркет",
@@ -158,7 +159,7 @@
   },
   {
     "title": "Акустический экран",
-    "note": "Три секции, напольная стойка в комплекте.",
+    "note": "почему в записи я и ещё вся комната",
     "links": [
       {
         "label": "Яндекс Маркет",
@@ -172,7 +173,7 @@
   },
   {
     "title": "Наушники COMMO Immersive",
-    "note": "Молочные, с активным шумоподавлением.",
+    "note": "чтоб не слушать чужие рилсы в метро",
     "links": [
       {
         "label": "Яндекс Маркет",
@@ -192,7 +193,7 @@
   },
   {
     "title": "Сковорода для яиц",
-    "note": "Три секции, антипригарное покрытие.",
+    "note": "яичница с личным кабинетом блять",
     "links": [
       {
         "label": "Яндекс Маркет",
@@ -206,7 +207,7 @@
   },
   {
     "title": "Lunnen Ground 15",
-    "note": "15,6″, Ryzen 5, 16 ГБ оперативки и SSD 512 ГБ. Цвет Silver Sea.",
+    "note": "лишь бы в рюкзак влез",
     "links": [
       {
         "label": "Магазин Яндекса",
@@ -234,19 +235,34 @@
     ],
     "id": "bordshop1-hello-red",
     "image": "./cap-placeholder.svg",
-    "imageAlt": "Условный значок кепки, не фото товара"
+    "imageAlt": "Условный значок кепки, не фото товара",
+    "note": "когда кудри меня нахуй не слушаются"
   },
   {
     "id": "sport-socks-10-pairs",
     "title": "Высокие спортивные носки",
-    "note": "Белые, 10 пар, размер 43–45. 863 ₽ с Яндекс Пэй.",
+    "note": "10 пар, посмотрим сколько проебу",
     "links": [
       {
-        "label": "Яндекс Маркет",
+        "label": "Яндекс Маркет · белые, 43–45 · 863 ₽ с Яндекс Пэй",
         "url": "https://market.yandex.ru/card/noski-muzhskiye-nabor-10-par-vysokiye-odnotonnyye-sportivnyye/5976573970?do-waremd5=F3ipkCzAs8ToGBGShXWyZQ"
       }
     ],
     "image": "./white-crew-socks-photo.webp",
     "imageAlt": "Иллюстрация комплекта белых высоких носков"
+  },
+  {
+    "id": "yoshiro-yaf-f9014",
+    "title": "Аэрогриль Yoshiro YAF-F9014",
+    "note": "буду хуячить картошку дома",
+    "links": [
+      {
+        "label": "Яндекс Маркет",
+        "url": "https://market.yandex.ru/card/aerogril-yoshiro-yaf-f9014-chasha-9-l-10-programm-2000-vt-sensor-taymer-displey-kniga-retseptov-chernyy/6060637993?do-waremd5=3lfKvHQddVOWnjRY_ewGmA",
+        "price": 6050
+      }
+    ],
+    "image": "./yoshiro-air-fryer-photo.webp",
+    "imageAlt": "Иллюстрация чёрного аэрогриля Yoshiro YAF-F9014"
   }
 ]
