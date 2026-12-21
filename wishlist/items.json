@@ -135,5 +135,57 @@
     "id": "skully-trapper-168-grey",
     "image": "./skully-trapper-photo.webp",
     "imageAlt": "Иллюстрация серой ушанки Skully Trapper"
+  },
+  {
+    "title": "Behringer U‑PHORIA Studio",
+    "note": "Звуковая карта UM2, микрофон C‑1 и наушники HPS5000.",
+    "links": [
+      {
+        "label": "Яндекс Маркет",
+        "url": "https://market.yandex.ru/card/nabor-dlya-zvukozapisi-behringer-u-phoria-studio/102173300375",
+        "group": "new"
+      },
+      {
+        "label": "MusicBase",
+        "url": "https://musicbase.ru/item/454429",
+        "price": 9189,
+        "group": "new"
+      }
+    ],
+    "id": "behringer-u-phoria-studio",
+    "image": "./behringer-u-phoria-photo.webp",
+    "imageAlt": "Иллюстрация комплекта для звукозаписи Behringer U‑PHORIA Studio"
+  },
+  {
+    "title": "Акустический экран",
+    "note": "Три секции, напольная стойка в комплекте.",
+    "links": [
+      {
+        "label": "Яндекс Маркет",
+        "url": "https://market.yandex.ru/card/akusticheskiy-ekran-dlya-mikrofona-3-kh-sektsionnyy-stoyka-v-komplekte/103194156216",
+        "price": 3862
+      }
+    ],
+    "id": "acoustic-screen-3-panel",
+    "image": "./acoustic-screen-photo.webp",
+    "imageAlt": "Иллюстрация трёхсекционного акустического экрана на стойке"
+  },
+  {
+    "title": "Наушники COMMO Immersive",
+    "note": "Молочные, с активным шумоподавлением.",
+    "links": [
+      {
+        "label": "Яндекс Маркет",
+        "url": "https://market.yandex.ru/card/besprovodnyye-naushniki-commo-immersive-s-aktivnym-shumopodavleniyem-anc-molochnyye/103566348758",
+        "group": "new"
+      },
+      {
+        "label": "COMMO",
+        "url": "https://commo.yandex.ru/products/besprovodnye-naushniki-commo-immersive-s-aktivnym-shumopodavleniem-anc-molochnye-molochnyiy-115547",
+        "price": 4890,
+        "group": "new"
+      }
+    ],
+    "id": "commo-immersive-milky"
   }
 ]
