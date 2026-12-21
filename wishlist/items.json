@@ -189,5 +189,37 @@
     "id": "commo-immersive-milky",
     "image": "./commo-immersive-photo.webp",
     "imageAlt": "Иллюстрация наушников COMMO Immersive в молочном цвете"
+  },
+  {
+    "title": "Сковорода для яиц",
+    "note": "Три секции, антипригарное покрытие.",
+    "links": [
+      {
+        "label": "Яндекс Маркет",
+        "url": "https://market.yandex.ru/card/skovoroda-dlya-yaits-sektsionnaya-antiprigarnaya-chernaya-3-sektsii/259195216127832064",
+        "price": 985
+      }
+    ],
+    "id": "egg-pan-3-section",
+    "image": "./egg-pan-photo.webp",
+    "imageAlt": "Иллюстрация трёхсекционной антипригарной сковороды"
+  },
+  {
+    "title": "Lunnen Ground 15",
+    "note": "15,6″, Ryzen 5, 16 ГБ оперативки и SSD 512 ГБ. Цвет Silver Sea.",
+    "links": [
+      {
+        "label": "Магазин Яндекса",
+        "url": "https://factory.yandex.ru/store/products/156-noutbuk-lunnen-ground-15-2025-amd-ryzen-5-7430u-ram-16-gb-ssd-512-gb-ips-full-hd-1920x1080-windows-11-home-cvet-silver-sea-ll5fawl03-109443",
+        "price": 55990,
+        "group": "new"
+      },
+      {
+        "label": "Яндекс Маркет",
+        "url": "https://market.yandex.ru/card/156-noutbuk-lunnen-ground-15-2025-amd-ryzen-5-7430u-ram-16-gb-ssd-512-gb-ips-full-hd-1920x1080-windows-11-home-tsvet-silver-sea-ll5fawl03/4625706033",
+        "group": "new"
+      }
+    ],
+    "id": "lunnen-ground-15-ll5fawl03"
   }
 ]
