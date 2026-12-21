@@ -542,5 +542,37 @@
     },
     "image": "./lorrolab-wide-trousers-5489864857-photo.webp",
     "imageAlt": "Иллюстрация чёрных широких брюк LORROLAB 1101"
+  },
+  {
+    "id": "urban-legend-y2k-tee-5122924715",
+    "title": "Футболка Urban Legend Style Oversize Y2K",
+    "note": "да, ещё одна футболка. нет, не такая же",
+    "links": [
+      {
+        "label": "Цена на Ozon · чёрная",
+        "url": "https://www.ozon.ru/product/futbolka-urban-legend-style-oversayz-s-printom-y2k-1-sht-5122924715/"
+      }
+    ],
+    "avitoSearch": {
+      "query": "Urban Legend Style чёрная футболка Y2K готический собор oversize"
+    },
+    "image": "./urban-legend-y2k-tee-5122924715-photo.webp",
+    "imageAlt": "Иллюстрация чёрной футболки Urban Legend Style с белым готическим собором"
+  },
+  {
+    "id": "ozon-folding-phone-stand-2923468514",
+    "title": "Складная подставка для телефона · Сима-ленд",
+    "note": "хватит подпирать телефон кружкой блять",
+    "links": [
+      {
+        "label": "Цена на Ozon · чёрно-серая",
+        "url": "https://www.ozon.ru/product/derzhatel-dlya-smartfona-na-stol-reguliruemaya-skladnaya-podstavka-vertikalnaya-i-gorizontalnaya-2923468514/"
+      }
+    ],
+    "avitoSearch": {
+      "query": "Сима-ленд подставка для смартфона чёрно-серая складная 2923468514"
+    },
+    "image": "./ozon-folding-phone-stand-2923468514-photo.webp",
+    "imageAlt": "Иллюстрация чёрно-серой складной подставки для телефона Сима-ленд"
   }
 ]
