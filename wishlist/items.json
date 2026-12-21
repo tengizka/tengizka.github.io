@@ -186,6 +186,8 @@
         "group": "new"
       }
     ],
-    "id": "commo-immersive-milky"
+    "id": "commo-immersive-milky",
+    "image": "./commo-immersive-photo.webp",
+    "imageAlt": "Иллюстрация наушников COMMO Immersive в молочном цвете"
   }
 ]
