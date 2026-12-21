@@ -439,5 +439,38 @@
     },
     "image": "./exile-body-care-photo.webp",
     "imageAlt": "Иллюстрация набора Body Care by Exile"
+  },
+  {
+    "id": "meme-print-socks",
+    "title": "Носки MySocks «Гос / поди»",
+    "note": "обычные носки уже есть, теперь нужны ебанутые",
+    "links": [
+      {
+        "label": "Яндекс Маркет · 36–43 · 205 ₽ с Яндекс Пэй",
+        "url": "https://market.yandex.ru/card/smeshnyye-noski-s-printom-mem-s-prikolom-yumorom/103822579289?do-waremd5=rxo-w_jWp0RDVxAHZiqACQ"
+      }
+    ],
+    "avitoSearch": {
+      "query": "MySocks sku119_13 Гос поди новые запечатанные",
+      "sealedOnly": true
+    },
+    "image": "./meme-print-socks-photo.webp",
+    "imageAlt": "Иллюстрация носков MySocks с принтом"
+  },
+  {
+    "id": "javrick-buddha-silver-ring",
+    "title": "Кольцо Javrick «Будда»",
+    "note": "кольцо чтоб хотя бы выглядеть спокойным",
+    "links": [
+      {
+        "label": "Яндекс Маркет · 17 мм · 164 ₽ с Яндекс Пэй",
+        "url": "https://market.yandex.ru/card/koltso-budda-javrick-silver/4303017647?do-waremd5=bM4gVHL1bMaH7zjLHaafGQ"
+      }
+    ],
+    "avitoSearch": {
+      "query": "Javrick кольцо Будда 17 мм"
+    },
+    "image": "./javrick-buddha-silver-ring-photo.webp",
+    "imageAlt": "Иллюстрация кольца Javrick «Будда» серебристого цвета"
   }
 ]
