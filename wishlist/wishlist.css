@@ -33,7 +33,7 @@ h1,h2,h3,p{margin:0}h1{font:830 clamp(39px,6vw,72px)/1 var(--display);letter-spa
 .badge::before{width:6px;height:6px;background:currentColor;border-radius:50%;content:"";flex:none}.badge[data-kind=available]{color:#1e622e}.badge[data-kind=mine]{color:#4928ab}.badge[data-kind=reserved]{color:#695441}
 .action{margin:8px 0 0}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;gap:7px;width:max-content;max-width:100%;padding:7px 12px;border:0;border-radius:999px;font:760 12px/1.17 var(--body);cursor:pointer}
 .btn-primary{background:var(--accent);color:#fff}.btn-primary:hover{background:#481dd7}.btn-secondary{background:#ece6f3;color:var(--ink)}.btn-secondary:hover{background:#e2d9ec}.btn:disabled{opacity:.64;cursor:wait}.btn svg{width:15px;height:15px;flex:none}
-.confirm-title{font-size:12px;font-weight:750;margin:0 0 6px}.confirm-tools{display:flex;flex-wrap:wrap;gap:6px}.confirm-tools .btn{min-height:44px;font-size:12px}
+.confirm-title{font-size:12px;font-weight:750;margin:0 0 6px}.booking-help{color:var(--muted);font-size:11px;line-height:1.45;margin:5px 0 0}.confirm-tools{display:flex;flex-wrap:wrap;gap:6px}.confirm-tools .btn{min-height:44px;font-size:12px}
 .action-message{color:var(--muted);font-size:12px;margin:6px 0 0}.action-message:empty{margin:0}
 .store-details{width:100%;margin-top:5px}
 .store-details summary{display:grid;grid-template-columns:minmax(0,1fr) max-content auto;gap:7px;align-items:center;min-height:44px;cursor:pointer;list-style:none;font-size:12px;font-weight:720}

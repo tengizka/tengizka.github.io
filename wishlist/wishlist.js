@@ -39,6 +39,8 @@ function avitoURL(offer) {
 }
 
 const API='https://tengiz-wishlist-reservations.cakashkinkakashka.workers.dev/wishlist/api/reservations/';
+const TELEGRAM_BOOKING='https://t.me/kudrikaibot?start=w_';
+const telegramBookingReady = data => data.bookingMode==='telegram';
 const refreshers=[];
 async function request(path, init={}) {
   const controller=new AbortController();
@@ -53,11 +55,6 @@ function tokenFor(id) {
     return /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(token||'') ? token : null;
   } catch { return null; }
 }
-function createToken(id) {
-  const token=crypto.randomUUID();
-  localStorage.setItem('wishlist.reservation.'+id,token);
-  return token;
-}
 function clearToken(id) {
   try { localStorage.removeItem('wishlist.reservation.'+id); } catch { /* Optional after release. */ }
 }
@@ -70,7 +67,7 @@ function glyph(shape) {
   path.setAttribute('d',shape);
   svg.append(path); return svg;
 }
-function control({id,title}, badge) {
+function control({id,title}, badge, markReceived) {
   const region=el('div','action');
   const panel=el('div');
   const message=el('p','action-message'); message.setAttribute('role','status');
@@ -79,8 +76,8 @@ function control({id,title}, badge) {
   let mainButton;
   const path=API+encodeURIComponent(id);
   const label={
-    loading:'Проверяю бронь…', unavailable:'Статус недоступен',
-    available:'Свободно', mine:'Твоя бронь', reserved:'Забронировано'
+    loading:'Проверяю бронь…', unavailable:'Статус недоступен', disabled:'Бронь пока недоступна',
+    available:'Свободно', mine:'Твоя бронь', reserved:'Забронировано', received:'Подарили'
   };
   badge.setAttribute('role','status');
   badge.tabIndex=-1;
@@ -91,14 +88,30 @@ function control({id,title}, badge) {
     if (!response.ok) throw new Error('status');
     const data=await response.json();
     if (typeof data.reserved!=='boolean') throw new Error('payload');
-    return data.reserved ? (token&&data.mine===true ? 'mine' : 'reserved') : 'available';
+    if (data.received===true) return 'received';
+    if (data.reserved) return token&&data.mine===true ? 'mine' : 'reserved';
+    return telegramBookingReady(data) ? 'available' : 'disabled';
+  }
+  function showReceived() {
+    const focused=region.contains(document.activeElement);
+    mode='received'; confirming=false; pending=false; ++revision;
+    clearToken(id);
+    draw();
+    message.textContent='';
+    markReceived();
+    if (focused) badge.focus();
   }
   async function refresh() {
-    if (pending || confirming) return;
+    if (pending || mode==='received') return;
     const seq=++revision;
     const next=await getMode().catch(()=>'unavailable');
-    if (seq!==revision || pending || confirming) return;
-    if (mode!==next) { mode=next; draw(); }
+    if (mode==='received') return;
+    // The terminal state is monotonic, even if an older request reports it later.
+    if (next==='received') { showReceived(); return; }
+    if (seq!==revision || pending || mode===next || (confirming && next==='unavailable')) return;
+    const focused=region.contains(document.activeElement);
+    confirming=false; mode=next; draw();
+    if (focused) (mainButton||badge).focus();
   }
   function button(text, cls, fire) {
     const node=el('button','btn '+cls,text); node.type='button';
@@ -113,60 +126,67 @@ function control({id,title}, badge) {
       mainButton=button('Проверить ещё раз','btn-secondary',()=>{mode='loading';draw();void refresh();});
       panel.append(mainButton); return;
     }
-    if (['reserved','loading'].includes(mode)) return;
-    const release=mode==='mine';
+    if (['reserved','loading','received','disabled'].includes(mode)) return;
+    if (mode==='available') {
+      const open=el('a','btn btn-primary','Забронировать');
+      open.prepend(glyph('M7 10V7a5 5 0 0 1 10 0v3M5 10h14v11H5z'));
+      open.href=TELEGRAM_BOOKING+encodeURIComponent(id);
+      open.target='_blank'; open.rel='noopener noreferrer';
+      const help=el('p','booking-help','На 30 дней. Подтверди в Telegram.');
+      help.id='reservation-help-'+id;
+      open.setAttribute('aria-describedby',help.id);
+      mainButton=open;
+      panel.append(open,help);return;
+    }
     if (!confirming) {
-      mainButton=button(release?'Снять бронь':'Забронировать',release?'btn-secondary':'btn-primary',()=>{
-        confirming=true; message.textContent=''; draw(); panel.querySelector('button').focus();
+      mainButton=button('Снять бронь','btn-secondary',()=>{
+        confirming=true; message.textContent=''; draw(); panel.querySelector('.btn-primary')?.focus();
       });
-      if (!release) mainButton.prepend(glyph('M7 10V7a5 5 0 0 1 10 0v3M5 10h14v11H5z'));
       panel.append(mainButton); return;
     }
     const box=el('div','confirm'); box.setAttribute('role','group');
-    const prompt=release?'Снять бронь с '+title+'?':'Забронировать '+title+'?';
+    const prompt='Снять бронь с '+title+'?';
     box.setAttribute('aria-label',prompt);
     box.append(el('p','confirm-title',prompt));
     const actions=el('div','confirm-tools');
-    const accept=button(pending?'Подтверждаю…':'Подтвердить','btn-primary',()=>void submit(release));
+    const accept=button(pending?'Подтверждаю…':'Подтвердить','btn-primary',()=>void releaseLegacy());
+    accept.disabled=pending; actions.append(accept);
     const cancel=button('Отмена','btn-secondary',cancelConfirm);
-    accept.disabled=pending; cancel.disabled=pending;
-    actions.append(accept,cancel); box.append(actions); panel.append(box);
+    cancel.disabled=pending; actions.append(cancel); box.append(actions); panel.append(box);
   }
   function cancelConfirm() {
     if (!confirming||pending) return;
     confirming=false; draw(); mainButton?.focus();
   }
-  async function submit(release) {
-    if (pending) return;
-    let token=tokenFor(id);
-    if (!token && !release) {
-      try { token=createToken(id); } catch {
-        message.textContent='Не получается сохранить бронь в этом браузере.';
-        return;
-      }
+  async function releaseLegacy() {
+    if (pending || mode!=='mine') return;
+    const token=tokenFor(id);
+    if (!token) {
+      confirming=false; mode='loading'; draw(); void refresh(); return;
     }
-    if (!token) { confirming=false; void refresh(); return; }
     pending=true; ++revision; draw();
     let result=null, note='';
     try {
       const response=await request(path,{
-        method:release?'DELETE':'POST',
+        method:'DELETE',
         headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({token})
       });
       if (response.ok) {
-        result=release?'available':'mine';
-        note=release?'Бронь снята.':'Готово, подарок за тобой.';
-      } else if (response.status===409 && !release) {
-        result='reserved'; note='Этот подарок уже забронировали.';
+        clearToken(id);
+        result=await getMode().catch(()=>'unavailable'); note='Бронь снята.';
+      } else if (response.status===409) {
+        const conflict=await response.json().catch(()=>null);
+        if (conflict?.received===true) result='received';
       }
     } catch { /* Verify the persisted result before offering another try. */ }
+    if (mode==='received') return;
     if (!result) {
       result=await getMode().catch(()=>'unavailable');
-      if (!release&&result==='mine') note='Готово, подарок за тобой.';
-      else if (release&&result==='available') note='Бронь снята.';
-      else note='Не получилось. Попробуй ещё раз.';
+      if (mode==='received') return;
+      note=result==='available'||result==='disabled'?'Бронь снята.':'Не получилось. Попробуй ещё раз.';
     }
-    if (release&&result==='available') clearToken(id);
+    if (result==='received') { showReceived(); badge.focus(); return; }
+    if (result==='available'||result==='disabled') clearToken(id);
     mode=result; confirming=false; pending=false; draw(); message.textContent=note;
     (mainButton||badge).focus();
   }
@@ -212,7 +232,7 @@ function flipDevice(item,src,back) {
   paint();
   return button;
 }
-function card(item) {
+function card(item,onReceived) {
   const article=el('article','card');
   const src=safeURL(item.image,true);
   const back=safeURL(item.backImage,true);
@@ -235,10 +255,20 @@ function card(item) {
   const done=item.received===true;
   const canBook=/^[a-z0-9][a-z0-9-]{0,40}$/.test(string(item.id))&&!done&&item.reservable!==false;
   const badge=el('span','badge',done?'Подарили':''); if (done||canBook) main.append(badge);
-  main.append(el(done?'h3':'h2','',item.title));
+  const heading=el(done?'h3':'h2','',item.title);
+  main.append(heading);
   if (string(item.note)) main.append(el('p','card-note',item.note));
   if (Number.isFinite(item.price)&&item.price>0) main.append(el('p','card-note',money.format(item.price)));
-  if (canBook) main.append(control(item,badge));
+  if (canBook) main.append(control(item,badge,()=>{
+    const shops=main.querySelector('.store-details');
+    const avito=main.querySelector('.avito-row');
+    const focused=[shops,avito].some(node=>node?.contains(document.activeElement));
+    shops?.remove();
+    avito?.remove();
+    heading.replaceWith(el('h3','',item.title));
+    onReceived(article);
+    if (focused) badge.focus();
+  }));
   if (!done) {
     const group=el('div','item-links'); group.setAttribute('role','group');group.setAttribute('aria-label',string(item.linksLabel)||'Где купить: '+item.title);
     const defaultLink=item.url ? [{label:'Посмотреть',url:item.url}] : [];
@@ -329,7 +359,7 @@ function confirmedPrice(item) {
     && Number.isFinite(link.price) && link.price > 0 && safeURL(link.url));
   return priced.length ? Math.min(...priced.map(link => link.price)) : null;
 }
-function mountCatalog(items) {
+function mountCatalog(items, addReceived) {
   const toolbar = $('catalog-tools');
   const chips = $('category-chips');
   const sort = $('catalog-sort');
@@ -339,7 +369,13 @@ function mountCatalog(items) {
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   const playing = new Map();
   const entries = items.map((item, index) => {
-    const node = card(item);
+    const node = card(item, moved => {
+      const current = entries.findIndex(entry => entry.node === moved);
+      if (current === -1) return;
+      entries.splice(current, 1);
+      addReceived(item,moved);
+      render(false);
+    });
     const kind = categoryOf(item);
     node.dataset.category = kind;
     const pin = Number.isSafeInteger(item.listPin) && item.listPin > 0 ? item.listPin : Number.MAX_SAFE_INTEGER;
@@ -367,7 +403,20 @@ function mountCatalog(items) {
   }
   function render(animate) {
     const ordered = [...entries].sort(compare);
-    for (const [key, button] of controls) button.setAttribute('aria-pressed', String(active === key));
+    const remaining = new Set(entries.map(entry => entry.kind));
+    if (active !== 'all' && !remaining.has(active)) active = 'all';
+    const focusInToolbar = toolbar.contains(document.activeElement);
+    for (const [key, button] of controls) {
+      button.hidden = key !== 'all' && !remaining.has(key);
+      button.setAttribute('aria-pressed', String(active === key));
+      if (button.hidden && button === document.activeElement) controls.get('all')?.focus();
+    }
+    toolbar.hidden = !entries.length;
+    if (toolbar.hidden && focusInToolbar) {
+      const target = $('received-title');
+      target.tabIndex = -1;
+      target.focus();
+    }
     stopMotion();
     let shown = 0;
     for (const [index, entry] of ordered.entries()) {
@@ -381,6 +430,7 @@ function mountCatalog(items) {
     }
     list.hidden = !shown;
     empty.hidden = Boolean(shown);
+    if (!entries.length) empty.textContent = 'Пока новых желаний нет.';
     results.textContent = 'Показано: ' + shown;
     if (!animate || reduced.matches || typeof list.animate !== 'function') return;
     for (const {node} of ordered) {
@@ -409,7 +459,6 @@ function mountCatalog(items) {
     chips.append(button);
   }
   sort.addEventListener('change', () => render(true));
-  toolbar.hidden = false;
   render(false);
 }
 async function load() {
@@ -419,8 +468,19 @@ async function load() {
     const rows=await response.json(); if (!Array.isArray(rows)) throw new Error();
     const items=rows.filter(i=>i&&string(i.title));
     const open=items.filter(i=>i.received!==true); const done=items.filter(i=>i.received===true);
-    if (open.length) mountCatalog(open);
-    $('received-list').append(...done.map(card)); $('received').hidden=!done.length;
+    const receivedList=$('received-list');
+    const order=new Map(items.map((item,index)=>[item,index]));
+    const moved=new Map();
+    function addReceived(item,node) {
+      const index=order.get(item);
+      const before=[...receivedList.children].find(entry=>moved.get(entry)>index);
+      moved.set(node,index);
+      node.hidden=false;
+      receivedList.insertBefore(node,before??null);
+      $('received').hidden=false;
+    }
+    for (const item of done) addReceived(item,card(item));
+    if (open.length) mountCatalog(open,addReceived);
     if (open.length) status.hidden=true;
     else status.textContent=done.length?'Пока новых желаний нет.':'Пока ничего не добавил.';
   } catch { status.textContent='Не получилось загрузить список. Попробуй обновить страницу.'; }
