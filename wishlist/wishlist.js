@@ -40,6 +40,7 @@ function avitoURL(offer) {
 
 const API='https://tengiz-wishlist-reservations.cakashkinkakashka.workers.dev/wishlist/api/reservations/';
 const TELEGRAM_BOOKING='https://t.me/kudrikaibot?start=w_';
+const telegramBookingReady = data => data.bookingMode==='telegram';
 const refreshers=[];
 async function request(path, init={}) {
   const controller=new AbortController();
@@ -75,7 +76,7 @@ function control({id,title}, badge, markReceived) {
   let mainButton;
   const path=API+encodeURIComponent(id);
   const label={
-    loading:'Проверяю бронь…', unavailable:'Статус недоступен',
+    loading:'Проверяю бронь…', unavailable:'Статус недоступен', disabled:'Бронь пока недоступна',
     available:'Свободно', mine:'Твоя бронь', reserved:'Забронировано', received:'Подарили'
   };
   badge.setAttribute('role','status');
@@ -88,7 +89,8 @@ function control({id,title}, badge, markReceived) {
     const data=await response.json();
     if (typeof data.reserved!=='boolean') throw new Error('payload');
     if (data.received===true) return 'received';
-    return data.reserved ? (token&&data.mine===true ? 'mine' : 'reserved') : 'available';
+    if (data.reserved) return token&&data.mine===true ? 'mine' : 'reserved';
+    return telegramBookingReady(data) ? 'available' : 'disabled';
   }
   function showReceived() {
     const focused=region.contains(document.activeElement);
@@ -124,33 +126,31 @@ function control({id,title}, badge, markReceived) {
       mainButton=button('Проверить ещё раз','btn-secondary',()=>{mode='loading';draw();void refresh();});
       panel.append(mainButton); return;
     }
-    if (['reserved','loading','received'].includes(mode)) return;
-    const release=mode==='mine';
+    if (['reserved','loading','received','disabled'].includes(mode)) return;
+    if (mode==='available') {
+      const open=el('a','btn btn-primary','Забронировать');
+      open.prepend(glyph('M7 10V7a5 5 0 0 1 10 0v3M5 10h14v11H5z'));
+      open.href=TELEGRAM_BOOKING+encodeURIComponent(id);
+      open.target='_blank'; open.rel='noopener noreferrer';
+      const help=el('p','booking-help','На 30 дней. Подтверди в Telegram.');
+      help.id='reservation-help-'+id;
+      open.setAttribute('aria-describedby',help.id);
+      mainButton=open;
+      panel.append(open,help);return;
+    }
     if (!confirming) {
-      mainButton=button(release?'Снять бронь':'Забронировать',release?'btn-secondary':'btn-primary',()=>{
+      mainButton=button('Снять бронь','btn-secondary',()=>{
         confirming=true; message.textContent=''; draw(); panel.querySelector('.btn-primary')?.focus();
       });
-      if (!release) mainButton.prepend(glyph('M7 10V7a5 5 0 0 1 10 0v3M5 10h14v11H5z'));
       panel.append(mainButton); return;
     }
     const box=el('div','confirm'); box.setAttribute('role','group');
-    const prompt=release?'Снять бронь с '+title+'?':'Забронировать '+title+' на 30 дней?';
+    const prompt='Снять бронь с '+title+'?';
     box.setAttribute('aria-label',prompt);
     box.append(el('p','confirm-title',prompt));
     const actions=el('div','confirm-tools');
-    if (release) {
-      const accept=button(pending?'Подтверждаю…':'Подтвердить','btn-primary',()=>void releaseLegacy());
-      accept.disabled=pending; actions.append(accept);
-    } else {
-      const privacy=el('p','confirm-privacy','Бронь появится только после подтверждения в Telegram. Тогда владелец увидит твоё имя в Telegram и @username, если он указан.');
-      privacy.id='reservation-privacy-'+id;
-      box.append(privacy);
-      const open=el('a','btn btn-primary','Открыть Telegram');
-      open.href=TELEGRAM_BOOKING+encodeURIComponent(id);
-      open.target='_blank'; open.rel='noopener noreferrer';
-      open.setAttribute('aria-describedby',privacy.id);
-      actions.append(open);
-    }
+    const accept=button(pending?'Подтверждаю…':'Подтвердить','btn-primary',()=>void releaseLegacy());
+    accept.disabled=pending; actions.append(accept);
     const cancel=button('Отмена','btn-secondary',cancelConfirm);
     cancel.disabled=pending; actions.append(cancel); box.append(actions); panel.append(box);
   }
@@ -172,7 +172,8 @@ function control({id,title}, badge, markReceived) {
         headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({token})
       });
       if (response.ok) {
-        result='available'; note='Бронь снята.';
+        clearToken(id);
+        result=await getMode().catch(()=>'unavailable'); note='Бронь снята.';
       } else if (response.status===409) {
         const conflict=await response.json().catch(()=>null);
         if (conflict?.received===true) result='received';
@@ -182,10 +183,10 @@ function control({id,title}, badge, markReceived) {
     if (!result) {
       result=await getMode().catch(()=>'unavailable');
       if (mode==='received') return;
-      note=result==='available'?'Бронь снята.':'Не получилось. Попробуй ещё раз.';
+      note=result==='available'||result==='disabled'?'Бронь снята.':'Не получилось. Попробуй ещё раз.';
     }
     if (result==='received') { showReceived(); badge.focus(); return; }
-    if (result==='available') clearToken(id);
+    if (result==='available'||result==='disabled') clearToken(id);
     mode=result; confirming=false; pending=false; draw(); message.textContent=note;
     (mainButton||badge).focus();
   }
