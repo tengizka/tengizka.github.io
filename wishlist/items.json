@@ -853,5 +853,29 @@
     "image": "./unilatex-ultra-thin-144-102196843517-photo.webp",
     "imageAlt": "Иллюстрация закрытой коробки Unilatex Ultra Thin, 144 шт.",
     "category": "care"
+  },
+  {
+    "id": "satai-horny-6070073939",
+    "title": "Кепка SATAI HORNY",
+    "note": "пусть кепка говорит за меня",
+    "priority": true,
+    "listPin": 3,
+    "links": [
+      {
+        "label": "Яндекс Маркет · 55–61 см · с Яндекс Пэй",
+        "url": "https://market.yandex.ru/card/kepka-horny/6070073939",
+        "price": 1743,
+        "priceKind": "pay",
+        "sortable": false,
+        "group": "new"
+      }
+    ],
+    "avitoSearch": {
+      "query": "SATAI HORNY синяя кепка"
+    },
+    "image": "./satai-horny-6070073939-photo.png",
+    "imageAlt": "Синяя кепка SATAI HORNY с сине-белой вышивкой на оригинальном фото товара",
+    "photoFit": "contain",
+    "category": "wear"
   }
 ]

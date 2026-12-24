@@ -214,13 +214,14 @@ function flipDevice(item,src,back) {
 }
 function card(item) {
   const article=el('article','card');
+  if (item.priority===true) article.dataset.priority='true';
   const src=safeURL(item.image,true);
   const back=safeURL(item.backImage,true);
   if (src&&back) {
     const figure=el('figure','flip-figure');
     figure.append(flipDevice(item,src,back));article.append(figure);
   } else if (src) {
-    const figure=el('figure'); const img=el('img');
+    const figure=el('figure',item.photoFit==='contain'?'product-contained':''); const img=el('img');
     img.alt=string(item.imageAlt); img.decoding='async'; img.width=520; img.height=375;
     img.addEventListener('error',()=>figure.remove(),{once:true});
     const still=safeURL(item.stillImage,true);
@@ -236,6 +237,7 @@ function card(item) {
   const canBook=/^[a-z0-9][a-z0-9-]{0,40}$/.test(string(item.id))&&!done&&item.reservable!==false;
   const badge=el('span','badge',done?'Подарили':''); if (done||canBook) main.append(badge);
   main.append(el(done?'h3':'h2','',item.title));
+  if (item.priority===true&&!done) main.append(el('span','priority-tag','Приоритет'));
   if (string(item.note)) main.append(el('p','card-note',item.note));
   if (Number.isFinite(item.price)&&item.price>0) main.append(el('p','card-note',money.format(item.price)));
   if (canBook) main.append(control(item,badge));

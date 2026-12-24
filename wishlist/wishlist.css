@@ -84,3 +84,9 @@ h1,h2,h3,p{margin:0}h1{font:830 clamp(39px,6vw,72px)/1 var(--display);letter-spa
 @media(hover:hover) and (prefers-reduced-motion:no-preference){.flip-device:hover img{transform:translateY(-3px) scale(var(--device-scale,1))}}
 @keyframes tablet-roll{from{transform:rotateY(0deg)}to{transform:rotateY(360deg)}}
 @media(max-width:345px){.summary-price{display:grid;gap:0;line-height:1.16;text-align:right}.summary-tag{font-size:9px}}
+
+/* A priority wish is emphasized without replacing its booking status. */
+.priority-tag{order:-3;align-self:flex-start;display:inline-flex;align-items:center;gap:6px;color:#8f2f47;font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;line-height:1.4;margin-bottom:5px}
+.priority-tag::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
+.card figure.product-contained{position:relative}
+.card figure.product-contained img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
