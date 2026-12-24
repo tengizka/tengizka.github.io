@@ -53,11 +53,6 @@ function tokenFor(id) {
     return /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(token||'') ? token : null;
   } catch { return null; }
 }
-function createToken(id) {
-  const token=crypto.randomUUID();
-  localStorage.setItem('wishlist.reservation.'+id,token);
-  return token;
-}
 function clearToken(id) {
   try { localStorage.removeItem('wishlist.reservation.'+id); } catch { /* Optional after release. */ }
 }
@@ -70,64 +65,107 @@ function glyph(shape) {
   path.setAttribute('d',shape);
   svg.append(path); return svg;
 }
-function control({id,title}, badge) {
+function telegramURL(id) {
+  return /^[a-z0-9][a-z0-9-]{0,40}$/.test(id)
+    ? 'https://t.me/kudrikaibot?start='+encodeURIComponent('w_'+id) : null;
+}
+// A public name is opt-in. Usernames are never read from the payload and
+// any @handle accidentally supplied as a name is removed. Render as text only.
+function publicName(value) {
+  return string(value).replace(/@[a-z0-9_]+/gi,'')
+    .replace(/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/g,'').trim().slice(0,80).trim();
+}
+function control({id,title}, badge, onGifted) {
   const region=el('div','action');
   const panel=el('div');
   const message=el('p','action-message'); message.setAttribute('role','status');
   region.append(panel,message);
-  let mode='loading', confirming=false, pending=false, revision=0;
+  let mode='loading', name='', gifted=false, confirming=false, pending=false, revision=0;
   let mainButton;
   const path=API+encodeURIComponent(id);
+  const bot=telegramURL(id);
   const label={
     loading:'Проверяю бронь…', unavailable:'Статус недоступен',
-    available:'Свободно', mine:'Твоя бронь', reserved:'Забронировано'
+    available:'Свободно', mine:'Твоя бронь', reserved:'Забронировано', gifted:'Подарили'
   };
   badge.setAttribute('role','status');
   badge.tabIndex=-1;
-  async function getMode() {
+  async function getStatus() {
     const token=tokenFor(id);
     const headers=token ? {Accept:'application/json',Authorization:'Bearer '+token} : {Accept:'application/json'};
     const response=await request(path,{headers});
     if (!response.ok) throw new Error('status');
     const data=await response.json();
     if (typeof data.reserved!=='boolean') throw new Error('payload');
-    return data.reserved ? (token&&data.mine===true ? 'mine' : 'reserved') : 'available';
+    // Old Workers return only reserved/mine. This remains a valid legacy status.
+    const nextGifted=typeof data.gifted==='boolean' ? data.gifted : typeof data.received==='boolean' ? data.received : gifted;
+    const nextMode=nextGifted ? 'gifted' : data.reserved ? (token&&data.mine===true ? 'mine' : 'reserved') : 'available';
+    return {mode:nextMode, gifted:nextGifted, name:nextMode==='reserved'?publicName(data.displayName):''};
+  }
+  function applyStatus(next) {
+    const change=gifted!==next.gifted;
+    gifted=next.gifted;
+    if (mode!==next.mode||name!==next.name||change) {
+      mode=next.mode; name=next.name;
+      if (mode!=='mine') confirming=false;
+      draw();
+    }
+    if (change) onGifted?.(gifted);
   }
   async function refresh() {
     if (pending || confirming) return;
     const seq=++revision;
-    const next=await getMode().catch(()=>'unavailable');
+    const next=await getStatus().catch(()=>({mode:gifted?'gifted':'unavailable',gifted,name:''}));
     if (seq!==revision || pending || confirming) return;
-    if (mode!==next) { mode=next; draw(); }
+    applyStatus(next);
   }
   function button(text, cls, fire) {
     const node=el('button','btn '+cls,text); node.type='button';
     node.addEventListener('click',fire); return node;
   }
+  function telegramLink(text, cls) {
+    const node=el('a','btn '+cls,text);
+    node.href=bot; node.target='_blank'; node.rel='noopener noreferrer';
+    node.setAttribute('aria-label',text+': '+title);
+    node.prepend(glyph('M22 2 9.5 14.5M22 2 13.5 22l-4-7.5L2 10.5 22 2z'));
+    return node;
+  }
   function draw() {
-    if (badge.textContent!==label[mode]) badge.textContent=label[mode];
+    const text=mode==='reserved'&&name ? label[mode]+' · '+name : label[mode];
+    if (badge.textContent!==text) badge.textContent=text;
     badge.dataset.kind=mode;
     mainButton=null;
     panel.replaceChildren();
     if (mode==='unavailable') {
-      mainButton=button('Проверить ещё раз','btn-secondary',()=>{mode='loading';draw();void refresh();});
+      // The bot remains authoritative even if the public status cannot load.
+      mainButton=telegramLink('Проверить в Telegram','btn-secondary');
       panel.append(mainButton); return;
     }
-    if (['reserved','loading'].includes(mode)) return;
-    const release=mode==='mine';
+    if (mode==='loading'||mode==='gifted') return;
+    if (mode==='available') {
+      mainButton=telegramLink('Забронировать в Telegram','btn-primary');
+      panel.append(mainButton); return;
+    }
+    if (mode==='reserved') {
+      // Only the Telegram bot can determine whose booking this is and cancel it.
+      // No guest can cancel another person's reservation from the public site.
+      mainButton=telegramLink('Открыть в Telegram','btn-secondary');
+      panel.append(mainButton); return;
+    }
+    // Existing anonymous/legacy reservations with the matching browser token
+    // retain their original release path and confirmation.
     if (!confirming) {
-      mainButton=button(release?'Снять бронь':'Забронировать',release?'btn-secondary':'btn-primary',()=>{
+      mainButton=button('Снять бронь','btn-secondary',()=>{
         confirming=true; message.textContent=''; draw(); panel.querySelector('button').focus();
       });
-      if (!release) mainButton.prepend(glyph('M7 10V7a5 5 0 0 1 10 0v3M5 10h14v11H5z'));
       panel.append(mainButton); return;
     }
     const box=el('div','confirm'); box.setAttribute('role','group');
-    const prompt=release?'Снять бронь с '+title+'?':'Забронировать '+title+'?';
+    const prompt='Снять бронь с '+title+'?';
     box.setAttribute('aria-label',prompt);
     box.append(el('p','confirm-title',prompt));
     const actions=el('div','confirm-tools');
-    const accept=button(pending?'Подтверждаю…':'Подтвердить','btn-primary',()=>void submit(release));
+    const accept=button(pending?'Подтверждаю…':'Подтвердить','btn-primary',()=>void submit());
     const cancel=button('Отмена','btn-secondary',cancelConfirm);
     accept.disabled=pending; cancel.disabled=pending;
     actions.append(accept,cancel); box.append(actions); panel.append(box);
@@ -136,38 +174,29 @@ function control({id,title}, badge) {
     if (!confirming||pending) return;
     confirming=false; draw(); mainButton?.focus();
   }
-  async function submit(release) {
-    if (pending) return;
-    let token=tokenFor(id);
-    if (!token && !release) {
-      try { token=createToken(id); } catch {
-        message.textContent='Не получается сохранить бронь в этом браузере.';
-        return;
-      }
-    }
+  async function submit() {
+    if (pending||mode!=='mine'||!confirming) return;
+    const token=tokenFor(id);
     if (!token) { confirming=false; void refresh(); return; }
     pending=true; ++revision; draw();
     let result=null, note='';
     try {
       const response=await request(path,{
-        method:release?'DELETE':'POST',
+        method:'DELETE',
         headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({token})
       });
       if (response.ok) {
-        result=release?'available':'mine';
-        note=release?'Бронь снята.':'Готово, подарок за тобой.';
-      } else if (response.status===409 && !release) {
-        result='reserved'; note='Этот подарок уже забронировали.';
+        result={mode:'available',gifted:false,name:''};
+        note='Бронь снята.';
       }
     } catch { /* Verify the persisted result before offering another try. */ }
     if (!result) {
-      result=await getMode().catch(()=>'unavailable');
-      if (!release&&result==='mine') note='Готово, подарок за тобой.';
-      else if (release&&result==='available') note='Бронь снята.';
-      else note='Не получилось. Попробуй ещё раз.';
+      result=await getStatus().catch(()=>({mode:gifted?'gifted':'unavailable',gifted,name:''}));
+      note=result.mode==='available'?'Бронь снята.':'Не получилось. Попробуй ещё раз.';
     }
-    if (release&&result==='available') clearToken(id);
-    mode=result; confirming=false; pending=false; draw(); message.textContent=note;
+    if (result.mode==='available') clearToken(id);
+    confirming=false; pending=false;
+    applyStatus(result); draw(); message.textContent=note;
     (mainButton||badge).focus();
   }
   region.addEventListener('keydown',event=>{ if (event.key==='Escape') cancelConfirm(); });
@@ -212,7 +241,7 @@ function flipDevice(item,src,back) {
   paint();
   return button;
 }
-function card(item) {
+function card(item,onGifted) {
   const article=el('article','card');
   if (item.priority===true) article.dataset.priority='true';
   const src=safeURL(item.image,true);
@@ -240,7 +269,7 @@ function card(item) {
   if (item.priority===true&&!done) main.append(el('span','priority-tag','Приоритет'));
   if (string(item.note)) main.append(el('p','card-note',item.note));
   if (Number.isFinite(item.price)&&item.price>0) main.append(el('p','card-note',money.format(item.price)));
-  if (canBook) main.append(control(item,badge));
+  if (canBook) main.append(control(item,badge,onGifted));
   if (!done) {
     const group=el('div','item-links'); group.setAttribute('role','group');group.setAttribute('aria-label',string(item.linksLabel)||'Где купить: '+item.title);
     const defaultLink=item.url ? [{label:'Посмотреть',url:item.url}] : [];
@@ -338,16 +367,33 @@ function mountCatalog(items) {
   const results = $('catalog-result');
   const empty = $('catalog-empty');
   const list = $('list');
+  const received = $('received');
+  const receivedList = $('received-list');
+  const status = $('status');
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   const playing = new Map();
   const entries = items.map((item, index) => {
-    const node = card(item);
     const kind = categoryOf(item);
-    node.dataset.category = kind;
     const pin = Number.isSafeInteger(item.listPin) && item.listPin > 0 ? item.listPin : Number.MAX_SAFE_INTEGER;
-    return {node, kind, index, pin, price:confirmedPrice(item)};
+    const entry = {item,kind,index,pin,price:confirmedPrice(item),gifted:item.received===true,node:null,doneNode:null};
+    if (entry.gifted) entry.doneNode = card({...item,received:true});
+    else {
+      entry.node = card(item, gifted => {
+        if (entry.gifted === gifted) return;
+        entry.gifted = gifted;
+        // Keep the original status controller alive; final cards never render a
+        // reservation action. A server-confirmed reversal can restore the item.
+        if (gifted) {
+          entry.node.remove();
+          entry.doneNode ||= card({...item,received:true});
+        } else entry.doneNode?.remove();
+        render(false);
+      });
+      entry.node.dataset.category = kind;
+    }
+    return entry;
   });
-  const present = new Set(entries.map(entry => entry.kind));
+  const present = new Set(entries.filter(entry=>!entry.gifted).map(entry => entry.kind));
   const controls = new Map();
   let active = 'all';
   sort.value = 'list';
@@ -367,8 +413,18 @@ function mountCatalog(items) {
     const diff = order === 'expensive' ? b.price - a.price : a.price - b.price;
     return diff || b.index - a.index;
   }
+  function renderReceived() {
+    const done = entries.filter(entry => entry.gifted);
+    done.forEach((entry,index) => {
+      const node=entry.doneNode ||= card({...entry.item,received:true});
+      const current=receivedList.children[index] ?? null;
+      if (node!==current) receivedList.insertBefore(node,current);
+    });
+    received.hidden=!done.length;
+    return done.length;
+  }
   function render(animate) {
-    const ordered = [...entries].sort(compare);
+    const ordered = entries.filter(entry=>!entry.gifted&&entry.node).sort(compare);
     for (const [key, button] of controls) button.setAttribute('aria-pressed', String(active === key));
     stopMotion();
     let shown = 0;
@@ -382,8 +438,12 @@ function mountCatalog(items) {
       if (!entry.node.hidden) ++shown;
     }
     list.hidden = !shown;
-    empty.hidden = Boolean(shown);
+    toolbar.hidden = !ordered.length;
+    empty.hidden = Boolean(shown)||!ordered.length;
     results.textContent = 'Показано: ' + shown;
+    const doneCount=renderReceived();
+    status.hidden=Boolean(ordered.length);
+    if (!ordered.length) status.textContent=doneCount?'Пока новых желаний нет.':'Пока ничего не добавил.';
     if (!animate || reduced.matches || typeof list.animate !== 'function') return;
     for (const {node} of ordered) {
       if (node.hidden) continue;
@@ -411,7 +471,6 @@ function mountCatalog(items) {
     chips.append(button);
   }
   sort.addEventListener('change', () => render(true));
-  toolbar.hidden = false;
   render(false);
 }
 async function load() {
@@ -419,13 +478,8 @@ async function load() {
   try {
     const response=await request('./items.json'); if (!response.ok) throw new Error();
     const rows=await response.json(); if (!Array.isArray(rows)) throw new Error();
-    const items=rows.filter(i=>i&&string(i.title));
-    const open=items.filter(i=>i.received!==true); const done=items.filter(i=>i.received===true);
-    if (open.length) mountCatalog(open);
-    $('received-list').append(...done.map(card)); $('received').hidden=!done.length;
-    if (open.length) status.hidden=true;
-    else status.textContent=done.length?'Пока новых желаний нет.':'Пока ничего не добавил.';
-  } catch { status.textContent='Не получилось загрузить список. Попробуй обновить страницу.'; }
+    mountCatalog(rows.filter(i=>i&&string(i.title)));
+  } catch { status.hidden=false; status.textContent='Не получилось загрузить список. Попробуй обновить страницу.'; }
 }
 function updateVisible() {
   if (!document.hidden) refreshers.forEach(refresh=>void refresh());
