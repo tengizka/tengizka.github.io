@@ -138,18 +138,18 @@ function control({id,title}, badge, onGifted) {
     panel.replaceChildren();
     if (mode==='unavailable') {
       // The bot remains authoritative even if the public status cannot load.
-      mainButton=telegramLink('Проверить в Telegram','btn-secondary');
+      mainButton=telegramLink('Проверить бронь','btn-secondary');
       panel.append(mainButton); return;
     }
     if (mode==='loading'||mode==='gifted') return;
     if (mode==='available') {
-      mainButton=telegramLink('Забронировать в Telegram','btn-primary');
+      mainButton=telegramLink('Забронировать','btn-primary');
       panel.append(mainButton); return;
     }
     if (mode==='reserved') {
       // Only the Telegram bot can determine whose booking this is and cancel it.
       // No guest can cancel another person's reservation from the public site.
-      mainButton=telegramLink('Открыть в Telegram','btn-secondary');
+      mainButton=telegramLink('Управление бронью','btn-secondary');
       panel.append(mainButton); return;
     }
     // Existing anonymous/legacy reservations with the matching browser token
